@@ -89,7 +89,7 @@
               "CAA Callback": "(string)CAA Callback Extern, 3.5.17.0 (CAA Technical Workgroup)",
               "CAA MemBlockMan": "(string)CAA Memory Block Manager Extern, 3.5.18.0 (CAA Technical Workgroup)",
               "CAA ResMan": "(string)CAA Ressource Manager Extern, 3.5.17.0 (CAA Technical Workgroup)",
-              "CannyIEC": "(string)CannyIEC Library, 0.5.1.5 (Roy Ratcliffe)",
+              "CannyIEC": "(string)CannyIEC Library, 0.5.1.6 (Roy Ratcliffe)",
               "Standard": "(string)Standard, 3.5.22.0 (System)",
               "SysCpuHandling": "(string)SysCpuHandling, 3.5.17.0 (System)",
               "SysMem": "(string)SysMem, 3.5.17.0 (System)",

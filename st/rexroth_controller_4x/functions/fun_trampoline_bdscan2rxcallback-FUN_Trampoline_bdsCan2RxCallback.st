@@ -10,4 +10,9 @@ VAR
 END_VAR
 
 (* --- Implementation --- *)
-g_CallbackFanout_fb.InvokeCanRxCallback(bds_can_Chnl_te.BDS_CAN_4_D, format_u8, id_u32, numBytes_u8, data_pau8);
+g_CallbackFanout_fb.FanoutCanRx(bds_can_Chnl_te.BDS_CAN_2_D,
+	                            format_u8,
+	                            id_u32,
+	                            numBytes_u8,
+	                            data_pau8,
+	                            E_CallbackFanout.CAN2_RX_E);

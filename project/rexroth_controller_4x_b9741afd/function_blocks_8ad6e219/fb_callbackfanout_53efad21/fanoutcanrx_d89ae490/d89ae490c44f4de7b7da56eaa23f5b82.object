@@ -6,7 +6,7 @@
         "@Value": {
           "Guid": "(Guid)d89ae490-c44f-4de7-b7da-56eaa23f5b82",
           "ParentGuid": "(Guid)53efad21-bd9f-4e71-a887-3079926bdfcd",
-          "Name": "(string)InvokeCanRxCallback",
+          "Name": "(string)FanoutCanRx",
           "Properties": {
             "@Type": "2c41fa04:IDictionary",
             "@Value": {}
@@ -38,7 +38,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)WHILE registeredInterfaces.HasNext(opaque, itf => itfHas) DO\n\tIF __QUERYINTERFACE(itfHas, itf) THEN\n\t\titf.CanRxCallback(chnl_e, format_u8, id_u32, numBytes_u8, data_pau8);\n\tEND_IF\nEND_WHILE\n",
+                  "TextBlobForSerialisation": "(string)WHILE registeredInterfaces.HasNext(opaque, itf => itfHas, flags => flagsHas) DO\n\tIF __QUERYINTERFACE(itfHas, itf) AND flagsHas = TO_BYTE(callbackFanout_e) THEN\n\t\titf.CanRxCallback(chnl_e, format_u8, id_u32, numBytes_u8, data_pau8);\n\tEND_IF\nEND_WHILE\n",
                   "LineInfoPersistence": "(string)d89ae490-c44f-4de7-b7da-56eaa23f5b82_Impl_LineIds"
                 }
               }
@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)METHOD InvokeCanRxCallback\nVAR_INPUT\n\tchnl_e      : bds_can_Chnl_te;\n\tformat_u8   : USINT;\n\tid_u32      : UDINT;\n\tnumBytes_u8 : USINT;\n\tdata_pau8   : POINTER TO USINT;\nEND_VAR\nVAR\n\topaque : USINT := 0;\n\titfHas : __SYSTEM.IQueryInterface;\n\titf    : I_BdsCanRxCallback;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)METHOD FanoutCanRx\nVAR_INPUT\n\tchnl_e           : bds_can_Chnl_te;\n\tformat_u8        : USINT;\n\tid_u32           : UDINT;\n\tnumBytes_u8      : USINT;\n\tdata_pau8        : POINTER TO USINT;\n\tcallbackFanout_e : E_CallbackFanout;\nEND_VAR\nVAR\n\topaque   : USINT := 0;\n\titfHas   : __SYSTEM.IQueryInterface;\n\tflagsHas : BYTE;\n\titf      : I_BdsCanRxCallback;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)d89ae490-c44f-4de7-b7da-56eaa23f5b82_Decl_LineIds"
                 }
               }
