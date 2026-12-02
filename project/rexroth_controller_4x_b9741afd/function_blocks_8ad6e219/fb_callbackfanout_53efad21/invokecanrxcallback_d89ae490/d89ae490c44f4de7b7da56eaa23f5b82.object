@@ -38,7 +38,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)WHILE registeredInterfaces.HasNext(opaque, itf => itfHas) DO\n\tIF __QUERYINTERFACE(itfHas, itf) THEN\n\t\titf.CanRxCallback(chnl_e,format_u8, id_u32, numBytes_u8, data_pau8);\n\tEND_IF\nEND_WHILE\n",
+                  "TextBlobForSerialisation": "(string)WHILE registeredInterfaces.HasNext(opaque, itf => itfHas) DO\n\tIF __QUERYINTERFACE(itfHas, itf) THEN\n\t\titf.CanRxCallback(chnl_e, format_u8, id_u32, numBytes_u8, data_pau8);\n\tEND_IF\nEND_WHILE\n",
                   "LineInfoPersistence": "(string)d89ae490-c44f-4de7-b7da-56eaa23f5b82_Impl_LineIds"
                 }
               }

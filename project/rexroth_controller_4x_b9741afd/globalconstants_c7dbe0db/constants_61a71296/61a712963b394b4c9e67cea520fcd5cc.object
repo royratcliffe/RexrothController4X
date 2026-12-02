@@ -57,7 +57,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string){attribute 'conditionalshow'}\n{attribute 'conditionalshow' := 'DevMode'}\n{attribute 'hide'}\nVAR_GLOBAL CONSTANT\nEND_VAR",
+                  "TextBlobForSerialisation": "(string){attribute 'conditionalshow'}\n{attribute 'conditionalshow' := 'DevMode'}\n{attribute 'hide'}\nVAR_GLOBAL CONSTANT\nEND_VAR\n",
                   "LineInfoPersistence": "(string)61a71296-3b39-4b4c-9e67-cea520fcd5cc_Decl_LineIds"
                 }
               }

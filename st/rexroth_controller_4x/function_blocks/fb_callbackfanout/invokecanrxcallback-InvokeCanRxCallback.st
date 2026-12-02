@@ -16,6 +16,6 @@ END_VAR
 (* --- Implementation --- *)
 WHILE registeredInterfaces.HasNext(opaque, itf => itfHas) DO
 	IF __QUERYINTERFACE(itfHas, itf) THEN
-		itf.CanRxCallback(chnl_e,format_u8, id_u32, numBytes_u8, data_pau8);
+		itf.CanRxCallback(chnl_e, format_u8, id_u32, numBytes_u8, data_pau8);
 	END_IF
 END_WHILE
