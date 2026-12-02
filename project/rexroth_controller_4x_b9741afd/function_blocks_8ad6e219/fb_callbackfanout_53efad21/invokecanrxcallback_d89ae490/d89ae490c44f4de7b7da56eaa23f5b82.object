@@ -1,0 +1,71 @@
+{
+  "payload": {
+    "meta": {
+      "Graph": {
+        "@Type": "81297157",
+        "@Value": {
+          "Guid": "(Guid)d89ae490-c44f-4de7-b7da-56eaa23f5b82",
+          "ParentGuid": "(Guid)53efad21-bd9f-4e71-a887-3079926bdfcd",
+          "Name": "(string)InvokeCanRxCallback",
+          "Properties": {
+            "@Type": "2c41fa04:IDictionary",
+            "@Value": {}
+          },
+          "TypeGuid": "(Guid)f8a58466-d7f6-439f-bbb8-d4600e41d099",
+          "EmbeddedTypeGuids": {
+            "@Type": "[Guid]",
+            "@Value": [
+              "(Guid)a9ed5b7e-75c5-4651-af16-d2c27e98cb94",
+              "(Guid)3b83b776-fb25-43b8-99f2-3c507c9143fc"
+            ]
+          }
+        }
+      },
+      "TypeInfos": {
+        "2c41fa04": "{2c41fa04-1834-41c1-816e-303c7aa2c05b}",
+        "81297157": "{81297157-7ec9-45ce-845e-84cab2b88ade}",
+        "Guid": "System.Guid",
+        "string": "System.String"
+      }
+    },
+    "object": {
+      "Graph": {
+        "@Type": "f8a58466",
+        "@Value": {
+          "Implementation": {
+            "@Type": "3b83b776",
+            "@Value": {
+              "TextDocument": {
+                "@Type": "f3878285",
+                "@Value": {
+                  "TextBlobForSerialisation": "(string)WHILE registeredInterfaces.HasNext(opaque, itf => itfHas) DO\n\tIF __QUERYINTERFACE(itfHas, itf) THEN\n\t\titf.CanRxCallback(chnl_e,format_u8, id_u32, numBytes_u8, data_pau8);\n\tEND_IF\nEND_WHILE\n",
+                  "LineInfoPersistence": "(string)d89ae490-c44f-4de7-b7da-56eaa23f5b82_Impl_LineIds"
+                }
+              }
+            }
+          },
+          "Interface": {
+            "@Type": "a9ed5b7e",
+            "@Value": {
+              "TextDocument": {
+                "@Type": "f3878285",
+                "@Value": {
+                  "TextBlobForSerialisation": "(string)METHOD InvokeCanRxCallback\nVAR_INPUT\n\tchnl_e      : bds_can_Chnl_te;\n\tformat_u8   : USINT;\n\tid_u32      : UDINT;\n\tnumBytes_u8 : USINT;\n\tdata_pau8   : POINTER TO USINT;\nEND_VAR\nVAR\n\topaque : USINT := 0;\n\titfHas : __SYSTEM.IQueryInterface;\n\titf    : I_BdsCanRxCallback;\nEND_VAR\n",
+                  "LineInfoPersistence": "(string)d89ae490-c44f-4de7-b7da-56eaa23f5b82_Decl_LineIds"
+                }
+              }
+            }
+          }
+        }
+      },
+      "TypeInfos": {
+        "3b83b776": "{3b83b776-fb25-43b8-99f2-3c507c9143fc}",
+        "a9ed5b7e": "{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}",
+        "f3878285": "{f3878285-8e4f-490b-bb1b-9acbb7eb04db}",
+        "f8a58466": "{f8a58466-d7f6-439f-bbb8-d4600e41d099}",
+        "string": "System.String"
+      }
+    }
+  },
+  "FormatVersion": "1.0"
+}
