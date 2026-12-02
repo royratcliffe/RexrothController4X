@@ -6,7 +6,7 @@
         "@Value": {
           "Guid": "(Guid)3a0f1479-60de-46d0-9475-2ec82cd56507",
           "ParentGuid": "(Guid)00000000-0000-0000-0000-000000000000",
-          "Name": "(string)E_CallbackFanout",
+          "Name": "(string)CallbackFanout_te",
           "Properties": {
             "@Type": "2c41fa04:IDictionary",
             "@Value": [
@@ -57,13 +57,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string){attribute 'qualified_only'}\n{attribute 'strict'}\nTYPE E_CallbackFanout : (\n\t\tCAN1_RX_E,\n\t\tCAN2_RX_E,\n\t\tCAN3_RX_E,\n\t\tCAN4_RX_E\n\t);\nEND_TYPE\n",
+                  "TextBlobForSerialisation": "(string){attribute 'qualified_only'}\n{attribute 'strict'}\n(* Identifies the CAN receive callback category used for registration and\n   dispatch by CallbackFanout. *)\nTYPE CallbackFanout_te : (\n\t\t(* Receive callbacks for BDS CAN channel 1. *)\n\t\tCAN1_RX_E,\n\t\t(* Receive callbacks for BDS CAN channel 2. *)\n\t\tCAN2_RX_E,\n\t\t(* Receive callbacks for BDS CAN channel 3. *)\n\t\tCAN3_RX_E,\n\t\t(* Receive callbacks for BDS CAN channel 4. *)\n\t\tCAN4_RX_E\n\t);\nEND_TYPE\n",
                   "LineInfoPersistence": "(string)3a0f1479-60de-46d0-9475-2ec82cd56507_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)105"
+          "UniqueIdGenerator": "(string)229"
         }
       },
       "TypeInfos": {

@@ -4,9 +4,9 @@
       "Graph": {
         "@Type": "81297157",
         "@Value": {
-          "Guid": "(Guid)77143d3b-1c96-4eb5-bc6e-d7ae9edda4b2",
+          "Guid": "(Guid)53efad21-bd9f-4e71-a887-3079926bdfcd",
           "ParentGuid": "(Guid)00000000-0000-0000-0000-000000000000",
-          "Name": "(string)FUN_Trampoline_bdsCan2RxCallback",
+          "Name": "(string)CallbackFanout",
           "Properties": {
             "@Type": "2c41fa04:IDictionary",
             "@Value": [
@@ -20,7 +20,7 @@
                       "@Value": [
                         {
                           "@Key": "(Guid)21af5390-2942-461a-bf89-951aaf6999f1",
-                          "@Value": "(Guid)a1970cad-fb7e-4f32-9f9c-fd8f237326f9"
+                          "@Value": "(Guid)8ad6e219-0844-4a03-9d00-6077c0ff578e"
                         }
                       ]
                     }
@@ -62,8 +62,8 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)g_CallbackFanout_fb.FanoutCanRx(bds_can_Chnl_te.BDS_CAN_2_D,\n\t                            format_u8,\n\t                            id_u32,\n\t                            numBytes_u8,\n\t                            data_pau8,\n\t                            E_CallbackFanout.CAN2_RX_E);\n",
-                  "LineInfoPersistence": "(string)77143d3b-1c96-4eb5-bc6e-d7ae9edda4b2_Impl_LineIds"
+                  "TextBlobForSerialisation": "(string)",
+                  "LineInfoPersistence": "(string)53efad21-bd9f-4e71-a887-3079926bdfcd_Impl_LineIds"
                 }
               }
             }
@@ -74,13 +74,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)FUNCTION FUN_Trampoline_bdsCan2RxCallback\nVAR_INPUT\n\tformat_u8   : USINT;\n\tid_u32      : UDINT;\n\tnumBytes_u8 : USINT;\n\tdata_pau8   : POINTER TO USINT;\nEND_VAR\nVAR\nEND_VAR\n",
-                  "LineInfoPersistence": "(string)77143d3b-1c96-4eb5-bc6e-d7ae9edda4b2_Decl_LineIds"
+                  "TextBlobForSerialisation": "(string)(*\n================================================================================\nFunction Block : CallbackFanout\n\nPurpose:\n    Registers CAN receive callback objects and dispatches received frames to\n    the objects registered for the corresponding channel.\n\nApplication:\n    A single global instance receives the BDS CAN callbacks through channel\n    trampolines and fans them out to registered I_BdsCanRxCallback objects.\n\nOperation:\n    1. Register or unregister callback objects with a channel category.\n    2. Register BDS CAN receive trampolines for all four channels during\n       initialisation.\n    3. Invoke each registered callback object matching the channel's callback\n       category.\n\nInputs:\n    None\n\nOutputs:\n    None\n\nInOut:\n    None\n\nAlarms/Faults:\n    None exposed by this function block.\n\nAssumptions:\n    - Registered callback objects implement I_BdsCanRxCallback.\n    - The BDS CAN callback registration API is available during\n      initialisation.\n\nLimitations:\n    - Initialisation does not propagate BDS callback registration results.\n    - The application must register an object for each channel category it\n      wants to receive.\n\nDependencies:\n    - CANNY.RegisteredInterfaces\n    - I_BdsCanRxCallback\n    - E_CallbackFanout\n    - BDS CAN channel callback API\n    - FUN_Trampoline_bdsCan1RxCallback through FUN_Trampoline_bdsCan4RxCallback\n\nExample:\n\n    xRegistered := g_CallbackFanout_fb.RegisterCallback(\n        itf := callbackInterface,\n        callbackFanout_e := E_CallbackFanout.CAN1_RX_E\n    );\n\nRevision History:\n    ----------------------------------------------------------------------------\n    Date         Version  Author           Description\n    ----------------------------------------------------------------------------\n    N/A          N/A      N/A              Refer to version control history\n    ----------------------------------------------------------------------------\n\nSPDX-License-Identifier: MIT\n================================================================================\n*)\nFUNCTION_BLOCK CallbackFanout\nVAR_INPUT\nEND_VAR\nVAR_OUTPUT\nEND_VAR\nVAR\n\tregisteredInterfaces : CANNY.RegisteredInterfaces;\nEND_VAR\n",
+                  "LineInfoPersistence": "(string)53efad21-bd9f-4e71-a887-3079926bdfcd_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)185",
+          "UniqueIdGenerator": "(string)164",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"
