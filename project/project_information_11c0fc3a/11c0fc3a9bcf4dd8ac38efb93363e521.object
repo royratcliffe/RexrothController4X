@@ -29,9 +29,9 @@
           "Properties": {
             "@Type": "Hashtable:IDictionary",
             "@Value": {
-              "Author": "(string)CODESYS Development GmbH",
-              "Company": "(string)CODESYS",
-              "DefaultNamespace": "(string)TMP",
+              "Author": "(string)Roy Ratcliffe",
+              "Company": "(string)Roy Ratcliffe",
+              "DefaultNamespace": "(string)RC4x",
               "Description": "(string)Library project template with all possible element types, docu and a sample project structure",
               "DocFormat": "(string)reStructuredText",
               "IsEndUserLibrary": "(bool)False",
@@ -720,14 +720,15 @@
                 "@Type": "[Guid]",
                 "@Value": []
               },
-              "Placeholder": "(string)PlaceholderTemplate",
+              "Placeholder": "(string)RexrothController4x",
               "Project": "(string)",
               "Released": "(bool)False",
-              "Title": "(string)CODESYS Common Library Template",
+              "SIL2": "(bool)True",
+              "Title": "(string)Rexroth Controller RC4x Library",
               "Version": {
                 "@Type": "78562ae7",
                 "@Value": {
-                  "Version": "(string)3.5.17.0"
+                  "Version": "(string)0.1.0.1"
                 }
               }
             }
