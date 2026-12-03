@@ -1,0 +1,57 @@
+{
+  "payload": {
+    "meta": {
+      "Graph": {
+        "@Type": "81297157",
+        "@Value": {
+          "Guid": "(Guid)d0d6fa95-e601-4260-9bb6-fc418c6a3eb3",
+          "ParentGuid": "(Guid)43ee610b-3977-4073-a14d-42d79ee08542",
+          "Name": "(string)UdsRoutineF000Callback",
+          "Properties": {
+            "@Type": "2c41fa04:IDictionary",
+            "@Value": {}
+          },
+          "TypeGuid": "(Guid)f89f7675-27f1-46b3-8abb-b7da8e774ffd",
+          "EmbeddedTypeGuids": {
+            "@Type": "[Guid]",
+            "@Value": [
+              "(Guid)a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+            ]
+          }
+        }
+      },
+      "TypeInfos": {
+        "2c41fa04": "{2c41fa04-1834-41c1-816e-303c7aa2c05b}",
+        "81297157": "{81297157-7ec9-45ce-845e-84cab2b88ade}",
+        "Guid": "System.Guid",
+        "string": "System.String"
+      }
+    },
+    "object": {
+      "Graph": {
+        "@Type": "f89f7675",
+        "@Value": {
+          "Interface": {
+            "@Type": "a9ed5b7e",
+            "@Value": {
+              "TextDocument": {
+                "@Type": "f3878285",
+                "@Value": {
+                  "TextBlobForSerialisation": "(string)METHOD UdsRoutineF000Callback : BOOL\nVAR_INPUT\n\tdataIn1       : BYTE;\n\tstatus        : BYTE;\n\tdataOut1      : POINTER TO BYTE;\n\tError_Code    : POINTER TO BYTE;\n\tsubservice_u8 : BYTE;\nEND_VAR\n",
+                  "LineInfoPersistence": "(string)d0d6fa95-e601-4260-9bb6-fc418c6a3eb3_Decl_LineIds"
+                }
+              }
+            }
+          }
+        }
+      },
+      "TypeInfos": {
+        "a9ed5b7e": "{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}",
+        "f3878285": "{f3878285-8e4f-490b-bb1b-9acbb7eb04db}",
+        "f89f7675": "{f89f7675-27f1-46b3-8abb-b7da8e774ffd}",
+        "string": "System.String"
+      }
+    }
+  },
+  "FormatVersion": "1.0"
+}
