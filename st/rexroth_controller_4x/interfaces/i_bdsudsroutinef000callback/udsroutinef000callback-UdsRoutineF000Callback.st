@@ -9,6 +9,11 @@
 /// response, 1 for a negative response, or 16#0010 to indicate request pending.
 /// For request pending, BDS calls the callback again with the same parameters.
 ///
+/// Return TRUE when the callback processed the invocation successfully, or
+/// FALSE if callback processing failed. TRUE terminates the fan-out so that
+/// no subsequent callback is invoked. This return value is separate from
+/// the UDS response status, which must be set with bds_uds_setCallbackStatus.
+///
 /// See the BODAS RC18-12/27-18/40 library API documentation for
 /// bds_uds_registerRoutineF000Callback and bds_uds_setCallbackStatus.
 METHOD UdsRoutineF000Callback : BOOL
