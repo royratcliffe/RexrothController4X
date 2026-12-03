@@ -31,7 +31,7 @@
             "@Value": {
               "Author": "(string)Roy Ratcliffe",
               "Company": "(string)Roy Ratcliffe",
-              "DefaultNamespace": "(string)RC4x",
+              "DefaultNamespace": "(string)RC4X",
               "Description": "(string)Library project template with all possible element types, docu and a sample project structure",
               "DocFormat": "(string)reStructuredText",
               "IsEndUserLibrary": "(bool)False",
@@ -720,7 +720,7 @@
                 "@Type": "[Guid]",
                 "@Value": []
               },
-              "Placeholder": "(string)RexrothController4x",
+              "Placeholder": "(string)RexrothController4X",
               "Project": "(string)",
               "Released": "(bool)False",
               "SIL2": "(bool)True",
