@@ -51,7 +51,7 @@ SPDX-License-Identifier: MIT
 METHOD UnregisterCallback : BOOL
 VAR_INPUT
 	itf   : __SYSTEM.IQueryInterface;
-	flags : BYTE;
+	flags : BYTE := 0;
 END_VAR
 
 (* --- Implementation --- *)
