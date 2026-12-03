@@ -38,7 +38,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)(* Register CAN RX callbacks for all CAN channels. *)\nFB_Init := registerCanRxCallback(bds_can_Chnl_te.BDS_CAN_1_D, THIS^);\nFB_Init := registerCanRxCallback(bds_can_Chnl_te.BDS_CAN_2_D, THIS^);\nFB_Init := registerCanRxCallback(bds_can_Chnl_te.BDS_CAN_3_D, THIS^);\nFB_Init := registerCanRxCallback(bds_can_Chnl_te.BDS_CAN_4_D, THIS^);\n",
+                  "TextBlobForSerialisation": "(string)(* Register CAN RX callbacks for all CAN channels. *)\nFB_Init := registerCallback(THIS^);\n",
                   "LineInfoPersistence": "(string)9915031c-42b0-465e-95a3-45cb366faeb4_Impl_LineIds"
                 }
               }

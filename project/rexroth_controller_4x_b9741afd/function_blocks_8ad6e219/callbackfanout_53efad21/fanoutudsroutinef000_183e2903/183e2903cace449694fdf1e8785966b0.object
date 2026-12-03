@@ -1,0 +1,71 @@
+{
+  "payload": {
+    "meta": {
+      "Graph": {
+        "@Type": "81297157",
+        "@Value": {
+          "Guid": "(Guid)183e2903-cace-4496-94fd-f1e8785966b0",
+          "ParentGuid": "(Guid)53efad21-bd9f-4e71-a887-3079926bdfcd",
+          "Name": "(string)FanoutUdsRoutineF000",
+          "Properties": {
+            "@Type": "2c41fa04:IDictionary",
+            "@Value": {}
+          },
+          "TypeGuid": "(Guid)f8a58466-d7f6-439f-bbb8-d4600e41d099",
+          "EmbeddedTypeGuids": {
+            "@Type": "[Guid]",
+            "@Value": [
+              "(Guid)a9ed5b7e-75c5-4651-af16-d2c27e98cb94",
+              "(Guid)3b83b776-fb25-43b8-99f2-3c507c9143fc"
+            ]
+          }
+        }
+      },
+      "TypeInfos": {
+        "2c41fa04": "{2c41fa04-1834-41c1-816e-303c7aa2c05b}",
+        "81297157": "{81297157-7ec9-45ce-845e-84cab2b88ade}",
+        "Guid": "System.Guid",
+        "string": "System.String"
+      }
+    },
+    "object": {
+      "Graph": {
+        "@Type": "f8a58466",
+        "@Value": {
+          "Implementation": {
+            "@Type": "3b83b776",
+            "@Value": {
+              "TextDocument": {
+                "@Type": "f3878285",
+                "@Value": {
+                  "TextBlobForSerialisation": "(string)WHILE registeredInterfaces.HasNext(opaque, itf => itfHas, flags => flagsHas) DO\n\tIF __QUERYINTERFACE(itfHas, itf) AND (flagsHas = 0 OR ((flagsHas AND SHL(1, subservice_u8)) <> 0)) THEN\n\t\tIF itf.UdsRoutineF000Callback(dataIn1, status, dataOut1, Error_Code, subservice_u8) THEN\n\t\t\tEXIT;\n\t\tEND_IF\n\tEND_IF\nEND_WHILE\n",
+                  "LineInfoPersistence": "(string)183e2903-cace-4496-94fd-f1e8785966b0_Impl_LineIds"
+                }
+              }
+            }
+          },
+          "Interface": {
+            "@Type": "a9ed5b7e",
+            "@Value": {
+              "TextDocument": {
+                "@Type": "f3878285",
+                "@Value": {
+                  "TextBlobForSerialisation": "(string)METHOD FanoutUdsRoutineF000\nVAR_INPUT\n\t/// First input data byte for the routine.\n\tdataIn1 : BYTE;\n\t/// Status value supplied by the BDS UDS module.\n\tstatus : BYTE;\n\t/// Pointer to the routine's output data.\n\tdataOut1 : POINTER TO BYTE;\n\t/// Pointer to the routine's error-code byte.\n\tError_Code : POINTER TO BYTE;\n\t/// RoutineControl subfunction: 1=start, 2=stop, 3=request results.\n\tsubservice_u8    : BYTE;\nEND_VAR\nVAR\n\topaque   : USINT := 0;\n\titfHas   : __SYSTEM.IQueryInterface;\n\tflagsHas : BYTE;\n\titf      : I_BdsUdsRoutineF000Callback;\nEND_VAR\n",
+                  "LineInfoPersistence": "(string)183e2903-cace-4496-94fd-f1e8785966b0_Decl_LineIds"
+                }
+              }
+            }
+          }
+        }
+      },
+      "TypeInfos": {
+        "3b83b776": "{3b83b776-fb25-43b8-99f2-3c507c9143fc}",
+        "a9ed5b7e": "{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}",
+        "f3878285": "{f3878285-8e4f-490b-bb1b-9acbb7eb04db}",
+        "f8a58466": "{f8a58466-d7f6-439f-bbb8-d4600e41d099}",
+        "string": "System.String"
+      }
+    }
+  },
+  "FormatVersion": "1.0"
+}

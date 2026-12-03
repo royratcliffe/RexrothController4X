@@ -72,7 +72,6 @@ VAR_INPUT
 	id_u32           : UDINT;
 	numBytes_u8      : USINT;
 	data_pau8        : POINTER TO USINT;
-	callbackFanout_e : CallbackFanout_te;
 END_VAR
 VAR
 	opaque   : USINT := 0;
@@ -83,7 +82,7 @@ END_VAR
 
 (* --- Implementation --- *)
 WHILE registeredInterfaces.HasNext(opaque, itf => itfHas, flags => flagsHas) DO
-	IF __QUERYINTERFACE(itfHas, itf) AND flagsHas = TO_BYTE(callbackFanout_e) THEN
+	IF __QUERYINTERFACE(itfHas, itf) AND (flagsHas = 0 OR ((flagsHas AND SHL(1, TO_INT(chnl_e))) <> 0)) THEN
 		itf.CanRxCallback(chnl_e, format_u8, id_u32, numBytes_u8, data_pau8);
 	END_IF
 END_WHILE

@@ -38,7 +38,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)err_u16 := bds_can_registerRxCallback(bds_can_Chnl_te.BDS_CAN_1_D, ADR(Trampoline_bdsCan1RxCallback));\nerr_u16 := bds_can_registerRxCallback(bds_can_Chnl_te.BDS_CAN_2_D, ADR(Trampoline_bdsCan2RxCallback));\nerr_u16 := bds_can_registerRxCallback(bds_can_Chnl_te.BDS_CAN_3_D, ADR(Trampoline_bdsCan3RxCallback));\nerr_u16 := bds_can_registerRxCallback(bds_can_Chnl_te.BDS_CAN_4_D, ADR(Trampoline_bdsCan4RxCallback));\n",
+                  "TextBlobForSerialisation": "(string)err_u16 := bds_uds_registerRoutineF000Callback(ADR(Trampoline_bdsUdsRoutineF000Callback));\nerr_u16 := bds_can_registerRxCallback(bds_can_Chnl_te.BDS_CAN_1_D, ADR(Trampoline_bdsCan1RxCallback));\nerr_u16 := bds_can_registerRxCallback(bds_can_Chnl_te.BDS_CAN_2_D, ADR(Trampoline_bdsCan2RxCallback));\nerr_u16 := bds_can_registerRxCallback(bds_can_Chnl_te.BDS_CAN_3_D, ADR(Trampoline_bdsCan3RxCallback));\nerr_u16 := bds_can_registerRxCallback(bds_can_Chnl_te.BDS_CAN_4_D, ADR(Trampoline_bdsCan4RxCallback));\n",
                   "LineInfoPersistence": "(string)b2d60fb8-9bca-48fb-be12-5ec0c51688ed_Impl_LineIds"
                 }
               }

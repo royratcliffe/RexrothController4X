@@ -62,7 +62,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)g_CallbackFanout_fb.FanoutCanRx(bds_can_Chnl_te.BDS_CAN_3_D,\n\t                            format_u8,\n\t                            id_u32,\n\t                            numBytes_u8,\n\t                            data_pau8,\n\t                            CallbackFanout_te.CAN3_RX_E);\n",
+                  "TextBlobForSerialisation": "(string)g_CallbackFanout_fb.FanoutCanRx(bds_can_Chnl_te.BDS_CAN_3_D, format_u8, id_u32, numBytes_u8, data_pau8);\n",
                   "LineInfoPersistence": "(string)c1dffd92-72a7-4851-b918-48f02100b1e3_Impl_LineIds"
                 }
               }
@@ -80,7 +80,7 @@
               }
             }
           },
-          "UniqueIdGenerator": "(string)237",
+          "UniqueIdGenerator": "(string)238",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"

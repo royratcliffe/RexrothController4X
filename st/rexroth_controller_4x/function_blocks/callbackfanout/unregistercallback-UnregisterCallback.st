@@ -50,9 +50,9 @@ SPDX-License-Identifier: MIT
 *)
 METHOD UnregisterCallback : BOOL
 VAR_INPUT
-	itf              : __SYSTEM.IQueryInterface;
-	callbackFanout_e : CallbackFanout_te;
+	itf   : __SYSTEM.IQueryInterface;
+	flags : BYTE;
 END_VAR
 
 (* --- Implementation --- *)
-UnregisterCallback := registeredInterfaces.UnregisterInterface(itf, TO_BYTE(callbackFanout_e));
+UnregisterCallback := registeredInterfaces.UnregisterInterface(itf, flags);

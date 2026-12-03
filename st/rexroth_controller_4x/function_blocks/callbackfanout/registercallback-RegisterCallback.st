@@ -57,9 +57,9 @@ SPDX-License-Identifier: MIT
 *)
 METHOD RegisterCallback : BOOL
 VAR_INPUT
-	itf              : __SYSTEM.IQueryInterface;
-	callbackFanout_e : CallbackFanout_te;
+	itf   : __SYSTEM.IQueryInterface;
+	flags : BYTE;
 END_VAR
 
 (* --- Implementation --- *)
-RegisterCallback := registeredInterfaces.RegisterInterface(itf, TO_BYTE(callbackFanout_e));
+RegisterCallback := registeredInterfaces.RegisterInterface(itf, flags);

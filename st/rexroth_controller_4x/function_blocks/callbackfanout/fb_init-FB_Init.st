@@ -64,6 +64,7 @@ VAR
 END_VAR
 
 (* --- Implementation --- *)
+err_u16 := bds_uds_registerRoutineF000Callback(ADR(Trampoline_bdsUdsRoutineF000Callback));
 err_u16 := bds_can_registerRxCallback(bds_can_Chnl_te.BDS_CAN_1_D, ADR(Trampoline_bdsCan1RxCallback));
 err_u16 := bds_can_registerRxCallback(bds_can_Chnl_te.BDS_CAN_2_D, ADR(Trampoline_bdsCan2RxCallback));
 err_u16 := bds_can_registerRxCallback(bds_can_Chnl_te.BDS_CAN_3_D, ADR(Trampoline_bdsCan3RxCallback));
