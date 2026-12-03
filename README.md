@@ -1,6 +1,6 @@
-# RexrothController4x
+# RexrothController4X
 
-RexrothController4x is a CODESYS library for applications running on Bosch
+RexrothController4X is a CODESYS library for applications running on Bosch
 Rexroth 4-series controllers. It registers receive callbacks for the
 controller's four BDS CAN channels and fans each received frame out to one or
 more callback objects.
