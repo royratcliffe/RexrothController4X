@@ -32,7 +32,7 @@
               "Author": "(string)Roy Ratcliffe",
               "Company": "(string)Roy Ratcliffe",
               "DefaultNamespace": "(string)RC4X",
-              "Description": "(string)Library project template with all possible element types, docu and a sample project structure",
+              "Description": "(string)CODESYS library for Bosch Rexroth RC40 and RC41 controllers in the RC4X series, providing CAN receive callback registration and fan-out across four BDS CAN channels.",
               "DocFormat": "(string)reStructuredText",
               "IsEndUserLibrary": "(bool)False",
               "LanguageModelAttribute": "(string)qualified-access-only",
