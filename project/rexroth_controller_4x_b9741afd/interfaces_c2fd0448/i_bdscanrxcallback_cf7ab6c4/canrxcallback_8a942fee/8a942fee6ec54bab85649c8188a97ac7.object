@@ -37,7 +37,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)METHOD CanRxCallback\nVAR_INPUT\n\tchnl_e      : bds_can_Chnl_te;\n\tformat_u8   : USINT;\n\tid_u32      : UDINT;\n\tnumBytes_u8 : USINT;\n\tdata_pau8   : POINTER TO USINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Receives a CAN frame reported by the BDS CAN receive callback.\n///\n/// Implement this method on an object registered with\n/// registerCanRxCallback. It is called for frames received on the registered\n/// channel.\nMETHOD CanRxCallback\nVAR_INPUT\n\t/// BDS CAN channel that received the frame.\n\tchnl_e      : bds_can_Chnl_te;\n\t/// Frame format value supplied by BDS.\n\tformat_u8   : USINT;\n\t/// CAN identifier supplied by BDS.\n\tid_u32      : UDINT;\n\t/// Number of data bytes in the frame.\n\tnumBytes_u8 : USINT;\n\t/// Pointer to the frame data bytes.\n\tdata_pau8   : POINTER TO USINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)8a942fee-6ec5-4bab-8564-9c8188a97ac7_Decl_LineIds"
                 }
               }
