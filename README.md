@@ -1,7 +1,9 @@
 # RexrothController4X
 
 RexrothController4X is a CODESYS library for applications running on Bosch
-Rexroth 4-series controllers. It registers receive callbacks for the
+Rexroth RC40 and RC41 controllers. Here, `RC4X` is a placeholder for the RC4x
+series, with `X` standing in for the model-specific digit (such as `0` in
+`RC40` or `1` in `RC41`). The library registers receive callbacks for the
 controller's four BDS CAN channels and fans each received frame out to one or
 more callback objects.
 
@@ -106,5 +108,5 @@ initialised.
 
 ## Licence
 
-The Structured Text sources containing an SPDX licence identifier are licensed
-under the MIT licence.
+The entire repository is licensed under the MIT licence; see [LICENSE](LICENSE).
+Structured Text sources include an SPDX licence identifier.

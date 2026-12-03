@@ -9,6 +9,7 @@
 /*
 !/st/
 !/README.md
+!/LICENSE
 
 # Do not ignore .gitignore files
 !.gitignore
