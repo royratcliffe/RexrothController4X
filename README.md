@@ -89,6 +89,39 @@ Both registration functions use the shared `g_callbackFanout`
 `CANNY.RegisteredInterfaces` instance. `unregisterCallback` takes the same
 interface and filter flags as `registerCallback`.
 
+## Explicit trampoline registration
+
+Registering a callback object only adds it to the local interface fan-out.
+Applications must explicitly register each required BDS trampoline after the
+BDS APIs are available. This separation allows an application to enable CAN
+channels individually.
+
+Register a CAN channel by passing its `bds_can_Chnl_te` value:
+
+```iecst
+err_u16 := can_registerRxTrampoline(
+    chnl_e := bds_can_Chnl_te.BDS_CAN_1_D
+);
+
+IF err_u16 <> 0 THEN
+    // Handle the BDS CAN registration error.
+END_IF
+```
+
+Repeat the call for each CAN channel that the application uses. Supported
+values are `BDS_CAN_1_D` through `BDS_CAN_4_D`; an unsupported channel returns
+`BDS_CAN_ERR_CFG_NOTALLOWED_DU16`.
+
+Register the UDS RoutineControl F000 trampoline once:
+
+```iecst
+err_u16 := uds_registerRoutineF000Trampoline();
+```
+
+The CAN and UDS registration functions return the BDS API status as `UINT`.
+The application should check that status and perform registration before
+registering callback objects that depend on these BDS services.
+
 ## Callback behaviour
 
 When BDS receives a frame, the corresponding CAN trampoline forwards the frame
@@ -102,10 +135,6 @@ The callback receives:
 - `id_u32`: CAN identifier.
 - `numBytes_u8`: number of bytes in the frame.
 - `data_pau8`: pointer to the frame data.
-
-Initialisation registers the four library trampolines with BDS. Applications
-only need to register their callback objects after the library has
-initialised.
 
 ## UDS RoutineControl F000 callbacks
 
