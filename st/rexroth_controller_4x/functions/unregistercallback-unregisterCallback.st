@@ -6,4 +6,4 @@ VAR_INPUT
 END_VAR
 
 (* --- Implementation --- *)
-unregisterCallback := g_CallbackFanout_fb.UnregisterCallback(itf, flags);
+unregisterCallback := g_callbackFanout.UnregisterInterface(itf, flags);

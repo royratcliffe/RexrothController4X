@@ -74,13 +74,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)FUNCTION_BLOCK CanRxLogger IMPLEMENTS I_BdsCanRxCallback\nVAR_INPUT\nEND_VAR\nVAR_OUTPUT\nEND_VAR\nVAR\n\tcallbackCounters_u32 : ARRAY[1..4] OF UDINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)FUNCTION_BLOCK CanRxLogger IMPLEMENTS I_CanRx\nVAR_INPUT\nEND_VAR\nVAR_OUTPUT\nEND_VAR\nVAR\n\tcallbackCounters_u32 : ARRAY[1..4] OF UDINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)22793418-0b66-4f0c-a75c-0608a87bfa96_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)36",
+          "UniqueIdGenerator": "(string)44",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"

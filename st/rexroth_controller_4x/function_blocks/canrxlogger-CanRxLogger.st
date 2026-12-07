@@ -1,5 +1,5 @@
 (* --- Interface --- *)
-FUNCTION_BLOCK CanRxLogger IMPLEMENTS I_BdsCanRxCallback
+FUNCTION_BLOCK CanRxLogger IMPLEMENTS I_CanRx
 VAR_INPUT
 END_VAR
 VAR_OUTPUT

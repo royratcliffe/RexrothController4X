@@ -62,7 +62,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)unregisterCallback := g_CallbackFanout_fb.UnregisterCallback(itf, flags);\n",
+                  "TextBlobForSerialisation": "(string)unregisterCallback := g_callbackFanout.UnregisterInterface(itf, flags);\n",
                   "LineInfoPersistence": "(string)3015c58e-9012-4c66-8afe-8b0020eb39f7_Impl_LineIds"
                 }
               }
