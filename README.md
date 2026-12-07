@@ -1,9 +1,11 @@
-# RexrothController4x
+# RexrothController4X
 
-RexrothController4x is a CODESYS library for applications running on Bosch
-Rexroth 4-series controllers. It registers receive callbacks for the
-controller's four BDS CAN channels and fans each received frame out to one or
-more callback objects.
+RexrothController4X is a CODESYS library for applications running on Bosch
+Rexroth RC40 and RC41 controllers. Here, `RC4X` is a placeholder for the RC4x
+series, with `X` standing in for the model-specific digit (such as `0` in
+`RC40` or `1` in `RC41`). The library uses CANNY registered interfaces to
+fan BDS CAN frames and UDS RoutineControl F000 requests out to callback
+objects.
 
 The library source is stored as Structured Text beneath `st/`. The CODESYS
 project data is stored beneath `project/`.
@@ -11,13 +13,13 @@ project data is stored beneath `project/`.
 ## Features
 
 - Registers BDS CAN receive trampolines for CAN channels 1 through 4.
-- Dispatches received frames to callback objects registered for the matching
-  channel.
-- Supports registering and unregistering callback objects independently.
-- Provides a convenient `registerCanRxCallback` function for channel
-  registration.
-- Includes Python utilities for extracting and updating CODESYS project
-  objects, formatting JSON objects, updating versions, and creating releases.
+- Dispatches received CAN frames to objects implementing `I_CanRx`.
+- Supports optional callback filtering with channel or subservice flags.
+- Provides UDS RoutineControl F000 callback fan-out through
+  `I_UdsRoutineF000`.
+- Includes Python and PowerShell utilities for extracting and updating
+  CODESYS project objects, formatting JSON objects, updating versions,
+  dumping SDO writes, and creating releases.
 
 ## Requirements
 
@@ -34,16 +36,18 @@ standard library.
 | Path | Purpose |
 | --- | --- |
 | `st/rexroth_controller_4x/` | Extracted library source |
-| `st/rexroth_controller_4x/function_blocks/callbackfanout` | CAN callback fan-out implementation |
-| `st/rexroth_controller_4x/interfaces/i_bdscanrxcallback` | Callback interface |
-| `st/rexroth_controller_4x/functions` | Channel trampolines and registration helper |
+| `st/rexroth_controller_4x/interfaces/i_canrx` | CAN receive callback interface |
+| `st/rexroth_controller_4x/interfaces/i_udsroutinef000` | UDS RoutineControl F000 callback interface |
+| `st/rexroth_controller_4x/functions` | CAN/UDS trampolines and callback registration |
+| `st/rexroth_controller_4x/function_blocks/canrxlogger` | Example CAN receive callback implementation |
 | `project/` | CODESYS `.object` project data |
+| `.vscode/` | CODESYS helper scripts and VS Code tasks |
 
 The library namespace is `RC4x`.
 
 ## Registering a CAN callback
 
-Implement `I_BdsCanRxCallback` by defining `CanRxCallback`:
+Implement `I_CanRx` by defining `CanRxCallback`:
 
 ```iecst
 METHOD CanRxCallback
@@ -56,41 +60,73 @@ VAR_INPUT
 END_VAR
 ```
 
-Register the callback object for a channel using
-`registerCanRxCallback`:
+Register the callback object using `registerCallback`:
 
 ```iecst
-xRegistered := registerCanRxCallback(
-    chnl_e := bds_can_Chnl_te.BDS_CAN_1_D,
-    itf := callbackInterface
+xRegistered := registerCallback(
+    itf := callbackInterface,
+    flags := 0
 );
 ```
 
-The callback is added to the fan-out category corresponding to the supplied
-channel. CAN channels 1 through 4 map to `CAN1_RX_E` through `CAN4_RX_E`.
-
-For direct control of the global fan-out instance, use
-`g_CallbackFanout_fb.RegisterCallback` and
-`g_CallbackFanout_fb.UnregisterCallback`:
+A zero `flags` value registers the callback for every CAN channel and every
+UDS RoutineControl subservice. Use the same non-zero mask when registering and
+unregistering a callback:
 
 ```iecst
-xRegistered := g_CallbackFanout_fb.RegisterCallback(
+xRegistered := registerCallback(
     itf := callbackInterface,
-    callbackFanout_e := CallbackFanout_te.CAN1_RX_E
+    flags := callbackMask
 );
 
-xUnregistered := g_CallbackFanout_fb.UnregisterCallback(
+xUnregistered := unregisterCallback(
     itf := callbackInterface,
-    callbackFanout_e := CallbackFanout_te.CAN1_RX_E
+    flags := callbackMask
 );
 ```
+
+Both registration functions use the shared `g_callbackFanout`
+`CANNY.RegisteredInterfaces` instance. `unregisterCallback` takes the same
+interface and filter flags as `registerCallback`.
+
+## Explicit trampoline registration
+
+Registering a callback object only adds it to the local interface fan-out.
+Applications must explicitly register each required BDS trampoline after the
+BDS APIs are available. This separation allows an application to enable CAN
+channels individually.
+
+Register a CAN channel by passing its `bds_can_Chnl_te` value:
+
+```iecst
+err_u16 := can_registerRxTrampoline(
+    chnl_e := bds_can_Chnl_te.BDS_CAN_1_D
+);
+
+IF err_u16 <> 0 THEN
+    // Handle the BDS CAN registration error.
+END_IF
+```
+
+Repeat the call for each CAN channel that the application uses. Supported
+values are `BDS_CAN_1_D` through `BDS_CAN_4_D`; an unsupported channel returns
+`BDS_CAN_ERR_CFG_NOTALLOWED_DU16`.
+
+Register the UDS RoutineControl F000 trampoline once:
+
+```iecst
+err_u16 := uds_registerRoutineF000Trampoline();
+```
+
+The CAN and UDS registration functions return the BDS API status as `UINT`.
+The application should check that status and perform registration before
+registering callback objects that depend on these BDS services.
 
 ## Callback behaviour
 
-When BDS receives a frame, the corresponding trampoline forwards the frame
-fields to `g_CallbackFanout_fb.FanoutCanRx`. The fan-out iterates through the
-registered interfaces and calls `CanRxCallback` on objects registered for that
-CAN channel.
+When BDS receives a frame, the corresponding CAN trampoline forwards the frame
+fields to `can_fanOutRx`. The fan-out iterates through the registered
+interfaces and calls `CanRxCallback` on matching objects.
 
 The callback receives:
 
@@ -100,11 +136,49 @@ The callback receives:
 - `numBytes_u8`: number of bytes in the frame.
 - `data_pau8`: pointer to the frame data.
 
-Initialisation registers the four library trampolines with BDS. Applications
-only need to register their callback objects after the library has
-initialised.
+## UDS RoutineControl F000 callbacks
+
+Implement `I_UdsRoutineF000` and define `UdsRoutineF000Callback`:
+
+```iecst
+METHOD UdsRoutineF000Callback : BOOL
+VAR_INPUT
+    dataIn1       : BYTE;
+    status        : BYTE;
+    dataOut1      : POINTER TO BYTE;
+    Error_Code    : POINTER TO BYTE;
+    subservice_u8 : BYTE;
+END_VAR
+```
+
+Register the object with `registerCallback`. The library fans out start,
+stop, and request-results subservices for routine identifier F000. Set the
+BDS response status with `bds_uds_setCallbackStatus` before returning.
+
+The callback return value controls fan-out only: return TRUE after processing
+to stop subsequent callbacks, or FALSE to allow the fan-out to continue.
+
+## CODESYS development utilities
+
+Run the repository utilities from the repository root:
+
+```powershell
+# Extract Structured Text into st/
+python .vscode\extract_st.py
+
+# Preview or apply extracted source updates to project objects
+python .vscode\update_st.py --dry-run
+python .vscode\update_st.py
+
+# Run the Python unit tests
+python -m unittest discover -v -s .vscode -t .
+```
+
+The VS Code tasks beneath `.vscode/tasks.json` also provide extraction,
+watching, formatting, version, release, and test commands. See
+[.vscode/README.md](.vscode/README.md) for utility usage and prerequisites.
 
 ## Licence
 
-The Structured Text sources containing an SPDX licence identifier are licensed
-under the MIT licence.
+The entire repository is licensed under the MIT licence; see [LICENSE](LICENSE).
+Structured Text sources include an SPDX licence identifier.
