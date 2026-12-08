@@ -1,0 +1,45 @@
+@startuml
+title OutDig state machine
+
+skinparam backgroundColor transparent
+skinparam ArrowColor DarkRed
+skinparam state {
+    BorderColor DarkRed
+    BackgroundColor LightYellow
+}
+skinparam note {
+    BorderColor DarkRed
+    BackgroundColor LightYellow
+}
+
+state "cfgDiag_E" as Configure
+state "get_E" as Read
+state "set_E" as Write
+state "rstErr_E" as Reset
+
+[*] --> Configure
+Configure -down-> Read : scan / call bds_outDig_cfgDiag
+
+Read : Each scan reads FlgEna and refreshes get_s.
+Read -down-> Write : scan [ena_l <> FlgEna]
+Read --> Write : Ena write [new value <> ena_l]
+
+Write : If ena_l differs from cached get_s.stFlgEna_l,\nthe scan writes FlgEna via bds_outDig_set.
+Write --> Read : scan [ena_l <> get_s.stFlgEna_l]\nafter write
+
+Read --> Reset : RstErr() / call bds_outDig_rstErr
+Reset : Each scan reads FlgEna, which refreshes get_s via bds_outDig_get.
+Reset -right-> Read : scan [fresh timer bit = 0]
+Reset : Remains here while get_s.statusDiag_b.stReacvnTmrNotElapsed_b1 is set.
+
+note right of Configure
+  Changing a diagnostic option through an Ena*
+  diagnostic method selects cfgDiag_E from any state.
+end note
+
+note left of Reset
+  The reset state polls BDS through FlgEna each scan.
+  RstErr() does not wait for the two-second
+  reactivation period; the state checks the timer bit.
+end note
+@enduml
