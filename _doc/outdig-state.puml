@@ -1,4 +1,4 @@
-@startuml
+@startuml outdig-state
 title OutDig state machine
 
 skinparam backgroundColor transparent
