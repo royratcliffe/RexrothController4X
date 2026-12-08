@@ -10,6 +10,7 @@
 !/st/
 !/README.md
 !/LICENSE
+!/.STweep
 !/_doc/
 
 # Do not ignore .gitignore files
