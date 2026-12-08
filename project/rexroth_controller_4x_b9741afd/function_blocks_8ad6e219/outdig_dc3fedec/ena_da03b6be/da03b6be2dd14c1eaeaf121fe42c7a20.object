@@ -37,7 +37,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)PROPERTY Ena : BOOL",
+                  "TextBlobForSerialisation": "(string)/// Gets or requests the output's digital state.\n/// A requested change is applied by the function block on its next execution.\nPROPERTY Ena : BOOL\n",
                   "LineInfoPersistence": "(string)da03b6be-2dd1-4c1e-aeaf-121fe42c7a20_Decl_LineIds"
                 }
               }

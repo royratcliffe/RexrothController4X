@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)VAR\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Sets the output state requested for the next function-block execution.\nVAR\nEND_VAR\n",
                   "LineInfoPersistence": "(string)af3e23fa-1b8b-48c3-b58c-abca05595da6_Decl_LineIds"
                 }
               }

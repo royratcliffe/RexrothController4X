@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)VAR\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Reads the output state and diagnostic information from BDS.\nVAR\nEND_VAR\n",
                   "LineInfoPersistence": "(string)0774cd5c-82a8-456b-beb2-a262d7496080_Decl_LineIds"
                 }
               }

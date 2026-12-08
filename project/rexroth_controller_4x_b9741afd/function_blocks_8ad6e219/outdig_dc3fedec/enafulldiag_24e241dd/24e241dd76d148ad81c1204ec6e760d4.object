@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)METHOD EnaFullDiag\nVAR_INPUT\n\tena_l : BOOL;\nEND_VAR\nVAR\n\tdi_l : BOOL := NOT ena_l;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Enables or disables full diagnostics for the selected output.\n/// Disabling test pulses is supported only for high-power outputs and limits\n/// fault detection and healing.\nMETHOD EnaFullDiag\nVAR_INPUT\n\t/// TRUE enables full diagnostics; FALSE disables them.\n\tena_l : BOOL;\nEND_VAR\nVAR\n\tdi_l : BOOL := NOT ena_l;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)24e241dd-76d1-48ad-81c1-204ec6e760d4_Decl_LineIds"
                 }
               }

@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)METHOD EnaNonHotSCDetn\nVAR_INPUT\n\tena_l : BOOL;\nEND_VAR\nVAR\n\tdi_l : BOOL := NOT ena_l;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Enables or disables non-hot short-circuit detection for the selected output.\n/// A disabled detector cannot detect or heal non-hot short-circuit faults.\nMETHOD EnaNonHotSCDetn\nVAR_INPUT\n\t/// TRUE enables detection; FALSE disables it.\n\tena_l : BOOL;\nEND_VAR\nVAR\n\tdi_l : BOOL := NOT ena_l;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)13859785-f241-449c-acfc-ba61c82fad97_Decl_LineIds"
                 }
               }

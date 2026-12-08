@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)VAR\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Sets the selected output to the supplied digital state through BDS.\nVAR\nEND_VAR\n",
                   "LineInfoPersistence": "(string)bf391d20-059d-41d3-804c-c8b7e60c30d5_Decl_LineIds"
                 }
               }

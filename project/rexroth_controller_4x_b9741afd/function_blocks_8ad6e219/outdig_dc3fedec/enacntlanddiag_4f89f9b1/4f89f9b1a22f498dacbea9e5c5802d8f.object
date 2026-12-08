@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)METHOD EnaCntlAndDiag\nVAR_INPUT\n\tena_l : BOOL;\nEND_VAR\nVAR\n\tdi_l : BOOL := NOT ena_l;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Enables or disables control and diagnostics for the selected output.\n/// Disabling control also disables diagnostics; configure unused outputs\n/// before the function block's next execution.\nMETHOD EnaCntlAndDiag\nVAR_INPUT\n\t/// TRUE enables control and diagnostics; FALSE disables both.\n\tena_l : BOOL;\nEND_VAR\nVAR\n\tdi_l : BOOL := NOT ena_l;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)4f89f9b1-a22f-498d-acbe-a9e5c5802d8f_Decl_LineIds"
                 }
               }

@@ -37,7 +37,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)PROPERTY FlgEna : BOOL",
+                  "TextBlobForSerialisation": "(string)/// Gets the BDS-reported output state or sets it immediately through BDS.\nPROPERTY FlgEna : BOOL\n",
                   "LineInfoPersistence": "(string)464a1efa-fb5d-4fa1-bf76-f7b233632c84_Decl_LineIds"
                 }
               }
