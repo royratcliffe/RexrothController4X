@@ -38,7 +38,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)IF ena_l <> Ena AND OutDig_te.get_E = outDig_e THEN\n\toutDig_e := OutDig_te.set_E;\nEND_IF\n\nena_l := Ena;\n",
+                  "TextBlobForSerialisation": "(string)(* Jump directly to setting the output at the next scan cycle. But only\n   if the enable state has changed and \"getting\" is the current state.\n   This is an optimisation to shorten the reaction time when the enable\n   state changes. *)\nIF ena_l <> Ena AND OutDig_te.get_E = outDig_e THEN\n\toutDig_e := OutDig_te.set_E;\nEND_IF\n\nena_l := Ena;\n",
                   "LineInfoPersistence": "(string)af3e23fa-1b8b-48c3-b58c-abca05595da6_Impl_LineIds"
                 }
               }
