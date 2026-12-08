@@ -45,6 +45,45 @@ standard library.
 
 The library namespace is `RC4x`.
 
+## Digital output function block
+
+`OutDig` wraps the BDS digital-output `cfgDiag`, `set`, `get`, and `rstErr`
+APIs. Supply the connector-assigned output signal as `signal_u8` when the
+function block is initialised. Its `statusCfgDiag_e`, `statusSet_e`, and
+`statusGet_e` outputs expose the status returned by the corresponding BDS
+calls; compare them with `bds_outCmn_ok_E` before treating a call as
+successful.
+
+Use the `Ena` property to request the output state. The block applies a
+changed request through `bds_outDig_set`. The `FlgEna` setter calls
+`bds_outDig_set` directly, while its getter refreshes the cached response from
+`bds_outDig_get`. `RstErr()` calls
+`bds_outDig_rstErr` to reset a detected fault and request that the output be
+unlocked. A fault must first be cleared, and a high-power output may require a
+two-second reactivation wait after a hot short circuit or over-current fault.
+
+The diagnostic methods configure options for the selected output. Their
+`ena_l` argument is an enable flag:
+
+| Method | `TRUE` | `FALSE` |
+| --- | --- | --- |
+| `EnaCntlAndDiag` | Enable output control and diagnostics | Disable the output and its diagnostics |
+| `EnaFullDiag` | Enable full diagnostics and test pulses | Disable full diagnostics and test pulses |
+| `EnaOpenLoadDetn` | Enable open-load detection | Disable open-load detection |
+| `EnaNonHotSCDetn` | Enable non-hot short-circuit detection | Disable non-hot short-circuit detection |
+
+These settings are enabled by default. Configuration changes are applied on
+the next execution of the function block. Configure outputs that should be
+inactive during start-up before that execution. Disabling test pulses is
+supported only for high-power outputs and reduces fault detection and healing.
+Disabling open-load or non-hot short-circuit detection prevents those faults
+from being detected and healed.
+
+`get` provides the output's commanded state, measured current, diagnostic bits,
+and API status; current measurement is available only on high-power outputs.
+Use the diagnostic status to check for faults before resetting or re-enabling
+an output.
+
 ## Registering a CAN callback
 
 Implement `I_CanRx` by defining `CanRxCallback`:
