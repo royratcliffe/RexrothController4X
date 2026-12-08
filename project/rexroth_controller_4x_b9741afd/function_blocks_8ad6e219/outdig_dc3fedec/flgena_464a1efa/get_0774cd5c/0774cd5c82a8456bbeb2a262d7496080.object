@@ -38,7 +38,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)get_s := bds_outDig_get(signal_e);\n",
+                  "TextBlobForSerialisation": "(string)get_s  := bds_outDig_get(signal_e);\nFlgEna := get_s.stFlgEna_l;\n",
                   "LineInfoPersistence": "(string)0774cd5c-82a8-456b-beb2-a262d7496080_Impl_LineIds"
                 }
               }

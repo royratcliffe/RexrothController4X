@@ -38,7 +38,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)ena_l := Ena;\n",
+                  "TextBlobForSerialisation": "(string)IF ena_l <> Ena AND OutDig_te.get_E = outDig_e THEN\n\toutDig_e := OutDig_te.set_E;\nEND_IF\n\nena_l := Ena;\n",
                   "LineInfoPersistence": "(string)af3e23fa-1b8b-48c3-b58c-abca05595da6_Impl_LineIds"
                 }
               }

@@ -38,7 +38,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)cfgDiag_l := diagParam_s.diFullDiag_l <> di_l;\ndiagParam_s.diFullDiag_l := di_l;\n",
+                  "TextBlobForSerialisation": "(string)IF diagParam_s.diFullDiag_l <> di_l THEN\n\toutDig_e := OutDig_te.cfgDiag_E;\nEND_IF\n\ndiagParam_s.diFullDiag_l := di_l;\n",
                   "LineInfoPersistence": "(string)24e241dd-76d1-48ad-81c1-204ec6e760d4_Impl_LineIds"
                 }
               }

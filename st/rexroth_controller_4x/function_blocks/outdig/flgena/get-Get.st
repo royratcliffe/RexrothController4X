@@ -4,4 +4,5 @@ VAR
 END_VAR
 
 (* --- Implementation --- *)
-get_s := bds_outDig_get(signal_e);
+get_s  := bds_outDig_get(signal_e);
+FlgEna := get_s.stFlgEna_l;

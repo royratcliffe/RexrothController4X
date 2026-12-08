@@ -5,18 +5,11 @@ FUNCTION_BLOCK OutDig
 VAR_INPUT
 END_VAR
 VAR_OUTPUT
-	/// Status returned by the diagnostic-configuration call.
-	statusCfgDiag_e : bds_outCmn_statusApi_te;
-	/// Status returned by the output-state set call.
-	statusSet_e     : bds_outCmn_statusApi_te;
-	/// Status returned by the output-state and diagnostic read call.
-	statusGet_e     : bds_outCmn_statusApi_te;
 END_VAR
 VAR
 	/// Connector-assigned signal name of the output.
-	signal_e    : USINT;
-	/// Applies the diagnostic configuration on the next function-block execution.
-	cfgDiag_l   : BOOL := TRUE;
+	signal_e : USINT;
+	outDig_e : OutDig_te := OutDig_te.cfgDiag_E;
 	/// Requested output state, refreshed from the BDS status after execution.
 	ena_l       : BOOL;
 	diagParam_s : bds_outCmn_diagParam_ts;
@@ -27,16 +20,20 @@ VAR
 END_VAR
 
 (* --- Implementation --- *)
-IF cfgDiag_l THEN
+CASE outDig_e OF
+OutDig_te.cfgDiag_E:
 	cfgDiag_s := bds_outDig_cfgDiag(signal_e, diagParam_s);
-	cfgDiag_l := FALSE;
-END_IF
-
-IF ena_l <> get_s.stFlgEna_l THEN
-	FlgEna := ena_l;
-END_IF
-
-ena_l           := FlgEna;
-statusCfgDiag_e := cfgDiag_s.statusApi_e;
-statusSet_e     := set_s.statusApi_e;
-statusGet_e     := get_s.statusApi_e;
+	outDig_e := OutDig_te.get_E;
+OutDig_te.set_E:
+	IF ena_l <> get_s.stFlgEna_l THEN
+		FlgEna := ena_l;
+	END_IF
+OutDig_te.get_E:
+	IF ena_l <> FlgEna THEN
+		outDig_e := OutDig_te.set_E;
+	END_IF
+OutDig_te.rstErr_E:
+	IF get_s.statusDiag_b.stReacvnTmrNotElapsed_b1 = 0 THEN
+		outDig_e := OutDig_te.get_E;
+	END_IF
+END_CASE

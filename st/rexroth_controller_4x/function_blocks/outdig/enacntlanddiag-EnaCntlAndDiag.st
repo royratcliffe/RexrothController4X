@@ -12,5 +12,8 @@ VAR
 END_VAR
 
 (* --- Implementation --- *)
-cfgDiag_l := diagParam_s.diCntlAndDiag_l <> di_l;
+IF diagParam_s.diCntlAndDiag_l <> di_l THEN
+	outDig_e := OutDig_te.cfgDiag_E;
+END_IF
+
 diagParam_s.diCntlAndDiag_l := di_l;
