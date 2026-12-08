@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Resets output diagnostic faults and requests that the output be unlocked.\n/// The fault must be cleared first; high-power outputs may require a two-second\n/// reactivation wait after a hot short circuit or over-current fault.\nMETHOD RstErr\nVAR_INPUT\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Resets output diagnostic faults and requests that the output be unlocked.\n/// After a hot short circuit or over-current fault, BDS keeps a high-power\n/// output locked for a two-second reactivation period. This method does not\n/// wait for the timer.\n///\n/// Poll `bds_outDig_get`. On a successful read, a TRUE value for\n/// `statusDiag_b.stReacvnTmrNotElapsed_b1` means the wait is still active.\n/// Call this method once the bit is FALSE and the underlying fault has cleared.\n/// After a successful over-current reset, use `bds_outDig_set` to switch the\n/// output on again if needed; the reset alone does not switch it on.\nMETHOD RstErr\nVAR_INPUT\nEND_VAR\n",
                   "LineInfoPersistence": "(string)f05a8625-a24b-4446-8371-260b772b99c4_Decl_LineIds"
                 }
               }
