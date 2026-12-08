@@ -62,7 +62,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)CASE outDig_e OF\nOutDig_te.cfgDiag_E:\n\tcfgDiag_s := bds_outDig_cfgDiag(signal_e, diagParam_s);\n\toutDig_e := OutDig_te.get_E;\nOutDig_te.set_E:\n\tIF ena_l <> get_s.stFlgEna_l THEN\n\t\tFlgEna := ena_l;\n\tEND_IF\nOutDig_te.get_E:\n\tIF ena_l <> FlgEna THEN\n\t\toutDig_e := OutDig_te.set_E;\n\tEND_IF\nOutDig_te.rstErr_E:\n\tIF get_s.statusDiag_b.stReacvnTmrNotElapsed_b1 = 0 THEN\n\t\toutDig_e := OutDig_te.get_E;\n\tEND_IF\nEND_CASE\n",
+                  "TextBlobForSerialisation": "(string)CASE outDig_e OF\nOutDig_te.cfgDiag_E:\n\tcfgDiag_s := bds_outDig_cfgDiag(signal_e, diagParam_s);\n\toutDig_e  := OutDig_te.get_E;\nOutDig_te.set_E:\n\tIF ena_l <> get_s.stFlgEna_l THEN\n\t\tFlgEna   := ena_l;\n\t\toutDig_e := OutDig_te.get_E;\n\tEND_IF\nOutDig_te.get_E:\n\tIF ena_l <> FlgEna THEN\n\t\toutDig_e := OutDig_te.set_E;\n\tEND_IF\nOutDig_te.rstErr_E:\n\tflgEna_l := FlgEna;\n\n\tIF get_s.statusDiag_b.stReacvnTmrNotElapsed_b1 = 0 THEN\n\t\toutDig_e := OutDig_te.get_E;\n\tEND_IF\nEND_CASE\n",
                   "LineInfoPersistence": "(string)dc3fedec-4606-4a74-94b0-78b57615b5ae_Impl_LineIds"
                 }
               }
@@ -74,13 +74,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Controls a BODAS digital output and its diagnostic configuration.\n/// Initialise with the connector-assigned output signal using `signal_u8`.\nFUNCTION_BLOCK OutDig\nVAR_INPUT\nEND_VAR\nVAR_OUTPUT\nEND_VAR\nVAR\n\t/// Connector-assigned signal name of the output.\n\tsignal_e : USINT;\n\toutDig_e : OutDig_te := OutDig_te.cfgDiag_E;\n\t/// Requested output state, refreshed from the BDS status after execution.\n\tena_l       : BOOL;\n\tdiagParam_s : bds_outCmn_diagParam_ts;\n\tcfgDiag_s   : bds_outDig_cfgDiag_ts;\n\tset_s       : bds_outDig_set_ts;\n\tget_s       : bds_outDig_get_ts;\n\trstErr_s    : bds_outDig_rstErr_ts;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Controls a BODAS digital output and its diagnostic configuration.\n/// Initialise with the connector-assigned output signal using `signal_u8`.\n{attribute 'analysis' := '-62'}\nFUNCTION_BLOCK OutDig\nVAR_INPUT\nEND_VAR\nVAR_OUTPUT\nEND_VAR\nVAR\n\t/// Connector-assigned signal name of the output.\n\tsignal_e : USINT;\n\toutDig_e : OutDig_te := OutDig_te.cfgDiag_E;\n\t/// Requested output state, refreshed from the BDS status after execution.\n\tena_l       : BOOL;\n\tdiagParam_s : bds_outCmn_diagParam_ts;\n\tcfgDiag_s   : bds_outDig_cfgDiag_ts;\n\tset_s       : bds_outDig_set_ts;\n\tget_s       : bds_outDig_get_ts;\n\trstErr_s    : bds_outDig_rstErr_ts;\nEND_VAR\nVAR_TEMP\n\tflgEna_l : BOOL;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)dc3fedec-4606-4a74-94b0-78b57615b5ae_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)368",
+          "UniqueIdGenerator": "(string)435",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"

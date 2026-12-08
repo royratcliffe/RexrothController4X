@@ -1,6 +1,7 @@
 (* --- Interface --- *)
 /// Controls a BODAS digital output and its diagnostic configuration.
 /// Initialise with the connector-assigned output signal using `signal_u8`.
+{attribute 'analysis' := '-62'}
 FUNCTION_BLOCK OutDig
 VAR_INPUT
 END_VAR
@@ -18,21 +19,27 @@ VAR
 	get_s       : bds_outDig_get_ts;
 	rstErr_s    : bds_outDig_rstErr_ts;
 END_VAR
+VAR_TEMP
+	flgEna_l : BOOL;
+END_VAR
 
 (* --- Implementation --- *)
 CASE outDig_e OF
 OutDig_te.cfgDiag_E:
 	cfgDiag_s := bds_outDig_cfgDiag(signal_e, diagParam_s);
-	outDig_e := OutDig_te.get_E;
+	outDig_e  := OutDig_te.get_E;
 OutDig_te.set_E:
 	IF ena_l <> get_s.stFlgEna_l THEN
-		FlgEna := ena_l;
+		FlgEna   := ena_l;
+		outDig_e := OutDig_te.get_E;
 	END_IF
 OutDig_te.get_E:
 	IF ena_l <> FlgEna THEN
 		outDig_e := OutDig_te.set_E;
 	END_IF
 OutDig_te.rstErr_E:
+	flgEna_l := FlgEna;
+
 	IF get_s.statusDiag_b.stReacvnTmrNotElapsed_b1 = 0 THEN
 		outDig_e := OutDig_te.get_E;
 	END_IF
