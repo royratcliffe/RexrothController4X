@@ -1,4 +1,5 @@
 (* --- Interface --- *)
+/// Reads the output state and diagnostic information from BDS.
 VAR
 END_VAR
 

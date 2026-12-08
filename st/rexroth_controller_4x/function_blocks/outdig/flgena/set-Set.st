@@ -1,4 +1,5 @@
 (* --- Interface --- *)
+/// Sets the selected output to the supplied digital state through BDS.
 VAR
 END_VAR
 

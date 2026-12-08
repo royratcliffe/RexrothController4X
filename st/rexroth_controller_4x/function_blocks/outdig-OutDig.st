@@ -1,16 +1,23 @@
 (* --- Interface --- *)
+/// Controls a BODAS digital output and its diagnostic configuration.
+/// Initialise with the connector-assigned output signal using `signal_u8`.
 FUNCTION_BLOCK OutDig
 VAR_INPUT
 END_VAR
 VAR_OUTPUT
+	/// Status returned by the diagnostic-configuration call.
 	statusCfgDiag_e : bds_outCmn_statusApi_te;
+	/// Status returned by the output-state set call.
 	statusSet_e     : bds_outCmn_statusApi_te;
+	/// Status returned by the output-state and diagnostic read call.
 	statusGet_e     : bds_outCmn_statusApi_te;
 END_VAR
 VAR
 	/// Connector-assigned signal name of the output.
 	signal_e    : USINT;
+	/// Applies the diagnostic configuration on the next function-block execution.
 	cfgDiag_l   : BOOL := TRUE;
+	/// Requested output state, refreshed from the BDS status after execution.
 	ena_l       : BOOL;
 	diagParam_s : bds_outCmn_diagParam_ts;
 	cfgDiag_s   : bds_outDig_cfgDiag_ts;
