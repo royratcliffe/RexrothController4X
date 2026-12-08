@@ -1,0 +1,2 @@
+(* --- Interface --- *)
+PROPERTY Ena : BOOL

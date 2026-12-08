@@ -57,7 +57,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string){attribute 'conditionalshow'}\n{attribute 'conditionalshow' := 'DevMode'}\n{attribute 'hide'}\nVAR_GLOBAL CONSTANT\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string){attribute 'conditionalshow'}\n{attribute 'conditionalshow' := 'DevMode'}\n{attribute 'hide'}\nVAR_GLOBAL CONSTANT\n\tdiagParam_inhibit_s   : bds_outCmn_diagParam_ts := (diFullDiag_l := TRUE, diCntlAndDiag_l := TRUE, diOpenLoadDetn_l := TRUE, diNonHotSCDetn_l := TRUE);\nEND_VAR\n",
                   "LineInfoPersistence": "(string)61a71296-3b39-4b4c-9e67-cea520fcd5cc_Decl_LineIds"
                 }
               }

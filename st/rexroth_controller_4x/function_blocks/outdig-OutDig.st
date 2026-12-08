@@ -1,0 +1,34 @@
+(* --- Interface --- *)
+FUNCTION_BLOCK OutDig
+VAR_INPUT
+END_VAR
+VAR_OUTPUT
+	statusCfgDiag_e : bds_outCmn_statusApi_te;
+	statusSet_e     : bds_outCmn_statusApi_te;
+	statusGet_e     : bds_outCmn_statusApi_te;
+END_VAR
+VAR
+	/// Connector-assigned signal name of the output.
+	signal_e    : USINT;
+	cfgDiag_l   : BOOL := TRUE;
+	ena_l       : BOOL;
+	diagParam_s : bds_outCmn_diagParam_ts;
+	cfgDiag_s   : bds_outDig_cfgDiag_ts;
+	set_s       : bds_outDig_set_ts;
+	get_s       : bds_outDig_get_ts;
+END_VAR
+
+(* --- Implementation --- *)
+IF cfgDiag_l THEN
+	cfgDiag_s := bds_outDig_cfgDiag(signal_e, diagParam_s);
+	cfgDiag_l := FALSE;
+END_IF
+
+IF ena_l <> get_s.stFlgEna_l THEN
+	FlgEna := ena_l;
+END_IF
+
+ena_l           := FlgEna;
+statusCfgDiag_e := cfgDiag_s.statusApi_e;
+statusSet_e     := set_s.statusApi_e;
+statusGet_e     := get_s.statusApi_e;
