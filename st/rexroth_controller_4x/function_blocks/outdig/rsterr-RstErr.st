@@ -14,5 +14,7 @@ VAR_INPUT
 END_VAR
 
 (* --- Implementation --- *)
-rstErr_s := bds_outDig_rstErr(signal_e);
-outDig_e := OutDig_te.rstErr_E;
+IF outDig_e <> OutDig_te.rstErr_E THEN
+	rstErr_s := bds_outDig_rstErr(signal_e);
+	outDig_e := OutDig_te.rstErr_E;
+END_IF
