@@ -16,6 +16,7 @@ VAR
 	cfgDiag_s   : bds_outDig_cfgDiag_ts;
 	set_s       : bds_outDig_set_ts;
 	get_s       : bds_outDig_get_ts;
+	rstErr_s    : bds_outDig_rstErr_ts;
 END_VAR
 
 (* --- Implementation --- *)
