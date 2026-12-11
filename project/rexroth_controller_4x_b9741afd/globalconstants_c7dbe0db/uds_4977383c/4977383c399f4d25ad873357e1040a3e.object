@@ -6,7 +6,7 @@
         "@Value": {
           "Guid": "(Guid)4977383c-399f-4d25-ad87-3357e1040a3e",
           "ParentGuid": "(Guid)00000000-0000-0000-0000-000000000000",
-          "Name": "(string)GVL_UDS",
+          "Name": "(string)UDS",
           "Properties": {
             "@Type": "2c41fa04:IDictionary",
             "@Value": [
@@ -57,7 +57,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string){attribute 'qualified_only'}\n{attribute 'conditionalshow'}\n{attribute 'conditionalshow' := 'DevMode'}\nVAR_GLOBAL CONSTANT\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string){attribute 'qualified_only'}\n{attribute 'conditionalshow'}\n{attribute 'conditionalshow' := 'DevMode'}\nVAR_GLOBAL CONSTANT\n\tSUB_SERVICE_START_DU8  : BYTE := 1;\n\tSUB_SERVICE_STOP_DU8   : BYTE := 2;\n\tSUB_SERVICE_RESULT_DU8 : BYTE := 3;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)4977383c-399f-4d25-ad87-3357e1040a3e_Decl_LineIds"
                 }
               }
