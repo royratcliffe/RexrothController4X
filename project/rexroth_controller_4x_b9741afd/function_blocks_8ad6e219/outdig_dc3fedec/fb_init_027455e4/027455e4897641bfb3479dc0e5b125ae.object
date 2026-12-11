@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Stores the connector-assigned output signal for this instance.\nMETHOD FB_Init : BOOL\nVAR_INPUT\n\tbInitRetains : BOOL;\n\tbInCopyCode  : BOOL;\n\t/// Connector-assigned signal identifier of the output to control.\n\tsignal_u8    : USINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Stores the connector-assigned output signal for this instance.\nMETHOD FB_Init : BOOL\nVAR_INPUT\n\tbInitRetains : BOOL;\n\tbInCopyCode  : BOOL;\n\t/// Connector-assigned signal identifier of the output to control.\n\tsignal_u8 : USINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)027455e4-8976-41bf-b347-9dc0e5b125ae_Decl_LineIds"
                 }
               }

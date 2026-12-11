@@ -5,7 +5,7 @@ VAR_INPUT
 	bInitRetains : BOOL;
 	bInCopyCode  : BOOL;
 	/// Connector-assigned signal identifier of the output to control.
-	signal_u8    : USINT;
+	signal_u8 : USINT;
 END_VAR
 
 (* --- Implementation --- *)

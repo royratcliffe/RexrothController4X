@@ -43,7 +43,7 @@
               }
             }
           },
-          "UniqueIdGenerator": "(string)1"
+          "UniqueIdGenerator": "(string)3"
         }
       },
       "TypeInfos": {

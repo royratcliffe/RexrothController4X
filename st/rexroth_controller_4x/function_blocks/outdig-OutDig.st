@@ -25,20 +25,16 @@ END_VAR
 
 (* --- Implementation --- *)
 CASE outDig_e OF
-OutDig_te.cfgDiag_E:
-	cfgDiag_s := bds_outDig_cfgDiag(signal_e, diagParam_s);
-	outDig_e  := OutDig_te.get_E;
-OutDig_te.set_E:
-	IF ena_l <> get_s.stFlgEna_l THEN
+OutDig_te.cfgDiag_E: cfgDiag_s := bds_outDig_cfgDiag(signal_e, diagParam_s);
+	outDig_e                   := OutDig_te.get_E;
+OutDig_te.set_E: IF ena_l <> get_s.stFlgEna_l THEN
 		FlgEna   := ena_l;
 		outDig_e := OutDig_te.get_E;
 	END_IF
-OutDig_te.get_E:
-	IF ena_l <> FlgEna THEN
+OutDig_te.get_E: IF ena_l <> FlgEna THEN
 		outDig_e := OutDig_te.set_E;
 	END_IF
-OutDig_te.rstErr_E:
-	flgEna_l := FlgEna;
+OutDig_te.rstErr_E: flgEna_l := FlgEna;
 
 	IF get_s.statusDiag_b.stReacvnTmrNotElapsed_b1 = 0 THEN
 		outDig_e := OutDig_te.get_E;
