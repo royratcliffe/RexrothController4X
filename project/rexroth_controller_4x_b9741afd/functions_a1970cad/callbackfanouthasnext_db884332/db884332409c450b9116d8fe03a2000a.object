@@ -74,13 +74,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)FUNCTION callbackFanoutHasNext : BOOL\nVAR_IN_OUT\n\topaque : USINT;\nEND_VAR\nVAR_OUTPUT\n\titf : __SYSTEM.IQueryInterface;\n\tflags : BYTE;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)FUNCTION callbackFanoutHasNext : BOOL\nVAR_IN_OUT\n\topaque : USINT;\nEND_VAR\nVAR_OUTPUT\n\titf   : __SYSTEM.IQueryInterface;\n\tflags : BYTE;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)db884332-409c-450b-9116-d8fe03a2000a_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)16",
+          "UniqueIdGenerator": "(string)25",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"

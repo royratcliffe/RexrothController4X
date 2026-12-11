@@ -4,9 +4,9 @@
       "Graph": {
         "@Type": "81297157",
         "@Value": {
-          "Guid": "(Guid)2d19eb42-ae17-4a77-8e01-8c1f24379d90",
+          "Guid": "(Guid)b0cb03f8-da6a-43de-83d6-c5d69e7c23db",
           "ParentGuid": "(Guid)00000000-0000-0000-0000-000000000000",
-          "Name": "(string)POU",
+          "Name": "(string)can_trampolineBusOff2",
           "Properties": {
             "@Type": "2c41fa04:IDictionary",
             "@Value": [
@@ -62,8 +62,8 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)cfgDiag_s := bds_outDig_cfgDiag(signal_e, diagParam_inhibit_s);\nPOU       := cfgDiag_s.statusApi_e;\n",
-                  "LineInfoPersistence": "(string)2d19eb42-ae17-4a77-8e01-8c1f24379d90_Impl_LineIds"
+                  "TextBlobForSerialisation": "(string)can_fanOutBusOff(bds_can_Chnl_te.BDS_CAN_2_D, status_u16);\n",
+                  "LineInfoPersistence": "(string)b0cb03f8-da6a-43de-83d6-c5d69e7c23db_Impl_LineIds"
                 }
               }
             }
@@ -74,13 +74,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)FUNCTION POU : bds_outCmn_statusApi_te\nVAR_INPUT\n\t/// Connector-assigned signal name of the output.\n\tsignal_e : USINT;\nEND_VAR\nVAR\n\tcfgDiag_s : bds_outDig_cfgDiag_ts;\nEND_VAR\n",
-                  "LineInfoPersistence": "(string)2d19eb42-ae17-4a77-8e01-8c1f24379d90_Decl_LineIds"
+                  "TextBlobForSerialisation": "(string)FUNCTION can_trampolineBusOff2\nVAR_INPUT\n\tstatus_u16 : UINT;\nEND_VAR\nVAR\nEND_VAR\n",
+                  "LineInfoPersistence": "(string)b0cb03f8-da6a-43de-83d6-c5d69e7c23db_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)25",
+          "UniqueIdGenerator": "(string)262",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"

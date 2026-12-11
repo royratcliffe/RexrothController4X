@@ -62,7 +62,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)uds_fanOutRoutineF000(dataIn1, status, dataOut1, Error_Code, subservice_u8);\n",
+                  "TextBlobForSerialisation": "(string)uds_fanOutRoutineF000(dataIn1_u8, status_u8, dataOut1_pu8, errorCode_pu8, subService_u8);\n",
                   "LineInfoPersistence": "(string)23023b1b-0193-4c5c-b4ea-9e069ecf12ae_Impl_LineIds"
                 }
               }
@@ -74,13 +74,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)FUNCTION uds_trampolineRoutineF000\nVAR_INPUT\n\t/// First input data byte for the routine.\n\tdataIn1 : BYTE;\n\t/// Status value supplied by the BDS UDS module.\n\tstatus : BYTE;\n\t/// Pointer to the routine's output data.\n\tdataOut1 : POINTER TO BYTE;\n\t/// Pointer to the routine's error-code byte.\n\tError_Code : POINTER TO BYTE;\n\t/// RoutineControl subfunction: 1=start, 2=stop, 3=request results.\n\tsubservice_u8 : BYTE;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)FUNCTION uds_trampolineRoutineF000\nVAR_INPUT\n\t/// First input data byte for the routine.\n\tdataIn1_u8 : BYTE;\n\t/// Status value supplied by the BDS UDS module.\n\tstatus_u8 : BYTE;\n\t/// Pointer to the routine's output data.\n\tdataOut1_pu8 : POINTER TO BYTE;\n\t/// Pointer to the routine's error-code byte.\n\terrorCode_pu8 : POINTER TO BYTE;\n\t/// Routine Control sub-function: 1=start, 2=stop, 3=request results.\n\tsubService_u8 : BYTE;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)23023b1b-0193-4c5c-b4ea-9e069ecf12ae_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)311",
+          "UniqueIdGenerator": "(string)394",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"
