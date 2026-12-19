@@ -1,4 +1,4 @@
-# RexrothController4X
+# Rexroth Controller 4X
 
 RexrothController4X is a CODESYS library for applications running on Bosch
 Rexroth RC40 and RC41 controllers. Here, `RC4X` is a placeholder for the RC4x
@@ -6,6 +6,13 @@ series, with `X` standing in for the model-specific digit (such as `0` in
 `RC40` or `1` in `RC41`). The library uses CANNY registered interfaces to
 fan BDS CAN frames and UDS RoutineControl F000 requests out to callback
 objects.
+
+This library adds a layer of "sugar" to sweeten development with the
+RC4X. The IEC Structured Text keeps BDS C API calls, function-block state,
+callbacks, and CANNY interfaces explicit and type-checked, while
+remaining easy to inspect, edit, and maintain alongside the extracted
+`.st` sources. This makes the library predictable on RC4X controllers
+and avoids introducing an additional runtime layer or language boundary.
 
 The library source is stored as Structured Text beneath `st/`. The CODESYS
 project data is stored beneath `project/`.

@@ -1,4 +1,5 @@
 (* --- Interface --- *)
+{attribute 'analysis' := '-62'}
 /// Resets output diagnostic faults and requests that the output be unlocked.
 /// After a hot short circuit or over-current fault, BDS keeps a high-power
 /// output locked for a two-second reactivation period. This method does not
@@ -9,12 +10,14 @@
 /// Call this method once the bit is FALSE and the underlying fault has cleared.
 /// After a successful over-current reset, use `bds_outDig_set` to switch the
 /// output on again if needed; the reset alone does not switch it on.
-METHOD RstErr
+METHOD RstErr : BOOL
 VAR_INPUT
+END_VAR
+VAR
+	rstErr_s : bds_outDig_rstErr_ts;
 END_VAR
 
 (* --- Implementation --- *)
-IF outDig_e <> OutDig_te.rstErr_E THEN
-	rstErr_s := bds_outDig_rstErr(signal_e);
-	outDig_e := OutDig_te.rstErr_E;
-END_IF
+rstErr_s    := bds_outDig_rstErr(signal_e);
+statusApi_e := rstErr_s.statusApi_e;
+RstErr      := bds_outCmn_statusApi_te.bds_outCmn_ok_E = rstErr_s.statusApi_e;

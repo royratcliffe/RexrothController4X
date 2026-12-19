@@ -62,7 +62,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)CASE chnl_e OF\nbds_can_Chnl_te.BDS_CAN_1_D: can_registerBusOffTrampoline := bds_can_registerBusOffCallback(bds_can_Chnl_te.BDS_CAN_1_D, ADR(can_trampolineBusOff1));\nbds_can_Chnl_te.BDS_CAN_2_D: can_registerBusOffTrampoline := bds_can_registerBusOffCallback(bds_can_Chnl_te.BDS_CAN_2_D, ADR(can_trampolineBusOff2));\nbds_can_Chnl_te.BDS_CAN_3_D: can_registerBusOffTrampoline := bds_can_registerBusOffCallback(bds_can_Chnl_te.BDS_CAN_3_D, ADR(can_trampolineBusOff3));\nbds_can_Chnl_te.BDS_CAN_4_D: can_registerBusOffTrampoline := bds_can_registerBusOffCallback(bds_can_Chnl_te.BDS_CAN_4_D, ADR(can_trampolineBusOff4));\nELSE\n\tcan_registerBusOffTrampoline := BDS_CAN_ERR_CFG_NOTALLOWED_DU16;\nEND_CASE\n",
+                  "TextBlobForSerialisation": "(string)CASE chnl_e OF\nbds_can_Chnl_te.BDS_CAN_1_D:\n\tcan_registerBusOffTrampoline := bds_can_registerBusOffCallback(bds_can_Chnl_te.BDS_CAN_1_D, ADR(can_trampolineBusOff1));\nbds_can_Chnl_te.BDS_CAN_2_D:\n\tcan_registerBusOffTrampoline := bds_can_registerBusOffCallback(bds_can_Chnl_te.BDS_CAN_2_D, ADR(can_trampolineBusOff2));\nbds_can_Chnl_te.BDS_CAN_3_D:\n\tcan_registerBusOffTrampoline := bds_can_registerBusOffCallback(bds_can_Chnl_te.BDS_CAN_3_D, ADR(can_trampolineBusOff3));\nbds_can_Chnl_te.BDS_CAN_4_D:\n\tcan_registerBusOffTrampoline := bds_can_registerBusOffCallback(bds_can_Chnl_te.BDS_CAN_4_D, ADR(can_trampolineBusOff4));\nELSE\n\tcan_registerBusOffTrampoline := BDS_CAN_ERR_CFG_NOTALLOWED_DU16;\nEND_CASE\n",
                   "LineInfoPersistence": "(string)4d329ecb-951f-4a49-993e-fa59b238d5a1_Impl_LineIds"
                 }
               }
@@ -80,7 +80,7 @@
               }
             }
           },
-          "UniqueIdGenerator": "(string)48",
+          "UniqueIdGenerator": "(string)67",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"

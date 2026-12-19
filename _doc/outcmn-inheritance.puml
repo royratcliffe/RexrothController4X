@@ -1,0 +1,151 @@
+@startuml outcmn-inheritance
+title OutCmn function block inheritance
+
+skinparam componentStyle uml1
+skinparam backgroundColor transparent
+skinparam ArrowColor DarkRed
+
+!foreach $element in ["class", "node", "component", "package", "interface", "actor", "participant", "database", "agent", "state", "collections", "object", "note"]
+skinparam $element {
+    BorderColor DarkRed
+    BackgroundColor LightYellow
+}
+!endfor
+
+!foreach $element in ["rectangle", "activity", "activityDiamond", "partition", "usecase", "card", "frame", "folder", "file", "artifact", "cloud", "queue", "stack", "storage", "boundary", "control", "entity"]
+skinparam $element {
+    BorderColor DarkOliveGreen
+    BackgroundColor Honeydew
+}
+!endfor
+
+skinparam stereotypeCBackgroundColor Honeydew
+skinparam stereotypeIBackgroundColor Honeydew
+skinparam stereotypeABackgroundColor Honeydew
+skinparam stereotypeEBackgroundColor Honeydew
+skinparam stereotypeCBorderColor DarkOliveGreen
+skinparam stereotypeIBorderColor DarkOliveGreen
+skinparam stereotypeABorderColor DarkOliveGreen
+skinparam stereotypeEBorderColor DarkOliveGreen
+
+abstract class OutCmn {
+    EN : BOOL = TRUE <<VAR_INPUT>>
+    ENO : BOOL <<VAR_OUTPUT>>
+    signal_e : USINT
+    diagParam_as : ARRAY[1..2] OF bds_outCmn_diagParam_ts
+    statusDiag_b : bds_outCmn_statusDiag_tb
+    statusApi_e : bds_outCmn_statusApi_te
+    FB_Init(bInitRetains : BOOL, bInCopyCode : BOOL, signal_e : USINT) : BOOL
+    Cfg : BOOL {readOnly}
+    Ok : BOOL {readOnly}
+    EnaFullDiag(ena_l : BOOL)
+    EnaCntlAndDiag(ena_l : BOOL)
+    EnaOpenLoadDetn(ena_l : BOOL)
+    EnaNonHotSCDetn(ena_l : BOOL)
+    #CfgDiag(diagParam_s : bds_outCmn_diagParam_ts) : bds_outCmn_statusApi_te {abstract}
+    #Get() {abstract}
+    RstErr() : BOOL {abstract}
+}
+
+class OutClcU {
+    uAct_mV_u16 : UINT
+    uSet_mV_u16 : UINT
+    CfgClc(Kp_u16 : UINT, Ki_u16 : UINT) : BOOL
+    SetPercUBat(ratUBat_permil_u16 : UINT) : BOOL
+    SetVoltage(u_mV_u16 : UINT) : BOOL
+    #CfgDiag(diagParam_s : bds_outCmn_diagParam_ts) : bds_outCmn_statusApi_te
+    #Get()
+    RstErr() : BOOL
+}
+
+class OutDig {
+    stFlgEna_l : BOOL
+    iAct_mA_u16 : UINT
+    Set(flgEna_l : BOOL) : BOOL
+    #CfgDiag(diagParam_s : bds_outCmn_diagParam_ts) : bds_outCmn_statusApi_te
+    #Get()
+    RstErr() : BOOL
+}
+
+abstract class OutPwm {
+    iSet_mA_u16 : UINT
+    iAct_mA_u16 : UINT
+    ratDutyCycle_permil_u16 : UINT
+    statusCfg_b : bds_outPwm_statusCfg_tb
+    FB_Init(bInitRetains : BOOL, bInCopyCode : BOOL, signal_u8 : USINT, mode_e : bds_outPwm_cfgMode_te) : BOOL
+    CfgMode(mode_e : bds_outPwm_cfgMode_te) : BOOL
+    CfgPeriod(tiPerd_us_u32 : UDINT) : BOOL
+    CfgDither(ditherFrq_Hz_e : bds_outPwm_cfgDither_te, ditherAmp_mA_u16 : UINT) : BOOL
+    CfgDiagCurrentDe(iDe_mA_u16 : UINT) : BOOL
+    SetCurrent(i_mA_u16 : UINT) : BOOL
+    SetDutyCycle(ratDutyCycle_permil_u16 : UINT) : BOOL
+    #CfgDiag(diagParam_s : bds_outCmn_diagParam_ts) : bds_outCmn_statusApi_te
+    #Get()
+    RstErr() : BOOL
+}
+
+OutCmn <|-- OutClcU
+OutCmn <|-- OutDig
+OutCmn <|-- OutPwm
+
+note right of OutCmn
+    FB_Init binds the connector-assigned output signal.
+    Input EN enables the periodic Get() call.
+    Output ENO is TRUE when the latest statusApi_e
+    is bds_outCmn_ok_E.
+
+    Cfg selects CfgDiag instead of Get().
+    diagParam_as[1] is the requested diagnostic
+    configuration; a successful call caches it in
+    diagParam_as[2].
+    statusDiag_b contains diagnostic bits for the
+    selected output, and statusApi_e records the
+    latest BDS call status.
+end note
+
+note top of OutClcU
+    OutClcU represents a closed-loop voltage output
+    *without* diagnostic capabilities.
+    Diagnostic configuration is a no-op for OutClcU.
+end note
+
+note right of OutClcU
+    Inputs: CfgClc(Kp_u16, Ki_u16) configures
+    closed-loop control; SetVoltage(u_mV_u16) sets
+    a voltage in mV; SetPercUBat(ratUBat_permil_u16)
+    sets a proportion of battery voltage.
+
+    Outputs: uSet_mV_u16 is the requested voltage
+    in mV; uAct_mV_u16 is the measured voltage in
+    mV. Get() refreshes these values and the
+    inherited diagnostic and API status.
+end note
+
+note right of OutDig
+    Input: Set(flgEna_l) requests the digital output
+    state (FALSE = OFF, TRUE = ON).
+
+    Outputs: stFlgEna_l is the reported output state;
+    iAct_mA_u16 is the measured current in mA
+    (available on high-power outputs). Get() also
+    refreshes inherited diagnostic and API status.
+end note
+
+note right of OutPwm
+    FB_Init binds the output signal and initial mode.
+    Inputs: CfgMode selects PWM or closed-loop
+    current mode; CfgPeriod takes microseconds;
+    CfgDither takes frequency in Hz and amplitude
+    in mA; CfgDiagCurrentDe takes deviation in mA.
+    SetCurrent takes mA; SetDutyCycle takes permil.
+
+    Outputs: iSet_mA_u16 is the requested current;
+    iAct_mA_u16 is the measured current in mA,
+    averaged over one PWM period;
+    ratDutyCycle_permil_u16 is the reported duty
+    cycle. statusCfg_b reports closed-loop, dither
+    and deviation configuration status. Get() also
+    refreshes inherited diagnostics and API status.
+end note
+
+@enduml

@@ -1,0 +1,97 @@
+@startuml incmn-inheritance
+title InCmn function block inheritance
+
+top to bottom direction
+
+skinparam componentStyle uml1
+skinparam backgroundColor transparent
+skinparam ArrowColor DarkRed
+
+!foreach $element in ["class", "node", "component", "package", "interface", "actor", "participant", "database", "agent", "state", "collections", "object", "note"]
+skinparam $element {
+    BorderColor DarkRed
+    BackgroundColor LightYellow
+}
+!endfor
+
+!foreach $element in ["rectangle", "activity", "activityDiamond", "partition", "usecase", "card", "frame", "folder", "file", "artifact", "cloud", "queue", "stack", "storage", "boundary", "control", "entity"]
+skinparam $element {
+    BorderColor DarkOliveGreen
+    BackgroundColor Honeydew
+}
+!endfor
+
+skinparam stereotypeCBackgroundColor Honeydew
+skinparam stereotypeIBackgroundColor Honeydew
+skinparam stereotypeABackgroundColor Honeydew
+skinparam stereotypeEBackgroundColor Honeydew
+skinparam stereotypeCBorderColor DarkOliveGreen
+skinparam stereotypeIBorderColor DarkOliveGreen
+skinparam stereotypeABorderColor DarkOliveGreen
+skinparam stereotypeEBorderColor DarkOliveGreen
+
+abstract class InCmn {
+    EN : BOOL = TRUE <<VAR_INPUT>>
+    ENO : BOOL <<VAR_OUTPUT>>
+    signal_e : USINT
+    status_e : bds_inCmn_status_te
+    FB_Init(bInitRetains : BOOL, bInCopyCode : BOOL, signal_e : USINT) : BOOL
+    {abstract} Get()
+}
+
+class InDig {
+    stHigh_l : BOOL
+    Get()
+    High : BOOL {readOnly}
+    CfgPull(pullType_e : bds_inCmn_pullType_te, iPull_e : bds_inCmn_iPull_te) : bds_inCmn_status_te
+}
+
+class InIuA {
+    i_uA_u16 : UINT
+    stShunt_e : bds_inI_stShunt_te
+    Get()
+    CfgPull(pullType_e : bds_inCmn_pullType_te, iPull_e : bds_inCmn_iPull_te) : bds_inCmn_status_te
+}
+
+class InPwm {
+    cntPlsPerCyc_u32 : UDINT <<VAR_OUTPUT>>
+    frq_dHz_u32 : UDINT
+    dutyCyc_permil_u16 : UINT
+    cntPls_u32 : UDINT
+    Get()
+}
+
+class InPha {
+    tiBufdMeasmt_s : bds_inPha_tiBufdMeasmt_ts
+    Get()
+}
+
+class InR {
+    r_ohm_u32 : UDINT
+    Get()
+}
+
+InCmn <|-- InDig
+InCmn <|-- InIuA
+InCmn <|-- InPha
+InCmn <|-- InPwm
+InCmn <|-- InR
+
+InDig -[hidden]down-> InIuA
+InIuA -[hidden]down-> InPha
+InPha -[hidden]down-> InPwm
+InPwm -[hidden]down-> InR
+
+note left of InCmn
+    When EN is true, InCmn calls Get().
+    FB_Init stores the input identifier in signal_e.
+    ENO is true when status_e is bds_inCmn_ok_E.
+end note
+
+note right of InPwm
+    Get() loads frequency, duty cycle, pulse count,
+    and status. When status is OK, the FB derives
+    cntPlsPerCyc_u32 from the pulse-count delta
+    and sets ENO true.
+end note
+@enduml

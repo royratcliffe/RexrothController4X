@@ -62,7 +62,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)can_chnlCardinal := TRUE;\n\nCASE chnl_e OF\nbds_can_Chnl_te.BDS_CAN_1_D: cardinal_u8        := 0;\nbds_can_Chnl_te.BDS_CAN_2_D: cardinal_u8        := 1;\nbds_can_Chnl_te.BDS_CAN_3_D: cardinal_u8        := 2;\nbds_can_Chnl_te.BDS_CAN_4_D: cardinal_u8        := 3;\nbds_can_Chnl_te.BDS_CAN_NBR_E: can_chnlCardinal := FALSE;\nELSE\n\tcan_chnlCardinal := FALSE;\nEND_CASE\n",
+                  "TextBlobForSerialisation": "(string)can_chnlCardinal := TRUE;\n\nCASE chnl_e OF\nbds_can_Chnl_te.BDS_CAN_1_D:\n\tcardinal_u8 := 0;\nbds_can_Chnl_te.BDS_CAN_2_D:\n\tcardinal_u8 := 1;\nbds_can_Chnl_te.BDS_CAN_3_D:\n\tcardinal_u8 := 2;\nbds_can_Chnl_te.BDS_CAN_4_D:\n\tcardinal_u8 := 3;\nbds_can_Chnl_te.BDS_CAN_NBR_E:\n\tcan_chnlCardinal := FALSE;\nELSE\n\tcan_chnlCardinal := FALSE;\nEND_CASE\n",
                   "LineInfoPersistence": "(string)b9d04983-59e1-4c8e-bf67-90545debc155_Impl_LineIds"
                 }
               }
@@ -80,7 +80,7 @@
               }
             }
           },
-          "UniqueIdGenerator": "(string)61",
+          "UniqueIdGenerator": "(string)84",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"

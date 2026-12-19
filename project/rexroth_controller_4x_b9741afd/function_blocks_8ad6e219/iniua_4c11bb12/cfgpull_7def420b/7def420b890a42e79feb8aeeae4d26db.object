@@ -1,0 +1,71 @@
+{
+  "payload": {
+    "meta": {
+      "Graph": {
+        "@Type": "81297157",
+        "@Value": {
+          "Guid": "(Guid)7def420b-890a-42e7-9feb-8aeeae4d26db",
+          "ParentGuid": "(Guid)4c11bb12-0834-472d-9404-ab103b3a44ed",
+          "Name": "(string)CfgPull",
+          "Properties": {
+            "@Type": "2c41fa04:IDictionary",
+            "@Value": {}
+          },
+          "TypeGuid": "(Guid)f8a58466-d7f6-439f-bbb8-d4600e41d099",
+          "EmbeddedTypeGuids": {
+            "@Type": "[Guid]",
+            "@Value": [
+              "(Guid)a9ed5b7e-75c5-4651-af16-d2c27e98cb94",
+              "(Guid)3b83b776-fb25-43b8-99f2-3c507c9143fc"
+            ]
+          }
+        }
+      },
+      "TypeInfos": {
+        "2c41fa04": "{2c41fa04-1834-41c1-816e-303c7aa2c05b}",
+        "81297157": "{81297157-7ec9-45ce-845e-84cab2b88ade}",
+        "Guid": "System.Guid",
+        "string": "System.String"
+      }
+    },
+    "object": {
+      "Graph": {
+        "@Type": "f8a58466",
+        "@Value": {
+          "Implementation": {
+            "@Type": "3b83b776",
+            "@Value": {
+              "TextDocument": {
+                "@Type": "f3878285",
+                "@Value": {
+                  "TextBlobForSerialisation": "(string)cfgPull_s := bds_inI_cfgPull(signal_e, pullParam_s);\nCfgPull   := cfgPull_s.status_e;\n",
+                  "LineInfoPersistence": "(string)7def420b-890a-42e7-9feb-8aeeae4d26db_Impl_LineIds"
+                }
+              }
+            }
+          },
+          "Interface": {
+            "@Type": "a9ed5b7e",
+            "@Value": {
+              "TextDocument": {
+                "@Type": "f3878285",
+                "@Value": {
+                  "TextBlobForSerialisation": "(string)METHOD CfgPull : bds_inCmn_status_te\nVAR_INPUT\n\t(* Pull type *)\n\tpullType_e : bds_inCmn_pullType_te;\n\t(* Pull current strength *)\n\tiPull_e : bds_inCmn_iPull_te;\nEND_VAR\nVAR\n\tpullParam_s : bds_inCmn_pullParam_ts := (pullType_e := pullType_e, iPull_e := iPull_e);\n\tcfgPull_s   : bds_inI_cfgPull_ts;\nEND_VAR\n",
+                  "LineInfoPersistence": "(string)7def420b-890a-42e7-9feb-8aeeae4d26db_Decl_LineIds"
+                }
+              }
+            }
+          }
+        }
+      },
+      "TypeInfos": {
+        "3b83b776": "{3b83b776-fb25-43b8-99f2-3c507c9143fc}",
+        "a9ed5b7e": "{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}",
+        "f3878285": "{f3878285-8e4f-490b-bb1b-9acbb7eb04db}",
+        "f8a58466": "{f8a58466-d7f6-439f-bbb8-d4600e41d099}",
+        "string": "System.String"
+      }
+    }
+  },
+  "FormatVersion": "1.0"
+}
