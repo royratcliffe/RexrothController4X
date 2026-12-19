@@ -52,22 +52,34 @@ standard library.
 
 The library namespace is `RC4x`.
 
+## Function block inheritance
+
+The input and output function blocks inherit shared signal binding and
+execution behaviour from `InCmn` and `OutCmn`. Use `CfgSig` to set the
+connector-assigned input or output signal identifier.
+
+![InCmn function block inheritance](_doc/incmn-inheritance.svg)
+
+![OutCmn function block inheritance](_doc/outcmn-inheritance.svg)
+
+The editable PlantUML sources are
+[`incmn-inheritance.puml`](_doc/incmn-inheritance.puml) and
+[`outcmn-inheritance.puml`](_doc/outcmn-inheritance.puml).
+
 ## Digital output function block
 
 `OutDig` wraps the BDS digital-output `cfgDiag`, `set`, `get`, and `rstErr`
-APIs. Supply the connector-assigned output signal as `signal_u8` when the
-function block is initialised. Its `statusCfgDiag_e`, `statusSet_e`, and
-`statusGet_e` outputs expose the status returned by the corresponding BDS
-calls; compare them with `bds_outCmn_ok_E` before treating a call as
-successful.
+APIs. Use `CfgSig` to supply the connector-assigned output signal identifier.
+`statusDiag_b` contains diagnostic status bits, while `statusApi_e` records
+the status of the latest BDS call. Compare `statusApi_e` with
+`bds_outCmn_ok_E` before treating a call as successful.
 
-Use the `Ena` property to request the output state. The block applies a
-changed request through `bds_outDig_set`. The `FlgEna` setter calls
-`bds_outDig_set` directly, while its getter refreshes the cached response from
-`bds_outDig_get`. `RstErr()` calls
-`bds_outDig_rstErr` to reset a detected fault and request that the output be
-unlocked. A fault must first be cleared, and a high-power output may require a
-two-second reactivation wait after a hot short circuit or over-current fault.
+Use `Set(flgEna_l)` to request the output state, where `TRUE` requests ON and
+`FALSE` requests OFF. `Get()` refreshes `stFlgEna_l` and `iAct_mA_u16`.
+`RstErr()` calls `bds_outDig_rstErr` to clear detected faults and request that
+the output be unlocked. A fault must first clear, and a high-power output may
+require a two-second reactivation wait after a hot short circuit or
+over-current fault.
 
 The diagnostic methods configure options for the selected output. Their
 `ena_l` argument is an enable flag:
