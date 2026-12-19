@@ -38,7 +38,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)",
+                  "TextBlobForSerialisation": "(string)CfgDiag := bds_outCmn_statusApi_te.bds_outCmn_ok_E;\n",
                   "LineInfoPersistence": "(string)9b411e5a-344e-4f87-b0d2-41d824f80f89_Impl_LineIds"
                 }
               }
@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)METHOD PROTECTED CfgDiag : bds_outCmn_statusApi_te\nVAR_INPUT\n\tdiagParam_s : bds_outCmn_diagParam_ts;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Does not configure the diagnostic parameters for the closed-loop controller.\n/// The BODAS framework does not provide functionality to configure these parameters\n/// for closed-loop outputs.\nMETHOD PROTECTED CfgDiag : bds_outCmn_statusApi_te\nVAR_INPUT\n\tdiagParam_s : bds_outCmn_diagParam_ts;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)9b411e5a-344e-4f87-b0d2-41d824f80f89_Decl_LineIds"
                 }
               }
