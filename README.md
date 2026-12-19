@@ -201,11 +201,11 @@ Implement `I_UdsRoutineF000` and define `UdsRoutineF000Callback`:
 ```iecst
 METHOD UdsRoutineF000Callback : BOOL
 VAR_INPUT
-    dataIn1       : BYTE;
-    status        : BYTE;
-    dataOut1      : POINTER TO BYTE;
-    Error_Code    : POINTER TO BYTE;
-    subservice_u8 : BYTE;
+    dataIn1_u8    : BYTE;
+    status_u8     : BYTE;
+    dataOut1_pu8  : POINTER TO BYTE;
+    errorCode_pu8 : POINTER TO BYTE;
+    subService_u8 : BYTE;
 END_VAR
 ```
 
