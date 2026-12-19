@@ -62,7 +62,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)IF NOT EN THEN\n\tRETURN;\nEND_IF\n\ncntPlsWas_u32 := cntPls_u32;\nSUPER^();\nok_l := bds_inCmn_status_te.bds_inCmn_ok_E = status_e;\n\nIF ok_l THEN\n\tcntPlsPerCyc_u32 := cntPls_u32 - cntPlsWas_u32;\nEND_IF\n\nENO := ok_l;\n",
+                  "TextBlobForSerialisation": "(string)IF NOT EN THEN\n\tRETURN;\nEND_IF\n\ncntPlsWas_u32 := cntPls_u32;\nSUPER^();\nok_l := bds_inCmn_status_te.bds_inCmn_ok_E = status_e;\n\nIF ok_l THEN\n\t(* The pulse counter has 15-bits of resolution only. A transition\n\t   from 32,767 to 0 represents one pulse. Consequently, compute the\n\t   delta modulo 32,768 so that the per-cycle pulse count remains\n\t   correct across the rollover. *)\n\tIF cntPls_u32 >= cntPlsWas_u32 THEN\n\t\tcntPlsPerCyc_u32 := cntPls_u32 - cntPlsWas_u32;\n\tELSE\n\t\tcntPlsPerCyc_u32 := 32768 - cntPlsWas_u32 + cntPls_u32;\n\tEND_IF\nEND_IF\n\nENO := ok_l;\n",
                   "LineInfoPersistence": "(string)d4772d2f-f37c-4c5d-a40c-6e9bdc61ea64_Impl_LineIds"
                 }
               }
@@ -80,7 +80,7 @@
               }
             }
           },
-          "UniqueIdGenerator": "(string)362",
+          "UniqueIdGenerator": "(string)371",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"
