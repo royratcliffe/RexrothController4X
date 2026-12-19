@@ -1,6 +1,8 @@
 @startuml outcmn-inheritance
 title OutCmn function block inheritance
 
+top to bottom direction
+
 skinparam componentStyle uml1
 skinparam backgroundColor transparent
 skinparam ArrowColor DarkRed
@@ -35,7 +37,7 @@ abstract class OutCmn {
     diagParam_as : ARRAY[1..2] OF bds_outCmn_diagParam_ts
     statusDiag_b : bds_outCmn_statusDiag_tb
     statusApi_e : bds_outCmn_statusApi_te
-    FB_Init(bInitRetains : BOOL, bInCopyCode : BOOL, signal_e : USINT) : BOOL
+    CfgSig(signal_e : USINT)
     Cfg : BOOL {readOnly}
     Ok : BOOL {readOnly}
     EnaFullDiag(ena_l : BOOL)
@@ -72,7 +74,6 @@ abstract class OutPwm {
     iAct_mA_u16 : UINT
     ratDutyCycle_permil_u16 : UINT
     statusCfg_b : bds_outPwm_statusCfg_tb
-    FB_Init(bInitRetains : BOOL, bInCopyCode : BOOL, signal_u8 : USINT, mode_e : bds_outPwm_cfgMode_te) : BOOL
     CfgMode(mode_e : bds_outPwm_cfgMode_te) : BOOL
     CfgPeriod(tiPerd_us_u32 : UDINT) : BOOL
     CfgDither(ditherFrq_Hz_e : bds_outPwm_cfgDither_te, ditherAmp_mA_u16 : UINT) : BOOL
@@ -88,13 +89,14 @@ OutCmn <|-- OutClcU
 OutCmn <|-- OutDig
 OutCmn <|-- OutPwm
 
-note right of OutCmn
-    FB_Init binds the connector-assigned output signal.
+note bottom of OutCmn
+    CfgSig binds the connector-assigned output signal.
     Input EN enables the periodic Get() call.
     Output ENO is TRUE when the latest statusApi_e
     is bds_outCmn_ok_E.
 
     Cfg selects CfgDiag instead of Get().
+    It retries until the requested configuration is applied.
     diagParam_as[1] is the requested diagnostic
     configuration; a successful call caches it in
     diagParam_as[2].
@@ -103,13 +105,14 @@ note right of OutCmn
     latest BDS call status.
 end note
 
-note top of OutClcU
+note bottom of OutClcU
     OutClcU represents a closed-loop voltage output
-    *without* diagnostic capabilities.
-    Diagnostic configuration is a no-op for OutClcU.
+    that does not apply diagnostic configuration.
+    CfgDiag is a no-op and Get refreshes voltage,
+    status and measured diagnostic information.
 end note
 
-note right of OutClcU
+note bottom of OutClcU
     Inputs: CfgClc(Kp_u16, Ki_u16) configures
     closed-loop control; SetVoltage(u_mV_u16) sets
     a voltage in mV; SetPercUBat(ratUBat_permil_u16)
@@ -119,9 +122,10 @@ note right of OutClcU
     in mV; uAct_mV_u16 is the measured voltage in
     mV. Get() refreshes these values and the
     inherited diagnostic and API status.
+    RstErr resets closed-loop output faults.
 end note
 
-note right of OutDig
+note bottom of OutDig
     Input: Set(flgEna_l) requests the digital output
     state (FALSE = OFF, TRUE = ON).
 
@@ -129,10 +133,12 @@ note right of OutDig
     iAct_mA_u16 is the measured current in mA
     (available on high-power outputs). Get() also
     refreshes inherited diagnostic and API status.
+    RstErr unlocks and clears diagnostic faults.
+    It does not wait for the reactivation timer or
+    switch the output back on after a reset.
 end note
 
-note right of OutPwm
-    FB_Init binds the output signal and initial mode.
+note bottom of OutPwm
     Inputs: CfgMode selects PWM or closed-loop
     current mode; CfgPeriod takes microseconds;
     CfgDither takes frequency in Hz and amplitude
@@ -146,6 +152,8 @@ note right of OutPwm
     cycle. statusCfg_b reports closed-loop, dither
     and deviation configuration status. Get() also
     refreshes inherited diagnostics and API status.
+    RstErr unlocks and clears diagnostic faults
+    without waiting for the reactivation timer.
 end note
 
 @enduml
