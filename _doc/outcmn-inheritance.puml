@@ -6,6 +6,7 @@ top to bottom direction
 skinparam componentStyle uml1
 skinparam backgroundColor transparent
 skinparam ArrowColor DarkRed
+skinparam ranksep 110
 
 !foreach $element in ["class", "node", "component", "package", "interface", "actor", "participant", "database", "agent", "state", "collections", "object", "note"]
 skinparam $element {
@@ -89,14 +90,19 @@ OutCmn <|-- OutClcU
 OutCmn <|-- OutDig
 OutCmn <|-- OutPwm
 
+OutClcU -[hidden]down-> OutDig
+OutDig -[hidden]down-> OutPwm
+
 note bottom of OutCmn
     CfgSig binds the connector-assigned output signal.
+    Do not rebind: cached diagnostic and other
+    configurations are retained.
     Input EN enables the periodic Get() call.
     Output ENO is TRUE when the latest statusApi_e
     is bds_outCmn_ok_E.
 
-    Cfg selects CfgDiag instead of Get().
-    It retries until the requested configuration is applied.
+    Cfg selects CfgDiag instead of Get(), even if
+    EN is FALSE. Failed calls are retried.
     diagParam_as[1] is the requested diagnostic
     configuration; a successful call caches it in
     diagParam_as[2].
@@ -108,8 +114,8 @@ end note
 note bottom of OutClcU
     OutClcU represents a closed-loop voltage output
     that does not apply diagnostic configuration.
-    CfgDiag is a no-op and Get refreshes voltage,
-    status and measured diagnostic information.
+    CfgDiag returns success without applying settings.
+    Get refreshes voltage and status information.
 end note
 
 note bottom of OutClcU
@@ -133,9 +139,9 @@ note bottom of OutDig
     iAct_mA_u16 is the measured current in mA
     (available on high-power outputs). Get() also
     refreshes inherited diagnostic and API status.
-    RstErr unlocks and clears diagnostic faults.
-    It does not wait for the reactivation timer or
-    switch the output back on after a reset.
+    RstErr requests fault reset and unlocking.
+    It does not wait for the reactivation timer;
+    Set may be needed to switch the output back on.
 end note
 
 note bottom of OutPwm
@@ -152,8 +158,9 @@ note bottom of OutPwm
     cycle. statusCfg_b reports closed-loop, dither
     and deviation configuration status. Get() also
     refreshes inherited diagnostics and API status.
-    RstErr unlocks and clears diagnostic faults
+    RstErr requests fault reset and unlocking
     without waiting for the reactivation timer.
+    Restart with SetCurrent or SetDutyCycle if needed.
 end note
 
 @enduml

@@ -6,6 +6,7 @@ top to bottom direction
 skinparam componentStyle uml1
 skinparam backgroundColor transparent
 skinparam ArrowColor DarkRed
+skinparam ranksep 110
 
 !foreach $element in ["class", "node", "component", "package", "interface", "actor", "participant", "database", "agent", "state", "collections", "object", "note"]
 skinparam $element {
@@ -36,6 +37,7 @@ abstract class InCmn {
     signal_e : USINT
     status_e : bds_inCmn_status_te
     CfgSig(signal_e : USINT)
+    Ok : BOOL {readOnly}
     {abstract} Get()
 }
 
@@ -85,13 +87,17 @@ InPwm -[hidden]down-> InR
 note bottom of InCmn
     When EN is true, InCmn calls Get().
     CfgSig stores the input identifier in signal_e.
-    ENO is true when status_e is bds_inCmn_ok_E.
+    Ok is true when status_e is bds_inCmn_ok_E.
+    InCmn sets ENO from status_e even when EN is
+    false; InPwm returns early when disabled.
 end note
 
 note bottom of InPwm
     Get() loads frequency, duty cycle, pulse count,
-    and status. When status is OK, the FB derives
-    cntPlsPerCyc_u32 from the pulse-count delta
-    and sets ENO true.
+    and status. On success, the FB calculates the
+    pulse-count delta modulo 32768 and sets ENO true.
+    Fewer than 32768 pulses between readings are
+    needed for an unambiguous delta. A failed read
+    still replaces the cached pulse count.
 end note
 @enduml

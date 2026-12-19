@@ -1,51 +1,68 @@
 @startuml outdig-state
-title OutDig state machine
+title OutDig execution
 
+skinparam componentStyle uml1
 skinparam backgroundColor transparent
 skinparam ArrowColor DarkRed
-skinparam state {
+
+!foreach $element in ["class", "node", "component", "package", "interface", "actor", "participant", "database", "agent", "state", "collections", "object", "note"]
+skinparam $element {
     BorderColor DarkRed
     BackgroundColor LightYellow
 }
-skinparam note {
-    BorderColor DarkRed
-    BackgroundColor LightYellow
+!endfor
+
+!foreach $element in ["rectangle", "activity", "activityDiamond", "partition", "usecase", "card", "frame", "folder", "file", "artifact", "cloud", "queue", "stack", "storage", "boundary", "control", "entity"]
+skinparam $element {
+    BorderColor DarkOliveGreen
+    BackgroundColor Honeydew
 }
+!endfor
 
-state "cfgDiag_E" as Configure
-state "get_E" as Read
-state "set_E" as Write
-state "rstErr_E" as Reset
+skinparam stereotypeCBackgroundColor Honeydew
+skinparam stereotypeIBackgroundColor Honeydew
+skinparam stereotypeABackgroundColor Honeydew
+skinparam stereotypeEBackgroundColor Honeydew
+skinparam stereotypeCBorderColor DarkOliveGreen
+skinparam stereotypeIBorderColor DarkOliveGreen
+skinparam stereotypeABorderColor DarkOliveGreen
+skinparam stereotypeEBorderColor DarkOliveGreen
 
-[*] --> Configure
-Configure -down-> Read : scan / call bds_outDig_cfgDiag
+state "Between calls" as Idle
+state "Apply diagnostics" as Configure
+state "Read output" as Read
+state "Set output" as Write
+state "Reset faults" as Reset
 
-Read : Each scan reads FlgEna and refreshes get_s.
-Read -down-> Write : scan [ena_l <> FlgEna]
-Read --> Write : Ena write shortcircuit [new value <> ena_l]
+[*] --> Idle
+Idle --> Configure : block execution [Cfg]
+Configure : Call bds_outDig_cfgDiag.
+Configure : Cache requested parameters on success.
+Configure --> Idle : update ENO
 
-Write : If ena_l differs from cached get_s.stFlgEna_l,\nthe scan writes FlgEna via bds_outDig_set.
-Write --> Read : scan [ena_l <> get_s.stFlgEna_l]\n/ write output and change state
-Write --> Write : scan [ena_l = get_s.stFlgEna_l]\n/ no write; state unchanged
+Idle --> Read : block execution [NOT Cfg AND EN]
+Read : Call bds_outDig_get and refresh status.
+Read --> Idle : update ENO
+Idle --> Idle : block execution [NOT Cfg AND NOT EN]\n/ retain status; update ENO
 
-Configure --> Reset : RstErr() / call bds_outDig_rstErr
+Idle --> Write : Set(flgEna_l)
+Write : Call bds_outDig_set; update statusApi_e.
+Write --> Idle : return call success
 
-note left of Configure
-  Changing a diagnostic option through an Ena*
-  diagnostic method selects cfgDiag_E from any state.
+Idle --> Reset : RstErr()
+Reset : Call bds_outDig_rstErr; update statusApi_e.
+Reset --> Idle : return call success
+
+note bottom of Configure
+  Ena* methods modify the requested settings.
+  Configuration takes priority even when EN is FALSE.
+  A failed configuration is retried while it remains pending.
 end note
 
-Reset : Each scan reads FlgEna, which refreshes get_s via bds_outDig_get.
-Reset : Remains here while get_s.statusDiag_b.stReacvnTmrNotElapsed_b1 is set.
-Reset --> Reset : scan [timer bit = 1]\n/ read FlgEna; state unchanged
-Reset --> Reset : RstErr() [already reset]\n/ no BDS call
-Reset --> Read : scan [fresh timer bit = 0]
-Read --> Reset : RstErr() / call bds_outDig_rstErr
-Write --> Reset : RstErr() / call bds_outDig_rstErr
-
 note bottom of Reset
-  The reset state polls BDS through FlgEna each scan.
-  RstErr() does not wait for the two-second
-  reactivation period; the state checks the timer bit.
+  RstErr() does not wait for the reactivation timer.
+  Check statusDiag_b after a successful read; reset
+  only after the timer expires and the fault clears.
+  Set may be needed to switch the output back on.
 end note
 @enduml
