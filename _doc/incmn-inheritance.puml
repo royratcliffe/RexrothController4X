@@ -35,7 +35,7 @@ abstract class InCmn {
     ENO : BOOL <<VAR_OUTPUT>>
     signal_e : USINT
     status_e : bds_inCmn_status_te
-    FB_Init(bInitRetains : BOOL, bInCopyCode : BOOL, signal_e : USINT) : BOOL
+    CfgSig(signal_e : USINT)
     {abstract} Get()
 }
 
@@ -82,13 +82,13 @@ InIuA -[hidden]down-> InPha
 InPha -[hidden]down-> InPwm
 InPwm -[hidden]down-> InR
 
-note left of InCmn
+note bottom of InCmn
     When EN is true, InCmn calls Get().
-    FB_Init stores the input identifier in signal_e.
+    CfgSig stores the input identifier in signal_e.
     ENO is true when status_e is bds_inCmn_ok_E.
 end note
 
-note right of InPwm
+note bottom of InPwm
     Get() loads frequency, duty cycle, pulse count,
     and status. When status is OK, the FB derives
     cntPlsPerCyc_u32 from the pulse-count delta
