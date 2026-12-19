@@ -64,9 +64,9 @@ The result is unambiguous only when fewer than 32,768 pulses occur between
 readings. A failed read still replaces the cached pulse count, so the next
 successful delta is not necessarily measured from the last successful read.
 
-![InCmn function block inheritance](_doc/incmn-inheritance.svg)
+![InCmn function block inheritance](_doc/images/incmn-inheritance.svg)
 
-![OutCmn function block inheritance](_doc/outcmn-inheritance.svg)
+![OutCmn function block inheritance](_doc/images/outcmn-inheritance.svg)
 
 The editable PlantUML sources are
 [`incmn-inheritance.puml`](_doc/incmn-inheritance.puml) and
