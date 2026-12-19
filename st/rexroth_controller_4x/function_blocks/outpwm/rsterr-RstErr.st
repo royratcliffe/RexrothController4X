@@ -5,11 +5,11 @@
 /// output locked for a two-second reactivation period. This method does not
 /// wait for the timer.
 ///
-/// Poll `bds_outDig_get`. On a successful read, a TRUE value for
+/// Poll `bds_outPwm_get`. On a successful read, a TRUE value for
 /// `statusDiag_b.stReacvnTmrNotElapsed_b1` means the wait is still active.
 /// Call this method once the bit is FALSE and the underlying fault has cleared.
-/// After a successful over-current reset, use `bds_outDig_set` to switch the
-/// output on again if needed; the reset alone does not switch it on.
+/// After a successful over-current reset, use `SetCurrent` or `SetDutyCycle`,
+/// as appropriate for the configured mode, if the output needs to be restarted.
 METHOD RstErr : BOOL
 VAR_INPUT
 END_VAR
