@@ -4,9 +4,9 @@
       "Graph": {
         "@Type": "81297157",
         "@Value": {
-          "Guid": "(Guid)4977383c-399f-4d25-ad87-3357e1040a3e",
+          "Guid": "(Guid)cd8f6475-1d0b-47e1-a1c7-846818b2d14b",
           "ParentGuid": "(Guid)00000000-0000-0000-0000-000000000000",
-          "Name": "(string)GVL_UDS",
+          "Name": "(string)can_trampolineBusOff1",
           "Properties": {
             "@Type": "2c41fa04:IDictionary",
             "@Value": [
@@ -20,7 +20,7 @@
                       "@Value": [
                         {
                           "@Key": "(Guid)21af5390-2942-461a-bf89-951aaf6999f1",
-                          "@Value": "(Guid)c7dbe0db-e4b7-4ad4-a8e9-a965e037c1d2"
+                          "@Value": "(Guid)a1970cad-fb7e-4f32-9f9c-fd8f237326f9"
                         }
                       ]
                     }
@@ -29,11 +29,12 @@
               }
             ]
           },
-          "TypeGuid": "(Guid)ffbfa93a-b94d-45fc-a329-229860183b1d",
+          "TypeGuid": "(Guid)6f9dac99-8de1-4efc-8465-68ac443b7d08",
           "EmbeddedTypeGuids": {
             "@Type": "[Guid]",
             "@Value": [
-              "(Guid)a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+              "(Guid)a9ed5b7e-75c5-4651-af16-d2c27e98cb94",
+              "(Guid)3b83b776-fb25-43b8-99f2-3c507c9143fc"
             ]
           }
         }
@@ -49,30 +50,57 @@
     },
     "object": {
       "Graph": {
-        "@Type": "ffbfa93a",
+        "@Type": "6f9dac99",
         "@Value": {
+          "SpecialFunc": {
+            "@Type": "0db3d7bb:Enum",
+            "@Value": "None"
+          },
+          "Implementation": {
+            "@Type": "3b83b776",
+            "@Value": {
+              "TextDocument": {
+                "@Type": "f3878285",
+                "@Value": {
+                  "TextBlobForSerialisation": "(string)can_fanOutBusOff(bds_can_Chnl_te.BDS_CAN_1_D, status_u16);\n",
+                  "LineInfoPersistence": "(string)cd8f6475-1d0b-47e1-a1c7-846818b2d14b_Impl_LineIds"
+                }
+              }
+            }
+          },
           "Interface": {
             "@Type": "a9ed5b7e",
             "@Value": {
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string){attribute 'qualified_only'}\n{attribute 'conditionalshow'}\n{attribute 'conditionalshow' := 'DevMode'}\nVAR_GLOBAL CONSTANT\nEND_VAR\n",
-                  "LineInfoPersistence": "(string)4977383c-399f-4d25-ad87-3357e1040a3e_Decl_LineIds"
+                  "TextBlobForSerialisation": "(string)FUNCTION can_trampolineBusOff1\nVAR_INPUT\n\tstatus_u16 : UINT;\nEND_VAR\nVAR\nEND_VAR\n",
+                  "LineInfoPersistence": "(string)cd8f6475-1d0b-47e1-a1c7-846818b2d14b_Decl_LineIds"
                 }
               }
             }
           },
-          "NetVarProperties": null,
-          "ParameterList": "(bool)False",
+          "UniqueIdGenerator": "(string)263",
+          "POULevel": {
+            "@Type": "8e575c5b:Enum",
+            "@Value": "Standard"
+          },
+          "ChildObjectGuids": {
+            "@Type": "ArrayList:IList",
+            "@Value": []
+          },
           "AddAttributeSubsequent": "(bool)False"
         }
       },
       "TypeInfos": {
+        "0db3d7bb": "{0db3d7bb-cde0-4416-9a7b-ce49a0124323}",
+        "3b83b776": "{3b83b776-fb25-43b8-99f2-3c507c9143fc}",
+        "6f9dac99": "{6f9dac99-8de1-4efc-8465-68ac443b7d08}",
+        "8e575c5b": "{8e575c5b-1d37-49c6-941b-5c0ec7874787}",
         "a9ed5b7e": "{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}",
+        "ArrayList": "System.Collections.ArrayList",
         "bool": "System.Boolean",
         "f3878285": "{f3878285-8e4f-490b-bb1b-9acbb7eb04db}",
-        "ffbfa93a": "{ffbfa93a-b94d-45fc-a329-229860183b1d}",
         "string": "System.String"
       }
     }

@@ -1,4 +1,4 @@
-# RexrothController4X
+# Rexroth Controller 4X
 
 RexrothController4X is a CODESYS library for applications running on Bosch
 Rexroth RC40 and RC41 controllers. Here, `RC4X` is a placeholder for the RC4x
@@ -6,6 +6,13 @@ series, with `X` standing in for the model-specific digit (such as `0` in
 `RC40` or `1` in `RC41`). The library uses CANNY registered interfaces to
 fan BDS CAN frames and UDS RoutineControl F000 requests out to callback
 objects.
+
+This library adds a layer of "sugar" to sweeten development with the
+RC4X. The IEC Structured Text keeps BDS C API calls, function-block state,
+callbacks, and CANNY interfaces explicit and type-checked, while
+remaining easy to inspect, edit, and maintain alongside the extracted
+`.st` sources. This makes the library predictable on RC4X controllers
+and avoids introducing an additional runtime layer or language boundary.
 
 The library source is stored as Structured Text beneath `st/`. The CODESYS
 project data is stored beneath `project/`.
@@ -44,6 +51,69 @@ standard library.
 | `.vscode/` | CODESYS helper scripts and VS Code tasks |
 
 The library namespace is `RC4x`.
+
+## Function block inheritance
+
+The input and output function blocks inherit shared signal binding and
+execution behaviour from `InCmn` and `OutCmn`. Use `CfgSig` to set the
+connector-assigned input or output signal identifier. Do not rebind an output
+block: its cached diagnostic and other configurations are retained.
+
+`InPwm` calculates pulses per cycle modulo 32,768 for its 15-bit counter.
+The result is unambiguous only when fewer than 32,768 pulses occur between
+readings. A failed read still replaces the cached pulse count, so the next
+successful delta is not necessarily measured from the last successful read.
+
+![InCmn function block inheritance](_doc/images/incmn-inheritance.svg)
+
+![OutCmn function block inheritance](_doc/images/outcmn-inheritance.svg)
+
+The editable PlantUML sources are
+[`incmn-inheritance.puml`](_doc/incmn-inheritance.puml) and
+[`outcmn-inheritance.puml`](_doc/outcmn-inheritance.puml).
+
+## Digital output function block
+
+`OutDig` wraps the BDS digital-output `cfgDiag`, `set`, `get`, and `rstErr`
+APIs. Use `CfgSig` to supply the connector-assigned output signal identifier.
+`statusDiag_b` contains diagnostic status bits, while `statusApi_e` records
+the status of the latest BDS call. Compare `statusApi_e` with
+`bds_outCmn_ok_E` before treating a call as successful.
+
+Use `Set(flgEna_l)` to request the output state, where `TRUE` requests ON and
+`FALSE` requests OFF. The protected `Get()` method refreshes `stFlgEna_l` and
+`iAct_mA_u16` during block execution when polling is enabled.
+`RstErr()` calls `bds_outDig_rstErr` to clear detected faults and request that
+the output be unlocked. A fault must first clear, and a high-power output may
+require a two-second reactivation wait after a hot short circuit or
+over-current fault.
+
+The diagnostic methods configure options for the selected output. Their
+`ena_l` argument is an enable flag:
+
+| Method | `TRUE` | `FALSE` |
+| --- | --- | --- |
+| `EnaCntlAndDiag` | Enable output control and diagnostics | Disable the output and its diagnostics |
+| `EnaFullDiag` | Enable full diagnostics and test pulses | Disable full diagnostics and test pulses |
+| `EnaOpenLoadDetn` | Enable open-load detection | Disable open-load detection |
+| `EnaNonHotSCDetn` | Enable non-hot short-circuit detection | Disable non-hot short-circuit detection |
+
+The requested disable flags initially default to `FALSE`; the block applies
+settings when requested and cached values differ. Pending configuration changes
+take priority over polling, even when `EN` is `FALSE`, and are retried on
+subsequent executions if the BDS call fails. Configure outputs that should be
+inactive during start-up before that execution. Disabling test pulses is
+supported only for high-power outputs and reduces fault detection and healing.
+Disabling open-load or non-hot short-circuit detection prevents those faults
+from being detected and healed.
+
+`get` provides the output's commanded state, measured current, diagnostic bits,
+and API status; current measurement is available only on high-power outputs.
+Use the diagnostic status to check for faults before resetting or re-enabling
+an output.
+
+See the [OutDig execution diagram](_doc/images/outdig-state.svg) and its
+[PlantUML source](_doc/outdig-state.puml).
 
 ## Registering a CAN callback
 
@@ -143,11 +213,11 @@ Implement `I_UdsRoutineF000` and define `UdsRoutineF000Callback`:
 ```iecst
 METHOD UdsRoutineF000Callback : BOOL
 VAR_INPUT
-    dataIn1       : BYTE;
-    status        : BYTE;
-    dataOut1      : POINTER TO BYTE;
-    Error_Code    : POINTER TO BYTE;
-    subservice_u8 : BYTE;
+    dataIn1_u8    : BYTE;
+    status_u8     : BYTE;
+    dataOut1_pu8  : POINTER TO BYTE;
+    errorCode_pu8 : POINTER TO BYTE;
+    subService_u8 : BYTE;
 END_VAR
 ```
 

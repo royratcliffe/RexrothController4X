@@ -38,7 +38,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)CASE chnl_e OF\nbds_can_Chnl_te.BDS_CAN_1_D: channel := 1;\nbds_can_Chnl_te.BDS_CAN_2_D: channel := 2;\nbds_can_Chnl_te.BDS_CAN_3_D: channel := 3;\nbds_can_Chnl_te.BDS_CAN_4_D: channel := 4;\nELSE\n\tRETURN;\nEND_CASE\n\ncallbackCounters_u32[channel] := callbackCounters_u32[channel] + 1;\n",
+                  "TextBlobForSerialisation": "(string)IF can_chnlOrdinal(chnl_e, ordinal_u8 => ordinal_u8) THEN\n\tIF LOWER_BOUND(callbackCounters_u32, 1) <= ordinal_u8 AND ordinal_u8 <= UPPER_BOUND(callbackCounters_u32, 1) THEN\n\t\tcallbackCounters_u32[ordinal_u8] := callbackCounters_u32[ordinal_u8] + 1;\n\tEND_IF\nEND_IF\n",
                   "LineInfoPersistence": "(string)94f924b6-ad76-4886-b73e-f241c4059534_Impl_LineIds"
                 }
               }
@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string){attribute 'analysis' := '-76'}\nMETHOD CanRxCallback\nVAR_INPUT\n\tchnl_e      : bds_can_Chnl_te;\n\tformat_u8   : USINT;\n\tid_u32      : UDINT;\n\tnumBytes_u8 : USINT;\n\tdata_pau8   : POINTER TO USINT;\nEND_VAR\nVAR\n\tchannel : DINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)METHOD CanRxCallback\nVAR_INPUT\n\tchnl_e      : bds_can_Chnl_te;\n\tformat_u8   : USINT;\n\tid_u32      : UDINT;\n\tnumBytes_u8 : USINT;\n\tdata_pau8   : POINTER TO USINT;\nEND_VAR\nVAR\n\tordinal_u8 : USINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)94f924b6-ad76-4886-b73e-f241c4059534_Decl_LineIds"
                 }
               }

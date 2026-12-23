@@ -4,7 +4,7 @@ VAR_IN_OUT
 	opaque : USINT;
 END_VAR
 VAR_OUTPUT
-	itf : __SYSTEM.IQueryInterface;
+	itf   : __SYSTEM.IQueryInterface;
 	flags : BYTE;
 END_VAR
 

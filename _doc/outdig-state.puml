@@ -1,0 +1,68 @@
+@startuml outdig-state
+title OutDig execution
+
+skinparam componentStyle uml1
+skinparam backgroundColor transparent
+skinparam ArrowColor DarkRed
+
+!foreach $element in ["class", "node", "component", "package", "interface", "actor", "participant", "database", "agent", "state", "collections", "object", "note"]
+skinparam $element {
+    BorderColor DarkRed
+    BackgroundColor LightYellow
+}
+!endfor
+
+!foreach $element in ["rectangle", "activity", "activityDiamond", "partition", "usecase", "card", "frame", "folder", "file", "artifact", "cloud", "queue", "stack", "storage", "boundary", "control", "entity"]
+skinparam $element {
+    BorderColor DarkOliveGreen
+    BackgroundColor Honeydew
+}
+!endfor
+
+skinparam stereotypeCBackgroundColor Honeydew
+skinparam stereotypeIBackgroundColor Honeydew
+skinparam stereotypeABackgroundColor Honeydew
+skinparam stereotypeEBackgroundColor Honeydew
+skinparam stereotypeCBorderColor DarkOliveGreen
+skinparam stereotypeIBorderColor DarkOliveGreen
+skinparam stereotypeABorderColor DarkOliveGreen
+skinparam stereotypeEBorderColor DarkOliveGreen
+
+state "Between calls" as Idle
+state "Apply diagnostics" as Configure
+state "Read output" as Read
+state "Set output" as Write
+state "Reset faults" as Reset
+
+[*] --> Idle
+Idle --> Configure : block execution [Cfg]
+Configure : Call bds_outDig_cfgDiag.
+Configure : Cache requested parameters on success.
+Configure --> Idle : update ENO
+
+Idle --> Read : block execution [NOT Cfg AND EN]
+Read : Call bds_outDig_get and refresh status.
+Read --> Idle : update ENO
+Idle --> Idle : block execution [NOT Cfg AND NOT EN]\n/ retain status; update ENO
+
+Idle --> Write : Set(flgEna_l)
+Write : Call bds_outDig_set; update statusApi_e.
+Write --> Idle : return call success
+
+Idle --> Reset : RstErr()
+Reset : Call bds_outDig_rstErr; update statusApi_e.
+Reset --> Idle : return call success
+
+note bottom of Configure
+  Ena* methods modify the requested settings.
+  Configuration takes priority even when EN is FALSE.
+  A failed configuration is retried while it remains pending.
+end note
+
+note bottom of Reset
+  RstErr() does not wait for the reactivation timer.
+  Check statusDiag_b after a successful read; reset
+  only after the timer expires and the fault clears.
+  Set may be needed to switch the output back on.
+end note
+@enduml
