@@ -62,7 +62,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)m_u32 := bds_sys_getAge();\nh_u32 := m_u32 / UDINT#60;\n",
+                  "TextBlobForSerialisation": "(string)(* Track the persistent ECU operating-age counter in minutes. *)\nm_u32 := bds_sys_getAge();\n(* Integer division produces the whole-hour output. *)\nh_u32 := m_u32 / UDINT#60;\n",
                   "LineInfoPersistence": "(string)342c15a1-35aa-4030-925a-f081259a1c7f_Impl_LineIds"
                 }
               }
@@ -74,7 +74,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string){attribute 'analysis' := '-57'}\nFUNCTION_BLOCK SysAge\nVAR_INPUT\nEND_VAR\nVAR_OUTPUT\n\th_u32 : UDINT;\nEND_VAR\nVAR\n\tm_u32 : UDINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Reports the total operating age of the ECU in whole hours.\n///\n/// SysAge calls bds_sys_getAge once on each execution and divides the\n/// minute value by 60. Integer division discards the partial hour rather than\n/// rounding to the nearest hour.\n///\n/// bds_sys_getAge provides a persistent operating-time counter. It increments once\n/// per minute and saves the value in non-volatile memory approximately every\n/// 30 minutes. The counter cannot reset. It does not represent system \"up time\"\n/// since the last controller reset; it represents the ECU's total operating\n/// time.\n///\n/// The ECU saves operating time on an ignition-off event. It does not save\n/// operating time if the ECU power supply switches off. Consequently, the\n/// counter may omit the last few minutes after an unexpected loss of supply.\n///\n/// This wrapper uses the trusted-partition BDS API. bds_sys_getAge is suitable\n/// for trusted partitions; applications in untrusted partitions must call\n/// bds_sys_getAge_ffi and handle the FFI access requirements described by\n/// the BODAS library.\n///\n/// Code example:\n///\n///     PROGRAM appl_10ms_task\n///     VAR\n///         operatingAge_fb : SysAge;\n///         operatingAge_h_u32 : UDINT := 16#00000000;\n///     END_VAR\n///\n///     operatingAge_fb();\n///     operatingAge_h_u32 := operatingAge_fb.h_u32;\n///\n/// Call SysAge once per required application cycle. If the application needs\n/// the original minute value, use bds_sys_getAge directly. To convert minutes\n/// to hours, divide by 60 as shown by this function block.\n{attribute 'analysis' := '-57'}\nFUNCTION_BLOCK SysAge\nVAR_INPUT\nEND_VAR\nVAR_OUTPUT\n\t/// Total operating age in whole hours. This value stores m_u32 divided by\n\t/// 60 and discards partial hours.\n\th_u32 : UDINT;\nEND_VAR\nVAR\n\t/// Total operating time that bds_sys_getAge reports, in minutes.\n\tm_u32 : UDINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)342c15a1-35aa-4030-925a-f081259a1c7f_Decl_LineIds"
                 }
               }
