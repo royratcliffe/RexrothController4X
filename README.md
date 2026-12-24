@@ -52,6 +52,33 @@ standard library.
 
 The library namespace is `RC4x`.
 
+## System operating age
+
+`SysAge` wraps the BDS `bds_sys_getAge` API and exposes the ECU's persistent
+operating age in whole hours. The underlying counter tracks minutes,
+increments once per minute, and cannot reset. The function block performs
+integer division, so `h_u32` discards each partial hour rather than rounding.
+
+The ECU saves the operating age periodically and on ignition-off events. It
+does not guarantee inclusion of minutes elapsed after an unexpected ECU
+power-supply loss. The operating age does not indicate uptime since the most
+recent controller reset.
+
+```iecst
+PROGRAM appl_10ms_task
+VAR
+    operatingAge_fb    : SysAge;
+    operatingAge_h_u32 : UDINT := 16#00000000;
+END_VAR
+
+operatingAge_fb();
+operatingAge_h_u32 := operatingAge_fb.h_u32;
+```
+
+Call the block once per application cycle. Use the block in trusted
+partitions. Applications in untrusted partitions must call
+`bds_sys_getAge_ffi` instead.
+
 ## Function block inheritance
 
 The input and output function blocks inherit shared signal binding and
