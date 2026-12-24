@@ -38,7 +38,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)VerMin := data_au8[LOWER_BOUND(data_au8, 1) + 17];\n",
+                  "TextBlobForSerialisation": "(string)(* Return the configured minor-version byte. *)\nVerMin := data_au8[LOWER_BOUND(data_au8, 1) + 17];\n",
                   "LineInfoPersistence": "(string)97a426db-9299-48c7-ac69-df2641b48da6_Impl_LineIds"
                 }
               }

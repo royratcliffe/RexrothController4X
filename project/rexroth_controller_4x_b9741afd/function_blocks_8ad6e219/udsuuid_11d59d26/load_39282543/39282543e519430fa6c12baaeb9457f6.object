@@ -38,7 +38,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)IF NOT set_l AND LOWER_BOUND(data_au8, 1) >= idx_s32 AND idx_s32 >= UPPER_BOUND(data_au8, 1) THEN\n\tdata_au8[idx_s32] := val_u8;\n\tLoad              := TRUE;\nEND_IF\n",
+                  "TextBlobForSerialisation": "(string)IF NOT set_l AND LOWER_BOUND(data_au8, 1) <= idx_s32 AND idx_s32 <= UPPER_BOUND(data_au8, 1) THEN\n\tdata_au8[idx_s32] := val_u8;\n\tLoad              := TRUE;\nEND_IF\n",
                   "LineInfoPersistence": "(string)39282543-e519-430f-a6c1-2baaeb9457f6_Impl_LineIds"
                 }
               }
@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)METHOD Load : BOOL\nVAR_INPUT\n\toff_u8 : USINT;\n\tval_u8 : USINT;\nEND_VAR\nVAR\n\tidx_s32 : DINT := LOWER_BOUND(data_au8, 1) + off_u8;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Loads one byte into the UUID data array before UdsUUID applies the value.\n///\n/// Load validates off_u8 against the 18-byte data array. It succeeds only\n/// when UdsUUID has not yet called bds_uds_setUUID and the offset identifies\n/// array element zero through element 17.\n///\n/// The method returns TRUE after it writes val_u8 and FALSE when set_l is already\n/// TRUE or the offset is outside the array.\n///\n/// Example:\n///\n///     IF udsUUID_fb.Load(0, 16#AA) THEN\n///         (* The UUID byte at offset zero now contains 16#AA. *)\n///     END_IF\nMETHOD Load : BOOL\nVAR_INPUT\n\t/// Zero-based offset into the 18-byte UUID data array.\n\toff_u8 : USINT;\n\t/// Byte value to store at off_u8.\n\tval_u8 : USINT;\nEND_VAR\nVAR\n\tidx_s32 : DINT := LOWER_BOUND(data_au8, 1) + off_u8;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)39282543-e519-430f-a6c1-2baaeb9457f6_Decl_LineIds"
                 }
               }

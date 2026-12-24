@@ -106,6 +106,69 @@ systemTime_ms_u64 := systemTime_fb.ms_u64;
 Call the block once per application cycle. Use the block in trusted partitions.
 Applications in untrusted partitions must call `bds_sys_getTime_ffi` instead.
 
+## UDS UUID configuration
+
+`UdsUUID` configures the Universal Unique Identifier that UDS data identifier
+`16#F19E` exposes for ODX identification. The block supplies an 18-byte
+`USINT` array to `bds_uds_setUUID`.
+
+Call the block once during application setup. `UdsUUID` retains `set_l` after
+the call and does not repeat the setup. Run the API from a trusted partition;
+the BODAS API does not support untrusted partitions or FFI access.
+
+Replace `data_au8` with the UUID assigned to the application. The
+`result_u8` output reports `16#00` for success or `16#01` for an invalid
+pointer.
+
+```iecst
+PROGRAM appl_startup
+VAR
+    udsUUID_fb    : UdsUUID;
+    uuidResult_u8 : USINT;
+END_VAR
+
+udsUUID_fb();
+uuidResult_u8 := udsUUID_fb.result_u8;
+
+IF uuidResult_u8 = 16#00 THEN
+    (* The UUID configuration succeeded. *)
+END_IF
+```
+
+### UdsUUID methods
+
+Configure the 18-byte UUID before the block calls `bds_uds_setUUID`. The block
+executes that API once, then `set_l` prevents further configuration or calls.
+
+| Member | Purpose |
+| --- | --- |
+| `Load(off_u8, val_u8) : BOOL` | Writes one byte at a zero-based offset from 0 through 17. Returns `TRUE` after a successful write. |
+| `SetVer(maj_u8, min_u8)` | Writes the major byte at offset 16 and the minor byte at offset 17. |
+| `VerMaj` | Reads the major-version byte at offset 16. |
+| `VerMin` | Reads the minor-version byte at offset 17. |
+
+```iecst
+PROGRAM appl_startup
+VAR
+    udsUUID_fb    : UdsUUID;
+END_VAR
+
+IF NOT udsUUID_fb.Load(0, 16#AA) THEN
+    (* Handle an invalid offset or an already-applied UUID. *)
+END_IF
+
+udsUUID_fb.SetVer(
+    maj_u8 := 16#01,
+    min_u8 := 16#02
+);
+
+udsUUID_fb();
+
+IF udsUUID_fb.result_u8 = 16#00 THEN
+    (* VerMaj returns 16#01 and VerMin returns 16#02. *)
+END_IF
+```
+
 ## Function block inheritance
 
 The input and output function blocks inherit shared signal binding and

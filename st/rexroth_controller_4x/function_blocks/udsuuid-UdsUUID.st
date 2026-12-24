@@ -1,12 +1,40 @@
 (* --- Interface --- *)
+/// Sets the Universal Unique Identifier that the controller exposes through
+/// UDS data identifier 16#F19E.
+///
+/// UdsUUID calls bds_uds_setUUID once during application setup. The block
+/// passes an array of 18 USINT values and retains set_l to prevent subsequent
+/// calls. Replace data_au8 with the UUID assigned to the application.
+///
+/// The call must run from a trusted partition. bds_uds_setUUID does not support
+/// untrusted partitions or FFI access.
+///
+/// result_u8 reports 16#00 after success and 16#01 if the API receives an
+/// invalid pointer. The code example shows one setup call and checks the result.
+///
+/// Code example:
+///
+///     PROGRAM appl_startup
+///     VAR
+///         udsUUID_fb : UdsUUID;
+///     END_VAR
+///
+///     udsUUID_fb();
+///
+///     IF udsUUID_fb.result_u8 = 16#00 THEN
+///         (* The UUID configuration succeeded. *)
+///     END_IF
 FUNCTION_BLOCK UdsUUID
 VAR_INPUT
 END_VAR
 VAR_OUTPUT
+	/// 16#00 indicates success; 16#01 indicates an invalid pointer.
 	result_u8 : USINT;
 END_VAR
 VAR
+	/// Prevents UdsUUID from calling bds_uds_setUUID more than once.
 	set_l    : BOOL                  := FALSE;
+	/// 18-byte UUID for UDS data identifier 16#F19E.
 	data_au8 : ARRAY[0..17] OF USINT := [16#01,
 		                                 16#23,
 		                                 16#45,
@@ -28,12 +56,6 @@ VAR
 END_VAR
 
 (* --- Implementation --- *)
-(* bds_uds_setUUID sets the UUID used for ODX identification through UDS
-   data identifier 16#F19E. The API accepts a pointer to the bytes and a
-   length of up to 18 bytes; call it once during application setup, from
-   a trusted partition. Check result_u8: 16#00 means success; 16#01
-   means the pointer is invalid. The byte values above are
-   examples—replace them with your assigned UUID data. *)
 IF NOT set_l THEN
 	result_u8 := bds_uds_setUUID(ADR(data_au8[LOWER_BOUND(data_au8, 1)]), 18);
 	set_l     := TRUE;

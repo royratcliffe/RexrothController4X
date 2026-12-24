@@ -37,7 +37,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)PROPERTY VerMaj : USINT\n",
+                  "TextBlobForSerialisation": "(string)/// Reads the UUID major-version byte from array offset 16.\nPROPERTY VerMaj : USINT\n",
                   "LineInfoPersistence": "(string)51c1f12c-3ea2-40d0-b15e-e6f86c29542d_Decl_LineIds"
                 }
               }
