@@ -79,6 +79,33 @@ Call the block once per application cycle. Use the block in trusted
 partitions. Applications in untrusted partitions must call
 `bds_sys_getAge_ffi` instead.
 
+## System time
+
+`SysTime` wraps the BDS `bds_sys_getTime` API and exposes controller uptime
+since the last reset in whole milliseconds. The underlying 64-bit counter
+returns microseconds and starts at zero after the controller starts or resets.
+The function block performs integer division, so `ms_u64` discards each partial
+millisecond rather than rounding.
+
+Use `bds_sys_getAge` as well when a long operating period could cause the
+system-time counter to overflow. The operating-age counter helps applications
+detect that event. `SysTime` does not provide the persistent ECU operating age;
+use `SysAge` for that value.
+
+```iecst
+PROGRAM appl_10ms_task
+VAR
+    systemTime_fb      : SysTime;
+    systemTime_ms_u64  : ULINT := 16#0000000000000000;
+END_VAR
+
+systemTime_fb();
+systemTime_ms_u64 := systemTime_fb.ms_u64;
+```
+
+Call the block once per application cycle. Use the block in trusted partitions.
+Applications in untrusted partitions must call `bds_sys_getTime_ffi` instead.
+
 ## Function block inheritance
 
 The input and output function blocks inherit shared signal binding and
