@@ -1,14 +1,13 @@
 (* --- Interface --- *)
 (*
 ================================================================================
-Function : Trampoline_bdsCan4RxCallback
+Function : can_trampolineRx4
 
 Purpose:
     Forwards BDS CAN 4 receive frames to registered callback objects.
 
 Application:
-    Registered with BDS during CallbackFanout initialisation and invoked
-    for CAN 4 receive events.
+    Register with can_registerRxTrampoline for CAN 4 receive events.
 
 Inputs:
     format_u8   - Frame format
@@ -27,10 +26,7 @@ Limitations:
 
 Example:
 
-    err_u16 := bds_can_registerRxCallback(
-        bds_can_Chnl_te.BDS_CAN_4_D,
-        ADR(FUN_Trampoline_bdsCan4RxCallback)
-    );
+    err_u16 := can_registerRxTrampoline(bds_can_Chnl_te.BDS_CAN_4_D);
 
 Revision History:
     ----------------------------------------------------------------------------

@@ -3,9 +3,9 @@
 RexrothController4X is a CODESYS library for applications running on Bosch
 Rexroth RC40 and RC41 controllers. Here, `RC4X` is a placeholder for the RC4x
 series, with `X` standing in for the model-specific digit (such as `0` in
-`RC40` or `1` in `RC41`). The library uses CANNY registered interfaces to
-fan BDS CAN frames and UDS RoutineControl F000 requests out to callback
-objects.
+`RC40` or `1` in `RC41`). The library wraps Bosch Rexroth BODAS APIs for
+I/O, system counters and diagnostics. It uses CANNY registered interfaces to
+dispatch classic CAN and UDS events to application objects.
 
 This library adds a layer of "sugar" to sweeten development with the
 RC4X. The IEC Structured Text keeps BDS C API calls, function-block state,
@@ -19,11 +19,13 @@ project data is stored beneath `project/`.
 
 ## Features
 
-- Registers BDS CAN receive trampolines for CAN channels 1 through 4.
-- Dispatches received CAN frames to objects implementing `I_CanRx`.
-- Supports optional callback filtering with channel or subservice flags.
-- Provides UDS RoutineControl F000 callback fan-out through
-  `I_UdsRoutineF000`.
+- Dispatches classic CAN receive and bus-off events on channels 1 through 4.
+- Dispatches UDS data identifier (DID) reads and writes and RoutineControl F000
+  requests. Supports optional filtering by CAN channel, DID prefilter or
+  routine subfunction.
+- Wraps digital, current, resistance, phase and frequency inputs, and digital,
+  PWM and closed-loop voltage outputs.
+- Exposes controller uptime, persistent operating age and UDS ODX UUID setup.
 - Includes Python and PowerShell utilities for extracting and updating
   CODESYS project objects, formatting JSON objects, updating versions,
   dumping SDO writes, and creating releases.
@@ -31,7 +33,9 @@ project data is stored beneath `project/`.
 ## Requirements
 
 - A Bosch Rexroth CODESYS 4x controller environment.
-- The BDS CAN APIs used by the library.
+- The BODAS RC18-12/27-18/40 API library and an easyConfig configuration for
+  the target signals and diagnostics. Follow each BDS API's partition rules;
+  the wrappers do not switch to FFI variants automatically.
 - CANNY IEC library support for `CANNY.RegisteredInterfaces`.
 - CODESYS for opening and compiling the project.
 
@@ -44,6 +48,8 @@ standard library.
 | --- | --- |
 | `st/rexroth_controller_4x/` | Extracted library source |
 | `st/rexroth_controller_4x/interfaces/i_canrx` | CAN receive callback interface |
+| `st/rexroth_controller_4x/interfaces/i_canbusoff` | CAN bus-off callback interface |
+| `st/rexroth_controller_4x/interfaces/i_udsdidread` and `i_udsdidwrite` | UDS DID callback interfaces |
 | `st/rexroth_controller_4x/interfaces/i_udsroutinef000` | UDS RoutineControl F000 callback interface |
 | `st/rexroth_controller_4x/functions` | CAN/UDS trampolines and callback registration |
 | `st/rexroth_controller_4x/function_blocks/canrxlogger` | Example CAN receive callback implementation |
@@ -59,9 +65,9 @@ operating age in whole hours. The underlying counter tracks minutes,
 increments once per minute, and cannot reset. The function block performs
 integer division, so `h_u32` discards each partial hour rather than rounding.
 
-The ECU saves the operating age periodically and on ignition-off events. It
-does not guarantee inclusion of minutes elapsed after an unexpected ECU
-power-supply loss. The operating age does not indicate uptime since the most
+The ECU saves the operating age every 30 minutes and on ignition-off events.
+It can lose minutes since the last save if the ECU supply drops before an
+ignition-off save. The operating age does not indicate uptime since the most
 recent controller reset.
 
 ```iecst
@@ -87,10 +93,9 @@ returns microseconds and starts at zero after the controller starts or resets.
 The function block performs integer division, so `ms_u64` discards each partial
 millisecond rather than rounding.
 
-Use `bds_sys_getAge` as well when a long operating period could cause the
-system-time counter to overflow. The operating-age counter helps applications
-detect that event. `SysTime` does not provide the persistent ECU operating age;
-use `SysAge` for that value.
+BDS recommends checking `bds_sys_getAge` as well if the application needs to
+detect a system-time counter overrun. Use `SysAge` for the persistent
+operating age in whole hours.
 
 ```iecst
 PROGRAM appl_10ms_task
@@ -116,24 +121,10 @@ Call the block once during application setup. `UdsUUID` retains `set_l` after
 the call and does not repeat the setup. Run the API from a trusted partition;
 the BODAS API does not support untrusted partitions or FFI access.
 
-Replace `data_au8` with the UUID assigned to the application. The
-`result_u8` output reports `16#00` for success or `16#01` for an invalid
-pointer.
-
-```iecst
-PROGRAM appl_startup
-VAR
-    udsUUID_fb    : UdsUUID;
-    uuidResult_u8 : USINT;
-END_VAR
-
-udsUUID_fb();
-uuidResult_u8 := udsUUID_fb.result_u8;
-
-IF uuidResult_u8 = 16#00 THEN
-    (* The UUID configuration succeeded. *)
-END_IF
-```
+Use `Load` to replace the example bytes with the application's assigned
+identifier before the first block execution. Read `result_u8` after that
+execution: `16#00` means success and `16#01` means BDS rejected the pointer.
+The block does not retry after an error.
 
 ### UdsUUID methods
 
@@ -142,10 +133,13 @@ executes that API once, then `set_l` prevents further configuration or calls.
 
 | Member | Purpose |
 | --- | --- |
-| `Load(off_u8, val_u8) : BOOL` | Writes one byte at a zero-based offset from 0 through 17. Returns `TRUE` after a successful write. |
+| `Load(off_u8, val_u8) : BOOL` | Writes one byte at an offset from 0 through 17. Returns `FALSE` for an invalid offset or after the first registration attempt. |
 | `SetVer(maj_u8, min_u8)` | Writes the major byte at offset 16 and the minor byte at offset 17. |
 | `VerMaj` | Reads the major-version byte at offset 16. |
 | `VerMin` | Reads the minor-version byte at offset 17. |
+
+This example shows a single byte write. Supply the rest of the assigned
+identifier before calling the block in an application.
 
 ```iecst
 PROGRAM appl_startup
@@ -153,19 +147,15 @@ VAR
     udsUUID_fb    : UdsUUID;
 END_VAR
 
-IF NOT udsUUID_fb.Load(0, 16#AA) THEN
-    (* Handle an invalid offset or an already-applied UUID. *)
-END_IF
-
-udsUUID_fb.SetVer(
-    maj_u8 := 16#01,
-    min_u8 := 16#02
-);
-
-udsUUID_fb();
-
-IF udsUUID_fb.result_u8 = 16#00 THEN
-    (* VerMaj returns 16#01 and VerMin returns 16#02. *)
+IF udsUUID_fb.Load(0, 16#AA) THEN
+    // Load the remaining identifier bytes before the first execution.
+    udsUUID_fb.SetVer(maj_u8 := 16#01, min_u8 := 16#02);
+    udsUUID_fb();
+    IF udsUUID_fb.result_u8 <> 16#00 THEN
+        // Handle the BDS registration error.
+    END_IF
+ELSE
+    // Handle a rejected byte write.
 END_IF
 ```
 
@@ -174,7 +164,37 @@ END_IF
 The input and output function blocks inherit shared signal binding and
 execution behaviour from `InCmn` and `OutCmn`. Use `CfgSig` to set the
 connector-assigned input or output signal identifier. Do not rebind an output
-block: its cached diagnostic and other configurations are retained.
+block: it retains its cached diagnostic and other configurations.
+
+### Input measurements
+
+| Block | BDS measurement and prerequisites |
+| --- | --- |
+| `InDig` | Digital state; no threshold configuration. `CfgPull` changes the pull type and current on supported inputs. |
+| `InIuA` | Analogue current in microamps; BDS measures 0 to 24 mA with the shunt active. Switch the shunt off before calling `CfgPull`. |
+| `InR` | Resistance in ohms (20 to 400,000). BDS uses 700,000 for an open load or short to battery. |
+| `InPha` | Buffered phase offsets and periods in nanoseconds. Configure the phase channel in easyConfig. BDS reports up to 20 new samples per read. |
+| `InPwm` | Frequency in decihertz, duty cycle in parts per thousand and a 15-bit pulse count. Configure the frequency input in easyConfig. |
+
+Bind the input before its first read. Use `ENO` after a polling cycle to check
+the measurement status. When `EN` is `FALSE`, the input does not poll and `ENO`
+can still reflect the previous status.
+
+```iecst
+VAR
+    resistance_fb      : InR;
+    resistance_ohm_u32 : UDINT;
+END_VAR
+
+// During initialisation, use the connector-assigned resistance input ID.
+resistance_fb.CfgSig(signal_e := resistanceSignal_e);
+
+// During cyclic execution:
+resistance_fb();
+IF resistance_fb.ENO THEN
+    resistance_ohm_u32 := resistance_fb.r_ohm_u32;
+END_IF
+```
 
 `InPwm` calculates pulses per cycle modulo 32,768 for its 15-bit counter.
 The result is unambiguous only when fewer than 32,768 pulses occur between
@@ -189,7 +209,9 @@ The editable PlantUML sources are
 [`incmn-inheritance.puml`](_doc/incmn-inheritance.puml) and
 [`outcmn-inheritance.puml`](_doc/outcmn-inheritance.puml).
 
-## Digital output function block
+## Output function blocks
+
+### Digital output
 
 `OutDig` wraps the BDS digital-output `cfgDiag`, `set`, `get`, and `rstErr`
 APIs. Use `CfgSig` to supply the connector-assigned output signal identifier.
@@ -199,7 +221,8 @@ the status of the latest BDS call. Compare `statusApi_e` with
 
 Use `Set(flgEna_l)` to request the output state, where `TRUE` requests ON and
 `FALSE` requests OFF. The protected `Get()` method refreshes `stFlgEna_l` and
-`iAct_mA_u16` during block execution when polling is enabled.
+`iAct_mA_u16` during block execution when `EN` permits polling and no
+diagnostic configuration takes priority.
 `RstErr()` calls `bds_outDig_rstErr` to clear detected faults and request that
 the output be unlocked. A fault must first clear, and a high-power output may
 require a two-second reactivation wait after a hot short circuit or
@@ -217,8 +240,8 @@ The diagnostic methods configure options for the selected output. Their
 
 The requested disable flags initially default to `FALSE`; the block applies
 settings when requested and cached values differ. Pending configuration changes
-take priority over polling, even when `EN` is `FALSE`, and are retried on
-subsequent executions if the BDS call fails. Configure outputs that should be
+take priority over polling, even when `EN` is `FALSE`. The block retries a
+failed configuration on subsequent executions. Configure outputs that should be
 inactive during start-up before that execution. Disabling test pulses is
 supported only for high-power outputs and reduces fault detection and healing.
 Disabling open-load or non-hot short-circuit detection prevents those faults
@@ -231,6 +254,25 @@ an output.
 
 See the [OutDig execution diagram](_doc/images/outdig-state.svg) and its
 [PlantUML source](_doc/outdig-state.puml).
+
+### PWM and closed-loop voltage
+
+- `OutPwm` provides the base for PWM outputs. Use `SetDutyCycle` with 0 to
+  1,000 parts per thousand, or use `SetCurrent` in closed-loop current mode on
+  a proportional output with current measurement. `CfgPeriod` takes
+  microseconds; the valid range depends on the output type. Dither requires
+  closed-loop current mode and a 1 ms period. A fault can lock the output
+  without clearing the setpoint.
+- `OutClcU` requests an absolute voltage with `SetVoltage` (mV) or a PVG
+  battery-voltage ratio with `SetPercUBat` (parts per thousand). PVG requires
+  an external load. BDS can limit a non-zero absolute PVG setpoint to 25–75%
+  of actual battery voltage without reporting a clamp. A zero setpoint
+  switches off the output and allows voltage read-back as an analogue input.
+  The inherited diagnostic configuration flags do not change the hardware
+  diagnostics for `OutClcU`.
+
+Both blocks report BDS success through their configuration and setpoint
+methods. A successful call does not confirm the measured output.
 
 ## Registering a CAN callback
 
@@ -256,9 +298,12 @@ xRegistered := registerCallback(
 );
 ```
 
-A zero `flags` value registers the callback for every CAN channel and every
-UDS RoutineControl subservice. Use the same non-zero mask when registering and
-unregistering a callback:
+Zero `flags` disables filtering for the interfaces the object implements.
+For CAN, bit 0 selects channel 1, through bit 3 for channel 4. For F000,
+bits 1, 2 and 3 select start, stop and request results respectively.
+For DID handlers, non-zero flags match any shared bit with the XOR of the
+DID's high and low bytes. This is a prefilter, not an exact DID match.
+Use the same mask when registering and unregistering a callback:
 
 ```iecst
 xRegistered := registerCallback(
@@ -283,7 +328,8 @@ Applications must explicitly register each required BDS trampoline after the
 BDS APIs are available. This separation allows an application to enable CAN
 channels individually.
 
-Register a CAN channel by passing its `bds_can_Chnl_te` value:
+Register a classic CAN receive channel from a trusted partition by passing
+its `bds_can_Chnl_te` value:
 
 ```iecst
 err_u16 := can_registerRxTrampoline(
@@ -298,6 +344,11 @@ END_IF
 Repeat the call for each CAN channel that the application uses. Supported
 values are `BDS_CAN_1_D` through `BDS_CAN_4_D`; an unsupported channel returns
 `BDS_CAN_ERR_CFG_NOTALLOWED_DU16`.
+
+Use `can_registerBusOffTrampoline` with the same channel argument to enable
+the optional `I_CanBusOff` notification. BDS recovers from bus-off
+automatically. BDS executes receive callbacks on core 0 at higher priority
+than user tasks and skips frames that match a receive databox.
 
 Register the UDS Routine Control `16#F000` trampoline once during application
 initialisation from a trusted partition. BDS uses the same trampoline for
@@ -330,6 +381,20 @@ The callback receives:
 - `numBytes_u8`: number of bytes in the frame.
 - `data_pau8`: pointer to the frame data.
 
+## UDS DID callbacks
+
+Configure DIDs in easyConfig, including their data sizes and access rules.
+Implement `I_UdsDidRead` to fill the BDS response buffer or `I_UdsDidWrite`
+to consume the request buffer. Register the object with `registerCallback`
+and call `uds_registerDidReadTrampoline` or `uds_registerDidWriteTrampoline`
+once during initialisation from a trusted partition. Both registration
+functions return `USINT`: `0` means success and `1` means an invalid pointer.
+
+Check `activeDid_u16` before using `data_pu8`. The callback does not receive a
+buffer length, so use the configured size of the DID. The wrappers do not
+cover dynamic-length DIDs; BDS provides `bds_uds_registerDidReadLenCallback`
+and `bds_uds_registerDidWriteLenCallback` for those.
+
 ## UDS RoutineControl F000 callbacks
 
 Implement `I_UdsRoutineF000` and define `UdsRoutineF000Callback`:
@@ -349,8 +414,11 @@ Register the object with `registerCallback`. The library fans out start,
 stop, and request-results subservices for routine identifier F000. Set the
 BDS response status with `bds_uds_setCallbackStatus` before returning.
 
-The callback return value controls fan-out only: return TRUE after processing
-to stop subsequent callbacks, or FALSE to allow the fan-out to continue.
+For both DID and routine handlers, return `TRUE` to stop fan-out or `FALSE`
+to let the next object handle the request. Set the diagnostic response
+separately with `bds_uds_setCallbackStatus`: `0` for positive, `1` for negative
+or `16#10` for pending. For a pending response, BDS calls the callback again
+with the same parameters.
 
 ## CODESYS development utilities
 

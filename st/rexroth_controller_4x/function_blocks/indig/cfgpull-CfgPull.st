@@ -1,4 +1,7 @@
 (* --- Interface --- *)
+/// Configures the pull type and current on a supported digital input.
+/// Bind the signal first. This method returns the BDS status and requires a
+/// trusted partition; BDS provides bds_inDig_cfgPull_ffi for other partitions.
 METHOD CfgPull : bds_inCmn_status_te
 VAR_INPUT
 	(* Pull type. *)

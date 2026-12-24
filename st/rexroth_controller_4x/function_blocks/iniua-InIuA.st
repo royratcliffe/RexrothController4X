@@ -1,4 +1,7 @@
 (* --- Interface --- *)
+/// Reads analogue input current in microamps through bds_inI_get.
+/// The BDS measurement range is 0 to 24 mA and requires an active shunt.
+/// Configure the shunt in easyConfig or control it with bds_inI_ctrlShunt.
 FUNCTION_BLOCK InIuA EXTENDS InCmn
 VAR_INPUT
 END_VAR

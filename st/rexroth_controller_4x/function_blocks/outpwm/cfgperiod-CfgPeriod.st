@@ -1,6 +1,9 @@
 (* --- Interface --- *)
+/// Sets the PWM period in microseconds and returns TRUE on BDS success.
+/// BDS limits the range and step size according to the output type.
 METHOD CfgPeriod : BOOL
 VAR_INPUT
+	/// PWM period in microseconds.
 	tiPerd_us_u32 : UDINT;
 END_VAR
 VAR

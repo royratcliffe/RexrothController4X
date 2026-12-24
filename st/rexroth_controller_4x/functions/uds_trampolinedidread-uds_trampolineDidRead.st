@@ -1,10 +1,8 @@
 (* --- Interface --- *)
-/// Ignore the return value.
-/// Use bds_uds_setCallbackStatus to indicate positive (0) response,
-/// negative (1) response, or pending (16#10) request.
+/// Dispatches a DID read only when BDS reports a valid active DID.
 FUNCTION uds_trampolineDidRead
 VAR_INPUT
-	/// Pointer to the data to read.
+	/// BDS response buffer that the read handler fills.
 	data_pu8 : POINTER TO BYTE;
 END_VAR
 VAR

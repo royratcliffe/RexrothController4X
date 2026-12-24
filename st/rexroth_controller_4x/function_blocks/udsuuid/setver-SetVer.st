@@ -2,8 +2,8 @@
 /// Sets the major and minor version bytes in the UUID data array.
 ///
 /// SetVer stores maj_u8 at array offset 16 and min_u8 at array offset 17.
-/// Call SetVer before UdsUUID applies the UUID. The block can apply it on the
-/// next execution.
+/// Call SetVer before the first block execution. After the first registration
+/// attempt, Load rejects both writes and SetVer reports no status.
 ///
 /// Example:
 ///

@@ -1,7 +1,10 @@
 (* --- Interface --- *)
+/// Sets the current deviation threshold in closed-loop mode. BDS reports an
+/// out-of-range fault after debounce but does not switch off the output.
+/// Returns TRUE on BDS success.
 METHOD CfgDiagCurrentDe : BOOL
 VAR_INPUT
-	/// Deviation current value when configured for closed-loop control [mA]
+	/// Deviation threshold in mA, up to 500; zero disables monitoring.
 	iDe_mA_u16 : UINT;
 END_VAR
 VAR

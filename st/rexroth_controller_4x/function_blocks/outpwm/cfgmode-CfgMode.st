@@ -1,4 +1,6 @@
 (* --- Interface --- *)
+/// Selects the PWM control mode. Closed-loop current control requires a
+/// proportional output with current measurement. Returns TRUE on BDS success.
 {attribute 'analysis' := '-62'}
 METHOD CfgMode : BOOL
 VAR_INPUT

@@ -1,9 +1,12 @@
 (* --- Interface --- *)
+/// Dispatches the read to matching handlers until one returns TRUE.
+/// Non-zero registration flags prefilter on the XOR of the two DID bytes;
+/// handlers must check the full DID.
 FUNCTION uds_fanOutDidRead
 VAR_INPUT
 	/// Active DID.
 	activeDid_u16 : UINT;
-	/// Pointer to the data to read.
+	/// BDS response buffer that the read handler fills.
 	data_pu8 : POINTER TO BYTE;
 END_VAR
 VAR

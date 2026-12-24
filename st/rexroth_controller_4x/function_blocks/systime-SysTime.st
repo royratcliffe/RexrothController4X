@@ -7,9 +7,8 @@
 /// each partial millisecond rather than rounding.
 ///
 /// The counter starts at zero after the controller starts or resets. It does
-/// not represent the ECU's persistent operating age. To detect a system-time
-/// counter overrun during long operating periods, applications can also evaluate
-/// bds_sys_getAge.
+/// not represent the ECU's persistent operating age. BDS recommends also
+/// checking bds_sys_getAge if the application needs to detect counter overrun.
 ///
 /// This wrapper uses the trusted-partition BDS API. bds_sys_getTime is suitable
 /// for trusted partitions; applications in untrusted partitions must call

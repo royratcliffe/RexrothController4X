@@ -1,4 +1,8 @@
 (* --- Interface --- *)
+/// Registers the optional bus-off notification for one CAN channel (1 through 4).
+/// Call once per required channel during initialisation in a trusted partition.
+/// BDS handles bus recovery automatically. Returns the BDS status (0 on success)
+/// or BDS_CAN_ERR_CFG_NOTALLOWED_DU16 for an unsupported channel.
 {attribute 'analysis' := '-19, -76'}
 FUNCTION can_registerBusOffTrampoline : UINT
 VAR_INPUT

@@ -1,11 +1,10 @@
 (* --- Interface --- *)
 {attribute 'analysis' := '-140'}
-/// Sets the Universal Unique Identifier that the controller exposes through
-/// UDS data identifier 16#F19E.
+/// Sets the UUID for ODX identification through UDS data identifier 16#F19E.
 ///
 /// UdsUUID calls bds_uds_setUUID once during application setup. The block
-/// passes an array of 18 USINT values and retains set_l to prevent subsequent
-/// calls. Replace data_au8 with the UUID assigned to the application.
+/// passes 18 bytes and does not retry, even if the API reports an error.
+/// Use Load to supply the application's identifier before the first execution.
 ///
 /// The call must run from a trusted partition. bds_uds_setUUID does not support
 /// untrusted partitions or FFI access.
@@ -20,6 +19,7 @@
 ///         udsUUID_fb : UdsUUID;
 ///     END_VAR
 ///
+///     // Load the assigned identifier before this call.
 ///     udsUUID_fb();
 ///
 ///     IF udsUUID_fb.result_u8 = 16#00 THEN
@@ -29,7 +29,7 @@ FUNCTION_BLOCK UdsUUID
 VAR_INPUT
 END_VAR
 VAR_OUTPUT
-	/// 16#00 indicates success; 16#01 indicates an invalid pointer.
+	/// After the first execution, 16#00 means success and 16#01 means an invalid pointer.
 	result_u8 : USINT;
 END_VAR
 VAR

@@ -1,9 +1,12 @@
 (* --- Interface --- *)
+/// Dispatches the write to matching handlers until one returns TRUE.
+/// Non-zero registration flags prefilter on the XOR of the two DID bytes;
+/// handlers must check the full DID.
 FUNCTION uds_fanOutDidWrite
 VAR_INPUT
 	/// Active DID.
 	activeDid_u16 : UINT;
-	/// Pointer to the data to write.
+	/// BDS request buffer that the write handler consumes.
 	data_pu8 : POINTER TO BYTE;
 END_VAR
 VAR

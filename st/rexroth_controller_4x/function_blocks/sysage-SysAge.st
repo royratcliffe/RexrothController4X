@@ -5,15 +5,13 @@
 /// minute value by 60. Integer division discards the partial hour rather than
 /// rounding to the nearest hour.
 ///
-/// bds_sys_getAge provides a persistent operating-time counter. It increments once
-/// per minute and saves the value in non-volatile memory approximately every
-/// 30 minutes. The counter cannot reset. It does not represent system "up time"
-/// since the last controller reset; it represents the ECU's total operating
-/// time.
+/// The ECU increments the persistent counter once per minute and saves it
+/// to non-volatile memory every 30 minutes and on ignition-off events.
+/// BDS provides no reset for this counter. The counter tracks total ECU
+/// operating time, not uptime since the last controller reset.
 ///
-/// The ECU saves operating time on an ignition-off event. It does not save
-/// operating time if the ECU power supply switches off. Consequently, the
-/// counter may omit the last few minutes after an unexpected loss of supply.
+/// If the ECU loses supply before an ignition-off save, it can lose time
+/// accumulated since the last save.
 ///
 /// This wrapper uses the trusted-partition BDS API. bds_sys_getAge is suitable
 /// for trusted partitions; applications in untrusted partitions must call

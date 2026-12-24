@@ -1,4 +1,6 @@
 (* --- Interface --- *)
+/// Asks BDS to reset the diagnostic fault and reactivate the voltage output.
+/// Requires a trusted partition and returns TRUE on BDS success.
 {attribute 'analysis' := '-62'}
 METHOD RstErr : BOOL
 VAR

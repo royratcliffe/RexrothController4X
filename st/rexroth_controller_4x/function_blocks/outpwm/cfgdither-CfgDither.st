@@ -1,9 +1,11 @@
 (* --- Interface --- *)
+/// Configures dither on a proportional output in closed-loop current mode
+/// with a 1 ms PWM period. Returns TRUE on BDS success.
 METHOD CfgDither : BOOL
 VAR_INPUT
-	/// Dither frequency [Hz]
+	/// Dither frequency in Hz.
 	ditherFrq_Hz_e : bds_outPwm_cfgDither_te;
-	/// Dither amplitude [mA]
+	/// Dither amplitude from 0 to 500 mA.
 	ditherAmp_mA_u16 : UINT;
 END_VAR
 VAR

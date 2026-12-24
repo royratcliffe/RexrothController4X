@@ -1,4 +1,7 @@
 (* --- Interface --- *)
+/// Notifies the object of a CAN bus-off event. BDS handles recovery.
+/// Register the object with registerCallback and enable the notification
+/// for its channel with can_registerBusOffTrampoline.
 METHOD CanBusOffCallback
 VAR_INPUT
 	/// BDS CAN channel that went bus-off.
