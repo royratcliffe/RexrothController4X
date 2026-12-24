@@ -74,7 +74,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string){attribute 'analysis' := '-19'}\nFUNCTION uds_registerDidReadTrampoline : UINT\nVAR_INPUT\nEND_VAR\nVAR\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string){attribute 'analysis' := '-19'}\nFUNCTION uds_registerDidReadTrampoline : USINT\nVAR_INPUT\nEND_VAR\nVAR\nEND_VAR\n",
                   "LineInfoPersistence": "(string)71c61297-18a7-4a6c-a0d7-d43451bfb93f_Decl_LineIds"
                 }
               }

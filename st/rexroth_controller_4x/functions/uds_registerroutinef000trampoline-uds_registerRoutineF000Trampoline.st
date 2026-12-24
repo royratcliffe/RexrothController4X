@@ -1,6 +1,6 @@
 (* --- Interface --- *)
 {attribute 'analysis' := '-19'}
-FUNCTION uds_registerRoutineF000Trampoline : UINT
+FUNCTION uds_registerRoutineF000Trampoline : USINT
 VAR_INPUT
 END_VAR
 VAR
