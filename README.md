@@ -299,15 +299,22 @@ Repeat the call for each CAN channel that the application uses. Supported
 values are `BDS_CAN_1_D` through `BDS_CAN_4_D`; an unsupported channel returns
 `BDS_CAN_ERR_CFG_NOTALLOWED_DU16`.
 
-Register the UDS RoutineControl F000 trampoline once:
+Register the UDS Routine Control `16#F000` trampoline once during application
+initialisation from a trusted partition. BDS uses the same trampoline for
+`startRoutine`, `stopRoutine` and `requestRoutineResults`.
 
 ```iecst
-err_u16 := uds_registerRoutineF000Trampoline();
+err_u8 := uds_registerRoutineF000Trampoline();
+
+IF err_u8 <> 0 THEN
+    // Handle the BDS UDS registration error.
+END_IF
 ```
 
-The CAN and UDS registration functions return the BDS API status as `UINT`.
-The application should check that status and perform registration before
-registering callback objects that depend on these BDS services.
+The F000 registration function returns a `USINT`: `0` means success and `1`
+means BDS rejected the callback pointer. The CAN registration function returns
+a `UINT`. Check the status before registering callback objects that depend on
+these BDS services.
 
 ## Callback behaviour
 
