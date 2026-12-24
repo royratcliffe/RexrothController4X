@@ -1,4 +1,5 @@
 (* --- Interface --- *)
+{attribute 'analysis' := '-140'}
 /// Sets the Universal Unique Identifier that the controller exposes through
 /// UDS data identifier 16#F19E.
 ///

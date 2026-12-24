@@ -29,7 +29,7 @@
 ///
 /// Call SysTime once per required application cycle. If the application needs
 /// microsecond resolution, use bds_sys_getTime directly.
-{attribute 'analysis' := '-57'}
+{attribute 'analysis' := '-57, -140'}
 FUNCTION_BLOCK SysTime
 VAR_INPUT
 END_VAR
