@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)METHOD CfgDither : BOOL\nVAR_INPUT\n\t/// Dither frequency [Hz]\n\tditherFrq_Hz_e : bds_outPwm_cfgDither_te;\n\t/// Dither amplitude [mA]\n\tditherAmp_mA_u16 : UINT;\nEND_VAR\nVAR\n\tditherParams_s : bds_outPwm_ditherParams_ts := (ditherFrq_Hz_e := ditherFrq_Hz_e, ditherAmp_mA_u16 := ditherAmp_mA_u16);\n\tcfgDither_s    : bds_outPwm_cfgDither_ts;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Configures dither on a proportional output in closed-loop current mode\n/// with a 1 ms PWM period. Returns TRUE on BDS success.\nMETHOD CfgDither : BOOL\nVAR_INPUT\n\t/// Dither frequency in Hz.\n\tditherFrq_Hz_e : bds_outPwm_cfgDither_te;\n\t/// Dither amplitude from 0 to 500 mA.\n\tditherAmp_mA_u16 : UINT;\nEND_VAR\nVAR\n\tditherParams_s : bds_outPwm_ditherParams_ts := (ditherFrq_Hz_e := ditherFrq_Hz_e, ditherAmp_mA_u16 := ditherAmp_mA_u16);\n\tcfgDither_s    : bds_outPwm_cfgDither_ts;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)c7858c49-ed42-4b0b-8ad9-0b70e8f19431_Decl_LineIds"
                 }
               }

@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string){attribute 'analysis' := '-62'}\nMETHOD RstErr : BOOL\nVAR\n\trstErr_s : bds_outClcU_rstErr_ts;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Asks BDS to reset the diagnostic fault and reactivate the voltage output.\n/// Requires a trusted partition and returns TRUE on BDS success.\n{attribute 'analysis' := '-62'}\nMETHOD RstErr : BOOL\nVAR\n\trstErr_s : bds_outClcU_rstErr_ts;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)c84acee7-93e4-4ca3-a483-781edde46320_Decl_LineIds"
                 }
               }

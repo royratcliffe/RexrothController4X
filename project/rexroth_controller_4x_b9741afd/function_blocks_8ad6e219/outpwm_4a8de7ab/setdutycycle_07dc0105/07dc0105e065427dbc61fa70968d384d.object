@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)METHOD SetDutyCycle : BOOL\nVAR_INPUT\n\tratDutyCycle_permil_u16 : UINT;\nEND_VAR\nVAR\n\tsetDutyCycle_s : bds_outPwm_setDutyCycle_ts;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Requests a PWM duty cycle and returns TRUE on BDS success.\n/// A fault can lock the output without clearing the setpoint.\nMETHOD SetDutyCycle : BOOL\nVAR_INPUT\n\t/// Duty cycle in parts per thousand (0 to 1000).\n\tratDutyCycle_permil_u16 : UINT;\nEND_VAR\nVAR\n\tsetDutyCycle_s : bds_outPwm_setDutyCycle_ts;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)07dc0105-e065-427d-bc61-fa70968d384d_Decl_LineIds"
                 }
               }

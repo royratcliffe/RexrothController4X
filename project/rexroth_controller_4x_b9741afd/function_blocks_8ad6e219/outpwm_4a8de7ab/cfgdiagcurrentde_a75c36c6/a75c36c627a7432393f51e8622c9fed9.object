@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)METHOD CfgDiagCurrentDe : BOOL\nVAR_INPUT\n\t/// Deviation current value when configured for closed-loop control [mA]\n\tiDe_mA_u16 : UINT;\nEND_VAR\nVAR\n\tcfgDiagCurrentDe_s : bds_outPwm_cfgDiagCurrentDe_ts;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Sets the current deviation threshold in closed-loop mode. BDS reports an\n/// out-of-range fault after debounce but does not switch off the output.\n/// Returns TRUE on BDS success.\nMETHOD CfgDiagCurrentDe : BOOL\nVAR_INPUT\n\t/// Deviation threshold in mA, up to 500; zero disables monitoring.\n\tiDe_mA_u16 : UINT;\nEND_VAR\nVAR\n\tcfgDiagCurrentDe_s : bds_outPwm_cfgDiagCurrentDe_ts;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)a75c36c6-27a7-4323-93f5-1e8622c9fed9_Decl_LineIds"
                 }
               }

@@ -74,7 +74,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)FUNCTION_BLOCK OutClcU EXTENDS OutCmn\nVAR_INPUT\nEND_VAR\nVAR_OUTPUT\nEND_VAR\nVAR\n\t/// Actual voltage measurement value [mV]\n\tuAct_mV_u16 : UINT;\n\t/// Current setpoint voltage [mV]\n\tuSet_mV_u16 : UINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Controls a BODAS analogue voltage output in closed loop.\n/// BDS uses the voltage read-back as an analogue input at a zero setpoint;\n/// it does not provide the same diagnostics as a standard input.\nFUNCTION_BLOCK OutClcU EXTENDS OutCmn\nVAR_INPUT\nEND_VAR\nVAR_OUTPUT\nEND_VAR\nVAR\n\t/// Actual voltage measurement value [mV]\n\tuAct_mV_u16 : UINT;\n\t/// Current setpoint voltage [mV]\n\tuSet_mV_u16 : UINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)115e2b58-f21e-4ea4-a2b2-4e46b59efaf3_Decl_LineIds"
                 }
               }

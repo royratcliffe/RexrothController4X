@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string){attribute 'analysis' := '-62'}\nMETHOD CfgClc : BOOL\nVAR_INPUT\n\tKp_u16 : UINT;\n\tKi_u16 : UINT;\nEND_VAR\nVAR\n\tclcParams_s : bds_outClcU_clcParams_ts := (Kp_u16 := Kp_u16, Ki_u16 := Ki_u16);\n\tcfgClc_s    : bds_outClcU_cfgClc_ts;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Configures the proportional and integral gains for voltage control.\n/// Returns TRUE on BDS success.\n{attribute 'analysis' := '-62'}\nMETHOD CfgClc : BOOL\nVAR_INPUT\n\t/// Proportional gain in the BDS representation.\n\tKp_u16 : UINT;\n\t/// Integral gain in the BDS representation.\n\tKi_u16 : UINT;\nEND_VAR\nVAR\n\tclcParams_s : bds_outClcU_clcParams_ts := (Kp_u16 := Kp_u16, Ki_u16 := Ki_u16);\n\tcfgClc_s    : bds_outClcU_cfgClc_ts;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)e7ef99f6-3d13-4091-94dd-ca5cda0fda3b_Decl_LineIds"
                 }
               }

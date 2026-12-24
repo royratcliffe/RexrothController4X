@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string){attribute 'analysis' := '-62'}\nMETHOD SetVoltage : BOOL\nVAR_INPUT\n\tu_mV_u16 : UINT;\nEND_VAR\nVAR\n\tsetVoltage_s : bds_outClcU_setVoltage_ts;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Requests an absolute voltage setpoint and returns TRUE on BDS success.\n/// BDS accepts 0 to 10000 mV for AOV and 0 to 27000 mV for PVG. For a\n/// non-zero PVG request, the controller limits the internal setpoint to\n/// 25% to 75% of actual battery voltage without reporting the clamp.\n{attribute 'analysis' := '-62'}\nMETHOD SetVoltage : BOOL\nVAR_INPUT\n\t/// Requested voltage in millivolts; zero switches off the output.\n\tu_mV_u16 : UINT;\nEND_VAR\nVAR\n\tsetVoltage_s : bds_outClcU_setVoltage_ts;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)3a282858-1e75-4447-8eda-1b6e633c4a4d_Decl_LineIds"
                 }
               }

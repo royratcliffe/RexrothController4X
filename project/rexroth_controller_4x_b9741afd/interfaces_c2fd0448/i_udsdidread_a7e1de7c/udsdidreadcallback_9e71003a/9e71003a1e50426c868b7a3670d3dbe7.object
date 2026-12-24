@@ -37,7 +37,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)METHOD UdsDidReadCallback : BOOL\nVAR_INPUT\n\t/// Active DID.\n\tactiveDid_u16 : UINT;\n\t/// Pointer to the data to read.\n\tdata_pu8 : POINTER TO BYTE;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Handles a DID read. Check the full DID before filling the response buffer\n/// with the configured data size; this callback receives no length argument.\n/// Return TRUE to stop fan-out or FALSE to let another object handle the DID.\n/// For a handled request, use bds_uds_setCallbackStatus separately: 0 for\n/// positive, 1 for negative, or 16#10 for pending.\nMETHOD UdsDidReadCallback : BOOL\nVAR_INPUT\n\t/// Active DID.\n\tactiveDid_u16 : UINT;\n\t/// Pointer to the BDS response buffer.\n\tdata_pu8 : POINTER TO BYTE;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)9e71003a-1e50-426c-868b-7a3670d3dbe7_Decl_LineIds"
                 }
               }

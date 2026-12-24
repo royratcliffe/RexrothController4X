@@ -74,7 +74,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)FUNCTION_BLOCK ABSTRACT OutPwm EXTENDS OutCmn\nVAR_INPUT\nEND_VAR\nVAR_OUTPUT\nEND_VAR\nVAR\n\t/// Setpoint current value [mA]\n\tiSet_mA_u16 : UINT;\n\t/// Measured current of the selected digital output pin [mA]\n\tiAct_mA_u16 : UINT;\n\t/// Current duty cycle [permil]\n\tratDutyCycle_permil_u16 : UINT;\n\t/// CLC current mode, dither and deviation configuration\n\tstatusCfg_b : bds_outPwm_statusCfg_tb;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Base block for PWM outputs with duty-cycle or closed-loop current control.\n/// Bind the signal before calling configuration or setpoint methods.\nFUNCTION_BLOCK ABSTRACT OutPwm EXTENDS OutCmn\nVAR_INPUT\nEND_VAR\nVAR_OUTPUT\nEND_VAR\nVAR\n\t/// Setpoint current value [mA]\n\tiSet_mA_u16 : UINT;\n\t/// Measured current of the selected digital output pin [mA]\n\tiAct_mA_u16 : UINT;\n\t/// Current duty cycle [permil]\n\tratDutyCycle_permil_u16 : UINT;\n\t/// CLC current mode, dither and deviation configuration\n\tstatusCfg_b : bds_outPwm_statusCfg_tb;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)4a8de7ab-b3b7-4b48-b740-33a2eb234576_Decl_LineIds"
                 }
               }

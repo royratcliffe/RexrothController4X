@@ -74,7 +74,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Ignore the return value.\n/// Use bds_uds_setCallbackStatus to indicate positive (0) response,\n/// negative (1) response, or pending (16#10) request.\nFUNCTION uds_trampolineDidWrite\nVAR_INPUT\n\t/// Pointer to the data to write.\n\tdata_pu8 : POINTER TO BYTE;\nEND_VAR\nVAR\n\tactiveDid_u16 : UINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Dispatches a DID write only when BDS reports a valid active DID.\nFUNCTION uds_trampolineDidWrite\nVAR_INPUT\n\t/// BDS request buffer that the write handler consumes.\n\tdata_pu8 : POINTER TO BYTE;\nEND_VAR\nVAR\n\tactiveDid_u16 : UINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)2d5f6305-b173-4168-94c5-74bfda3921e5_Decl_LineIds"
                 }
               }

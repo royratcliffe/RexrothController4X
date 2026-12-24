@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string){attribute 'analysis' := '-62'}\nMETHOD SetPercUBat : BOOL\nVAR_INPUT\n\tratUBat_permil_u16 : UINT;\nEND_VAR\nVAR\n\tsetPercUBat_s : bds_outClcU_setPercUBat_ts;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Sets a PVG (proportional voltage output) target as a fraction of the\n/// actual battery voltage. For example, 500 requests 12 V with a 24 V supply.\n/// The output requires an external load. Returns TRUE on BDS success.\n{attribute 'analysis' := '-62'}\nMETHOD SetPercUBat : BOOL\nVAR_INPUT\n\t/// Ratio in parts per thousand: 0 switches off the output; 250 to 750\n\t/// requests 25% to 75% of battery voltage.\n\tratUBat_permil_u16 : UINT;\nEND_VAR\nVAR\n\tsetPercUBat_s : bds_outClcU_setPercUBat_ts;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)e20cf4dd-053e-4af0-b9c0-ca7abc9956c8_Decl_LineIds"
                 }
               }

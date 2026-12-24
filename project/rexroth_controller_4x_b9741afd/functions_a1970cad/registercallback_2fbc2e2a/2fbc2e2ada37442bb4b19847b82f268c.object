@@ -74,7 +74,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)FUNCTION registerCallback : BOOL\nVAR_INPUT\n\titf   : __SYSTEM.IQueryInterface;\n\tflags : BYTE := 0;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Adds an object to the local fan-out; does not register a BDS trampoline.\nFUNCTION registerCallback : BOOL\nVAR_INPUT\n\titf   : __SYSTEM.IQueryInterface;\n\t/// Zero disables filtering. Each callback family interprets non-zero bits.\n\tflags : BYTE := 0;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)2fbc2e2a-da37-442b-b4b1-9847b82f268c_Decl_LineIds"
                 }
               }

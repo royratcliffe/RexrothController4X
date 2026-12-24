@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)METHOD CfgPull : bds_inCmn_status_te\nVAR_INPUT\n\t(* Pull type. *)\n\tpullType_e : bds_inCmn_pullType_te;\n\t(* Pull current strength. *)\n\tiPull_e : bds_inCmn_iPull_te;\nEND_VAR\nVAR\n\tpullParam_s : bds_inCmn_pullParam_ts := (pullType_e := pullType_e, iPull_e := iPull_e);\n\tcfgPull_s   : bds_inDig_cfgPull_ts;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Configures the pull type and current on a supported digital input.\n/// Bind the signal first. This method returns the BDS status and requires a\n/// trusted partition; BDS provides bds_inDig_cfgPull_ffi for other partitions.\nMETHOD CfgPull : bds_inCmn_status_te\nVAR_INPUT\n\t(* Pull type. *)\n\tpullType_e : bds_inCmn_pullType_te;\n\t(* Pull current strength. *)\n\tiPull_e : bds_inCmn_iPull_te;\nEND_VAR\nVAR\n\tpullParam_s : bds_inCmn_pullParam_ts := (pullType_e := pullType_e, iPull_e := iPull_e);\n\tcfgPull_s   : bds_inDig_cfgPull_ts;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)4a27b3c3-9929-4a2c-a32e-bd6df7508fa2_Decl_LineIds"
                 }
               }

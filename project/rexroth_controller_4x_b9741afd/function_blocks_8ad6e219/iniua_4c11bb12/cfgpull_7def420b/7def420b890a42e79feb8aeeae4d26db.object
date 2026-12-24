@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)METHOD CfgPull : bds_inCmn_status_te\nVAR_INPUT\n\t(* Pull type *)\n\tpullType_e : bds_inCmn_pullType_te;\n\t(* Pull current strength *)\n\tiPull_e : bds_inCmn_iPull_te;\nEND_VAR\nVAR\n\tpullParam_s : bds_inCmn_pullParam_ts := (pullType_e := pullType_e, iPull_e := iPull_e);\n\tcfgPull_s   : bds_inI_cfgPull_ts;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Configures the pull type and current on a supported current input.\n/// Bind the signal and switch off its shunt with bds_inI_ctrlShunt first.\n/// This method requires a trusted partition and returns the BDS status.\nMETHOD CfgPull : bds_inCmn_status_te\nVAR_INPUT\n\t(* Pull type *)\n\tpullType_e : bds_inCmn_pullType_te;\n\t(* Pull current strength *)\n\tiPull_e : bds_inCmn_iPull_te;\nEND_VAR\nVAR\n\tpullParam_s : bds_inCmn_pullParam_ts := (pullType_e := pullType_e, iPull_e := iPull_e);\n\tcfgPull_s   : bds_inI_cfgPull_ts;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)7def420b-890a-42e7-9feb-8aeeae4d26db_Decl_LineIds"
                 }
               }

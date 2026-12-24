@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Sets the major and minor version bytes in the UUID data array.\n///\n/// SetVer stores maj_u8 at array offset 16 and min_u8 at array offset 17.\n/// Call SetVer before UdsUUID applies the UUID. The block can apply it on the\n/// next execution.\n///\n/// Example:\n///\n///     udsUUID_fb.SetVer(maj_u8 := 16#01, min_u8 := 16#02);\nMETHOD SetVer\nVAR_INPUT\n\t/// UUID major-version byte at array offset 16.\n\tmaj_u8 : USINT;\n\t/// UUID minor-version byte at array offset 17.\n\tmin_u8 : USINT;\nEND_VAR\nVAR\n\tload_l : BOOL;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Sets the major and minor version bytes in the UUID data array.\n///\n/// SetVer stores maj_u8 at array offset 16 and min_u8 at array offset 17.\n/// Call SetVer before the first block execution. After the first registration\n/// attempt, Load rejects both writes and SetVer reports no status.\n///\n/// Example:\n///\n///     udsUUID_fb.SetVer(maj_u8 := 16#01, min_u8 := 16#02);\nMETHOD SetVer\nVAR_INPUT\n\t/// UUID major-version byte at array offset 16.\n\tmaj_u8 : USINT;\n\t/// UUID minor-version byte at array offset 17.\n\tmin_u8 : USINT;\nEND_VAR\nVAR\n\tload_l : BOOL;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)2ca38ec0-67be-47c6-8b60-aab48faf9275_Decl_LineIds"
                 }
               }

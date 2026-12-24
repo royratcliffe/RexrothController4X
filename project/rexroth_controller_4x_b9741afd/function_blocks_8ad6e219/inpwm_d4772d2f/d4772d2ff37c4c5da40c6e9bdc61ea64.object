@@ -74,7 +74,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string){attribute 'analysis' := '-62'}\nFUNCTION_BLOCK InPwm EXTENDS InCmn\nVAR_INPUT\nEND_VAR\nVAR_OUTPUT\n\tcntPlsPerCyc_u32 : UDINT;\nEND_VAR\nVAR\n\t/// Input frequency in 0.1 Hz\n\tfrq_dHz_u32 : UDINT;\n\t/// Duty cycle in \"per mil\" units\n\tdutyCyc_permil_u16 : UINT;\n\t/// Pulses received (15 bit counter)\n\tcntPls_u32 : UDINT;\nEND_VAR\nVAR_TEMP\n\tok_l          : BOOL;\n\tcntPlsWas_u32 : UDINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Reads a frequency input configured in easyConfig through bds_inPwm_getFrq.\n/// BDS reports frequencies from 10 to 200000 dHz. Use a trusted partition;\n/// this block does not call the FFI variant.\n{attribute 'analysis' := '-62'}\nFUNCTION_BLOCK InPwm EXTENDS InCmn\nVAR_INPUT\nEND_VAR\nVAR_OUTPUT\n\t/// Pulse-count delta modulo 32768. A failed read can replace the baseline.\n\tcntPlsPerCyc_u32 : UDINT;\nEND_VAR\nVAR\n\t/// Input frequency in 0.1 Hz\n\tfrq_dHz_u32 : UDINT;\n\t/// Duty cycle in \"per mil\" units\n\tdutyCyc_permil_u16 : UINT;\n\t/// Pulses received (15 bit counter)\n\tcntPls_u32 : UDINT;\nEND_VAR\nVAR_TEMP\n\tok_l          : BOOL;\n\tcntPlsWas_u32 : UDINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)d4772d2f-f37c-4c5d-a40c-6e9bdc61ea64_Decl_LineIds"
                 }
               }

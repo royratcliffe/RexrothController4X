@@ -74,7 +74,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)FUNCTION_BLOCK InDig EXTENDS InCmn\nVAR_INPUT\nEND_VAR\nVAR_OUTPUT\nEND_VAR\nVAR\n\t/// TRUE if the digital state of input is high (FALSE = OFF, TRUE = ON)\n\tstHigh_l : BOOL;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Reads the digital input state through bds_inDig_get.\n/// The measurement needs no threshold configuration. Use ENO to check status.\nFUNCTION_BLOCK InDig EXTENDS InCmn\nVAR_INPUT\nEND_VAR\nVAR_OUTPUT\nEND_VAR\nVAR\n\t/// TRUE if the digital state of input is high (FALSE = OFF, TRUE = ON)\n\tstHigh_l : BOOL;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)9d494c5f-2547-479e-91de-7fae58882ef4_Decl_LineIds"
                 }
               }

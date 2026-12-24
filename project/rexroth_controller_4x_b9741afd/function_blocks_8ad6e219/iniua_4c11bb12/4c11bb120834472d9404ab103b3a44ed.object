@@ -74,7 +74,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)FUNCTION_BLOCK InIuA EXTENDS InCmn\nVAR_INPUT\nEND_VAR\nVAR_OUTPUT\nEND_VAR\nVAR\n\t/// Measured current in micro Amperes\n\ti_uA_u16 : UINT;\n\t/// Shunt state of the input's current measurement\n\tstShunt_e : bds_inI_stShunt_te;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Reads analogue input current in microamps through bds_inI_get.\n/// The BDS measurement range is 0 to 24 mA and requires an active shunt.\n/// Configure the shunt in easyConfig or control it with bds_inI_ctrlShunt.\nFUNCTION_BLOCK InIuA EXTENDS InCmn\nVAR_INPUT\nEND_VAR\nVAR_OUTPUT\nEND_VAR\nVAR\n\t/// Measured current in micro Amperes\n\ti_uA_u16 : UINT;\n\t/// Shunt state of the input's current measurement\n\tstShunt_e : bds_inI_stShunt_te;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)4c11bb12-0834-472d-9404-ab103b3a44ed_Decl_LineIds"
                 }
               }

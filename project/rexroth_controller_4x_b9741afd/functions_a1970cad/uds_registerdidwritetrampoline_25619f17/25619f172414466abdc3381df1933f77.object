@@ -74,7 +74,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string){attribute 'analysis' := '-19'}\nFUNCTION uds_registerDidWriteTrampoline : USINT\nVAR_INPUT\nEND_VAR\nVAR\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Registers the DID write trampoline once during initialisation from a\n/// trusted partition. Use the vendor length-aware API for dynamic-length DIDs.\n/// Returns 0 on success or 1 if BDS rejects the callback pointer.\n{attribute 'analysis' := '-19'}\nFUNCTION uds_registerDidWriteTrampoline : USINT\nVAR_INPUT\nEND_VAR\nVAR\nEND_VAR\n",
                   "LineInfoPersistence": "(string)25619f17-2414-466a-bdc3-381df1933f77_Decl_LineIds"
                 }
               }

@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)METHOD CfgPeriod : BOOL\nVAR_INPUT\n\ttiPerd_us_u32 : UDINT;\nEND_VAR\nVAR\n\tcfgPeriod_s : bds_outPwm_cfgPeriod_ts;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Sets the PWM period in microseconds and returns TRUE on BDS success.\n/// BDS limits the range and step size according to the output type.\nMETHOD CfgPeriod : BOOL\nVAR_INPUT\n\t/// PWM period in microseconds.\n\ttiPerd_us_u32 : UDINT;\nEND_VAR\nVAR\n\tcfgPeriod_s : bds_outPwm_cfgPeriod_ts;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)e11e54f5-b609-4c90-8dc5-0369c61dcb25_Decl_LineIds"
                 }
               }

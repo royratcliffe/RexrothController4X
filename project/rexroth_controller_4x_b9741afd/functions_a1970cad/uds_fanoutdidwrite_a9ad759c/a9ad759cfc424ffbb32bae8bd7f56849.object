@@ -74,7 +74,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)FUNCTION uds_fanOutDidWrite\nVAR_INPUT\n\t/// Active DID.\n\tactiveDid_u16 : UINT;\n\t/// Pointer to the data to write.\n\tdata_pu8 : POINTER TO BYTE;\nEND_VAR\nVAR\n\tflags_u8 : BYTE  := TO_BYTE(SHR(activeDid_u16, 8)) XOR TO_BYTE(activeDid_u16);\n\topaque   : USINT := 0;\n\titfHas   : __SYSTEM.IQueryInterface;\n\tflagsHas : BYTE;\n\titf      : I_UdsDidWrite;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Dispatches the write to matching handlers until one returns TRUE.\n/// Non-zero registration flags prefilter on the XOR of the two DID bytes;\n/// handlers must check the full DID.\nFUNCTION uds_fanOutDidWrite\nVAR_INPUT\n\t/// Active DID.\n\tactiveDid_u16 : UINT;\n\t/// BDS request buffer that the write handler consumes.\n\tdata_pu8 : POINTER TO BYTE;\nEND_VAR\nVAR\n\tflags_u8 : BYTE  := TO_BYTE(SHR(activeDid_u16, 8)) XOR TO_BYTE(activeDid_u16);\n\topaque   : USINT := 0;\n\titfHas   : __SYSTEM.IQueryInterface;\n\tflagsHas : BYTE;\n\titf      : I_UdsDidWrite;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)a9ad759c-fc42-4ffb-b32b-ae8bd7f56849_Decl_LineIds"
                 }
               }

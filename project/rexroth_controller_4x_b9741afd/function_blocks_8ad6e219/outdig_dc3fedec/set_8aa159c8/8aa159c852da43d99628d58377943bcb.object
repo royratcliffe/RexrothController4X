@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string){attribute 'analysis' := '-62'}\nMETHOD Set : BOOL\nVAR_INPUT\n\tflgEna_l : BOOL;\nEND_VAR\nVAR\n\tset_s : bds_outDig_set_ts;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Requests the digital output state. TRUE means BDS accepted the request,\n/// not that the physical output reached the requested state.\n{attribute 'analysis' := '-62'}\nMETHOD Set : BOOL\nVAR_INPUT\n\tflgEna_l : BOOL;\nEND_VAR\nVAR\n\tset_s : bds_outDig_set_ts;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)8aa159c8-52da-43d9-9628-d58377943bcb_Decl_LineIds"
                 }
               }
