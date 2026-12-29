@@ -420,6 +420,26 @@ separately with `bds_uds_setCallbackStatus`: `0` for positive, `1` for negative
 or `16#10` for pending. For a pending response, BDS calls the callback again
 with the same parameters.
 
+## Structured Text tests
+
+The [CODESYS headless workflow](.github/workflows/test-codesys.yml) runs on
+Windows for pushes and pull requests that touch Structured Text or the test
+suite, and can also be started manually. It compiles the checked-in `SysAge`
+and `SysTime` blocks and runs them in simulation with test substitutes for
+the BDS counter APIs. The tests cover unit boundaries, maximum counter values
+and a return to zero. They do not build the full Bosch Rexroth library or
+test on controller hardware.
+
+To run the same suite locally, install CODESYS V3.5 SP22 Patch 6 with CODESYS
+Scripting support, then run from the repository root in PowerShell:
+
+```powershell
+.\tests\codesys\run.ps1
+```
+
+Set `CODESYS_EXE` and `CODESYS_INSTANCE_PATH` if CODESYS or the scripting
+instance is installed outside the default locations.
+
 ## CODESYS development utilities
 
 Run the repository utilities from the repository root:
