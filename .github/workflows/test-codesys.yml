@@ -1,0 +1,53 @@
+name: Test CODESYS headless
+
+on:
+  push:
+    paths:
+      - .github/workflows/test-codesys.yml
+      - st/**
+      - tests/codesys/**
+  pull_request:
+    paths:
+      - .github/workflows/test-codesys.yml
+      - st/**
+      - tests/codesys/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  simulation:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - name: Install CODESYS V3.5 SP22 Patch 6 and scripting support
+        id: codesys
+        uses: powerIO-GmbH/action-codesys-setup@ada6c8b668cbee367572d758e58878832a036285 # v1.3.1
+        with:
+          generation: '3.5.22.0'
+          patch: '6'
+          architecture: '64'
+
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          path: source
+
+      - name: Run Structured Text tests in simulation
+        timeout-minutes: 5
+        shell: pwsh
+        working-directory: source
+        env:
+          CODESYS_EXE: ${{ steps.codesys.outputs.codesys-executable }}
+          CODESYS_INSTALLATION_INFO: ${{ steps.codesys.outputs.installation-info-file-path }}
+        run: |
+          if (-not $env:CODESYS_EXE -or -not $env:CODESYS_INSTALLATION_INFO) {
+            throw 'The CODESYS setup action did not provide the executable and installation metadata.'
+          }
+          $installation = Get-Content -LiteralPath $env:CODESYS_INSTALLATION_INFO -Raw | ConvertFrom-Json
+          if (-not $installation.InstallationPath) {
+            throw 'The CODESYS installation metadata did not specify an instance directory.'
+          }
+          .\tests\codesys\run.ps1 -InstancePath $installation.InstallationPath
