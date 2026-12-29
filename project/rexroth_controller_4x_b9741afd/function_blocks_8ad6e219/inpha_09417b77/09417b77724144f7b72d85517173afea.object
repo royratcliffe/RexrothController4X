@@ -74,7 +74,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)FUNCTION_BLOCK InPha EXTENDS InCmn\nVAR_INPUT\nEND_VAR\nVAR_OUTPUT\nEND_VAR\nVAR\n\ttiBufdMeasmt_s : bds_inPha_tiBufdMeasmt_ts;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Reads buffered phase measurements from a channel configured in easyConfig.\n/// BDS reports phase offsets relative to the primary rising edge and channel\n/// periods in nanoseconds. Each read reports up to 20 new samples.\nFUNCTION_BLOCK InPha EXTENDS InCmn\nVAR_INPUT\nEND_VAR\nVAR_OUTPUT\nEND_VAR\nVAR\n\ttiBufdMeasmt_s : bds_inPha_tiBufdMeasmt_ts;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)09417b77-7241-44f7-b72d-85517173afea_Decl_LineIds"
                 }
               }

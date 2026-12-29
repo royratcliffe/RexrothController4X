@@ -1,8 +1,12 @@
 (* --- Interface --- *)
+/// Configures the proportional and integral gains for voltage control.
+/// Returns TRUE on BDS success.
 {attribute 'analysis' := '-62'}
 METHOD CfgClc : BOOL
 VAR_INPUT
+	/// Proportional gain in the BDS representation.
 	Kp_u16 : UINT;
+	/// Integral gain in the BDS representation.
 	Ki_u16 : UINT;
 END_VAR
 VAR

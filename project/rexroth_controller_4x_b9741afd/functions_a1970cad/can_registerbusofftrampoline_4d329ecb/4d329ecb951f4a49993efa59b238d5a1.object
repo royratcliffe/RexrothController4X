@@ -74,7 +74,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string){attribute 'analysis' := '-19, -76'}\nFUNCTION can_registerBusOffTrampoline : UINT\nVAR_INPUT\n\tchnl_e : bds_can_Chnl_te;\nEND_VAR\nVAR\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Registers the optional bus-off notification for one CAN channel (1 through 4).\n/// Call once per required channel during initialisation in a trusted partition.\n/// BDS handles bus recovery automatically. Returns the BDS status (0 on success)\n/// or BDS_CAN_ERR_CFG_NOTALLOWED_DU16 for an unsupported channel.\n{attribute 'analysis' := '-19, -76'}\nFUNCTION can_registerBusOffTrampoline : UINT\nVAR_INPUT\n\tchnl_e : bds_can_Chnl_te;\nEND_VAR\nVAR\nEND_VAR\n",
                   "LineInfoPersistence": "(string)4d329ecb-951f-4a49-993e-fa59b238d5a1_Decl_LineIds"
                 }
               }

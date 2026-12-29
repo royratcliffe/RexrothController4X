@@ -1,9 +1,13 @@
 (* --- Interface --- *)
+/// Reads a frequency input configured in easyConfig through bds_inPwm_getFrq.
+/// BDS reports frequencies from 10 to 200000 dHz. Use a trusted partition;
+/// this block does not call the FFI variant.
 {attribute 'analysis' := '-62'}
 FUNCTION_BLOCK InPwm EXTENDS InCmn
 VAR_INPUT
 END_VAR
 VAR_OUTPUT
+	/// Pulse-count delta modulo 32768. A failed read can replace the baseline.
 	cntPlsPerCyc_u32 : UDINT;
 END_VAR
 VAR

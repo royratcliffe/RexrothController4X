@@ -37,7 +37,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)METHOD CanBusOffCallback\nVAR_INPUT\n\t/// BDS CAN channel that went bus-off.\n\tchnl_e : bds_can_Chnl_te;\n\t/// Status of CAN channel.\n\tstatus_u16 : UINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Notifies the object of a CAN bus-off event. BDS handles recovery.\n/// Register the object with registerCallback and enable the notification\n/// for its channel with can_registerBusOffTrampoline.\nMETHOD CanBusOffCallback\nVAR_INPUT\n\t/// BDS CAN channel that went bus-off.\n\tchnl_e : bds_can_Chnl_te;\n\t/// Status of CAN channel.\n\tstatus_u16 : UINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)1cb83d36-52f7-497b-b375-7ca12347a585_Decl_LineIds"
                 }
               }

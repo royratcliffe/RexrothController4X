@@ -1,4 +1,6 @@
 (* --- Interface --- *)
+/// Reads the digital input state through bds_inDig_get.
+/// The measurement needs no threshold configuration. Use ENO to check status.
 FUNCTION_BLOCK InDig EXTENDS InCmn
 VAR_INPUT
 END_VAR

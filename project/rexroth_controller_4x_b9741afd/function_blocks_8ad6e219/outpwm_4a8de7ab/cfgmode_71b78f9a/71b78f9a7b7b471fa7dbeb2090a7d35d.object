@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string){attribute 'analysis' := '-62'}\nMETHOD CfgMode : BOOL\nVAR_INPUT\n\tmode_e : bds_outPwm_cfgMode_te;\nEND_VAR\nVAR\n\tcfgMode_s : bds_outPwm_cfgMode_ts;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Selects the PWM control mode. Closed-loop current control requires a\n/// proportional output with current measurement. Returns TRUE on BDS success.\n{attribute 'analysis' := '-62'}\nMETHOD CfgMode : BOOL\nVAR_INPUT\n\tmode_e : bds_outPwm_cfgMode_te;\nEND_VAR\nVAR\n\tcfgMode_s : bds_outPwm_cfgMode_ts;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)71b78f9a-7b7b-471f-a7db-eb2090a7d35d_Decl_LineIds"
                 }
               }

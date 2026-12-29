@@ -1,9 +1,12 @@
 (* --- Interface --- *)
+/// Binds an output, applies pending diagnostic settings, and polls its status.
 FUNCTION_BLOCK ABSTRACT OutCmn
 VAR_INPUT
+	/// Enables polling only; pending diagnostic changes take priority.
 	EN : BOOL := TRUE;
 END_VAR
 VAR_OUTPUT
+	/// TRUE when the stored API status is bds_outCmn_ok_E.
 	ENO : BOOL;
 END_VAR
 VAR

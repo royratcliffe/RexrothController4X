@@ -1,4 +1,6 @@
 (* --- Interface --- *)
+/// Base block for PWM outputs with duty-cycle or closed-loop current control.
+/// Bind the signal before calling configuration or setpoint methods.
 FUNCTION_BLOCK ABSTRACT OutPwm EXTENDS OutCmn
 VAR_INPUT
 END_VAR

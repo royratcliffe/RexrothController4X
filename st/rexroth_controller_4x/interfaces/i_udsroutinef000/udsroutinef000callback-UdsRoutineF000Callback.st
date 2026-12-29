@@ -1,18 +1,17 @@
 (* --- Interface --- *)
 /// Handles UDS RoutineControl requests for routine identifier F000.
 ///
-/// Register this callback with bds_uds_registerRoutineF000Callback. It is
-/// shared by the startRoutine, stopRoutine and requestRoutineResults
-/// subfunctions.
+/// Register the object with registerCallback and enable the BDS trampoline
+/// with uds_registerRoutineF000Trampoline. BDS uses the same trampoline for
+/// startRoutine, stopRoutine and requestRoutineResults.
 ///
 /// Set the response status with bds_uds_setCallbackStatus: 0 for a positive
 /// response, 1 for a negative response, or 16#0010 to indicate request pending.
 /// For request pending, BDS calls the callback again with the same parameters.
 ///
 /// Return TRUE when the callback processed the invocation successfully, or
-/// FALSE if callback processing failed. TRUE terminates the fan-out so that
-/// no subsequent callback is invoked. This return value is separate from
-/// the UDS response status, which must be set with bds_uds_setCallbackStatus.
+/// FALSE to let other objects handle it. TRUE stops fan-out. Use
+/// bds_uds_setCallbackStatus separately to report the UDS response.
 ///
 /// See the BODAS RC18-12/27-18/40 library API documentation for
 /// bds_uds_registerRoutineF000Callback and bds_uds_setCallbackStatus.

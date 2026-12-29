@@ -74,7 +74,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string){attribute 'analysis' := '-62'}\nFUNCTION_BLOCK ABSTRACT InCmn\nVAR_INPUT\n\tEN : BOOL := TRUE;\nEND_VAR\nVAR_OUTPUT\n\tENO : BOOL;\nEND_VAR\nVAR\n\t/// Connector-assigned input signal identifier \n\tsignal_e : USINT;\n\t/// Measurement status\n\tstatus_e : bds_inCmn_status_te;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Binds a connector-assigned input and polls its measurement while EN is TRUE.\n{attribute 'analysis' := '-62'}\nFUNCTION_BLOCK ABSTRACT InCmn\nVAR_INPUT\n\tEN : BOOL := TRUE;\nEND_VAR\nVAR_OUTPUT\n\t/// TRUE when the stored measurement status is bds_inCmn_ok_E.\n\t/// ENO can retain its value while EN is FALSE; it does not mark a fresh read.\n\tENO : BOOL;\nEND_VAR\nVAR\n\t/// Connector-assigned input signal identifier \n\tsignal_e : USINT;\n\t/// Measurement status\n\tstatus_e : bds_inCmn_status_te;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)68f25203-f6da-426a-8f3f-ab80b6cd54b7_Decl_LineIds"
                 }
               }

@@ -1,9 +1,9 @@
 (* --- Interface --- *)
 /// Receives a CAN frame reported by the BDS CAN receive callback.
 ///
-/// Implement this method on an object registered with
-/// registerCanRxCallback. It is called for frames received on the registered
-/// channel.
+/// Register the object with registerCallback and enable its channel with
+/// can_registerRxTrampoline. BDS runs the callback on core 0 at higher
+/// priority than user tasks and skips frames routed to a receive databox.
 METHOD CanRxCallback
 VAR_INPUT
 	/// BDS CAN channel that received the frame.

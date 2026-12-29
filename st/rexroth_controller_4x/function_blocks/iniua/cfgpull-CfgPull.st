@@ -1,4 +1,7 @@
 (* --- Interface --- *)
+/// Configures the pull type and current on a supported current input.
+/// Bind the signal and switch off its shunt with bds_inI_ctrlShunt first.
+/// This method requires a trusted partition and returns the BDS status.
 METHOD CfgPull : bds_inCmn_status_te
 VAR_INPUT
 	(* Pull type *)

@@ -1,4 +1,6 @@
 (* --- Interface --- *)
+/// Requests the digital output state. TRUE means BDS accepted the request,
+/// not that the physical output reached the requested state.
 {attribute 'analysis' := '-62'}
 METHOD Set : BOOL
 VAR_INPUT

@@ -74,7 +74,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)FUNCTION_BLOCK InR EXTENDS InCmn\nVAR_INPUT\nEND_VAR\nVAR_OUTPUT\nEND_VAR\nVAR\n\t/// Resistance of the input in Ohms\n\tr_ohm_u32 : UDINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Reads input resistance through bds_inR_get without configuring a range.\n/// BDS measures 20 to 400000 ohms and reports 700000 ohms for an open load\n/// or a short to battery. Use ENO to check the measurement status.\nFUNCTION_BLOCK InR EXTENDS InCmn\nVAR_INPUT\nEND_VAR\nVAR_OUTPUT\nEND_VAR\nVAR\n\t/// Resistance of the input in Ohms\n\tr_ohm_u32 : UDINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)02682f6f-ed40-41b4-b3ea-b48ac988c08a_Decl_LineIds"
                 }
               }

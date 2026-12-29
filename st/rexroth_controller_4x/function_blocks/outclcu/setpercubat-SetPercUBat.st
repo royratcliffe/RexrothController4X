@@ -1,7 +1,12 @@
 (* --- Interface --- *)
+/// Sets a PVG (proportional voltage output) target as a fraction of the
+/// actual battery voltage. For example, 500 requests 12 V with a 24 V supply.
+/// The output requires an external load. Returns TRUE on BDS success.
 {attribute 'analysis' := '-62'}
 METHOD SetPercUBat : BOOL
 VAR_INPUT
+	/// Ratio in parts per thousand: 0 switches off the output; 250 to 750
+	/// requests 25% to 75% of battery voltage.
 	ratUBat_permil_u16 : UINT;
 END_VAR
 VAR
