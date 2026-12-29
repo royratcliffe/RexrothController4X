@@ -1968,6 +1968,107 @@ END_VAR
           </data>
         </addData>
       </pou>
+      <pou name="sys_trampolineOverwriteOpHrs" pouType="function">
+        <interface>
+          <inputVars>
+            <variable name="opHrs_pu32">
+              <type>
+                <pointer>
+                  <baseType>
+                    <UDINT />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Invokes timestamp providers until one returns TRUE. Flags do not apply.
+FUNCTION sys_trampolineOverwriteOpHrs
+VAR_INPUT
+	opHrs_pu32 : POINTER TO UDINT;
+END_VAR
+VAR
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	itf    : I_OverwriteOpHrs;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <localVars>
+            <variable name="opaque">
+              <type>
+                <USINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="itfHas">
+              <type>
+                <derived name="__SYSTEM.IQueryInterface" />
+              </type>
+            </variable>
+            <variable name="itf">
+              <type>
+                <derived name="I_OverwriteOpHrs" />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Invokes timestamp providers until one returns TRUE. Flags do not apply.
+FUNCTION sys_trampolineOverwriteOpHrs
+VAR_INPUT
+	opHrs_pu32 : POINTER TO UDINT;
+END_VAR
+VAR
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	itf    : I_OverwriteOpHrs;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Invokes timestamp providers until one returns TRUE. Flags do not apply.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">WHILE callbackFanoutHasNext(opaque, itf =&gt; itfHas) DO
+	IF __QUERYINTERFACE(itfHas, itf) THEN
+		IF itf.OverwriteOpHrsCbk(opHrs_pu32) THEN
+			EXIT;
+		END_IF
+	END_IF
+END_WHILE
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Invokes timestamp providers until one returns TRUE. Flags do not apply.
+FUNCTION sys_trampolineOverwriteOpHrs
+VAR_INPUT
+	opHrs_pu32 : POINTER TO UDINT;
+END_VAR
+VAR
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	itf    : I_OverwriteOpHrs;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
       <pou name="uds_fanOutDidRead" pouType="function">
         <interface>
           <inputVars>
@@ -8445,6 +8546,9 @@ END_VAR
         <Methods>
           <Method name="OverwriteOpHrsCbk">
             <interface>
+              <returnType>
+                <BOOL />
+              </returnType>
               <inputVars>
                 <variable name="opHrs_pu32">
                   <type>
@@ -8463,7 +8567,8 @@ END_VAR
                     <InterfaceAsPlainText>
                       <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Supplies a replacement timestamp for UDS service 16#1904 environment data.
 /// The ECU's persistent operating-hours counter is not changed.
-METHOD OverwriteOpHrsCbk
+/// Return TRUE after writing the timestamp, or FALSE to continue without writing.
+METHOD OverwriteOpHrsCbk : BOOL
 VAR_INPUT
 	/// Writable four-byte timestamp. Use this pointer only during the callback.
 	opHrs_pu32 : POINTER TO UDINT;
@@ -8475,13 +8580,15 @@ END_VAR
               </inputVars>
               <documentation>
                 <xhtml xmlns="http://www.w3.org/1999/xhtml"> Supplies a replacement timestamp for UDS service 16#1904 environment data.
- The ECU's persistent operating-hours counter is not changed.</xhtml>
+ The ECU's persistent operating-hours counter is not changed.
+ Return TRUE after writing the timestamp, or FALSE to continue without writing.</xhtml>
               </documentation>
             </interface>
             <InterfaceAsPlainText>
               <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Supplies a replacement timestamp for UDS service 16#1904 environment data.
 /// The ECU's persistent operating-hours counter is not changed.
-METHOD OverwriteOpHrsCbk
+/// Return TRUE after writing the timestamp, or FALSE to continue without writing.
+METHOD OverwriteOpHrsCbk : BOOL
 VAR_INPUT
 	/// Writable four-byte timestamp. Use this pointer only during the callback.
 	opHrs_pu32 : POINTER TO UDINT;

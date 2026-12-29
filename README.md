@@ -52,7 +52,7 @@ standard library.
 | `st/rexroth_controller_4x/interfaces/i_overwriteophrs` | UDS environment-data timestamp callback interface |
 | `st/rexroth_controller_4x/interfaces/i_udsdidread` and `i_udsdidwrite` | UDS DID callback interfaces |
 | `st/rexroth_controller_4x/interfaces/i_udsroutinef000` | UDS RoutineControl F000 callback interface |
-| `st/rexroth_controller_4x/functions` | CAN/UDS trampolines and callback registration |
+| `st/rexroth_controller_4x/functions` | CAN, UDS and system trampolines and callback registration |
 | `st/rexroth_controller_4x/function_blocks/canrxlogger` | Example CAN receive callback implementation |
 | `project/` | CODESYS `.object` project data |
 | `.vscode/` | CODESYS helper scripts and VS Code tasks |
@@ -120,10 +120,18 @@ receives a writable `POINTER TO UDINT`; use it only during the callback.
 This changes the diagnostic timestamp, not the ECU's persistent
 operating-hours counter reported by `SysAge`.
 
-The interface does not register a BDS callback. An application using it must
-register its own BDS adapter with `bds_sys_regOverwriteOpHrsCbk` from
-`OsIniProc` in a trusted partition. Without a registered callback, BDS
-supplies the timestamp.
+Add the provider with `registerCallback` and check its return value.
+`sys_trampolineOverwriteOpHrs` calls matching `I_OverwriteOpHrs` providers
+in registry order, regardless of filter flags, and stops at the first `TRUE`.
+Return `TRUE` after writing the timestamp, or `FALSE` without writing it
+to let the next provider try.
+
+This only registers the object locally. `sys_regOverwriteOpHrsTrampoline`
+is not provided: the BODAS 3.0.1 `bds_sys_regOverwriteOpHrsCbk` declaration
+takes a `UINT`, which CODESYS rejects as a destination for the trampoline
+address. Do not truncate the address to register it. BDS registration
+requires a supported callback signature and must run from `OsIniProc` in
+a trusted partition. Without BDS registration, BDS supplies the timestamp.
 
 ## UDS UUID configuration
 

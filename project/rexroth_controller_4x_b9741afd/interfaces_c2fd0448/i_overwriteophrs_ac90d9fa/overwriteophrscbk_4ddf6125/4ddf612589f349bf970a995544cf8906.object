@@ -37,7 +37,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Supplies a replacement timestamp for UDS service 16#1904 environment data.\n/// The ECU's persistent operating-hours counter is not changed.\nMETHOD OverwriteOpHrsCbk\nVAR_INPUT\n\t/// Writable four-byte timestamp. Use this pointer only during the callback.\n\topHrs_pu32 : POINTER TO UDINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Supplies a replacement timestamp for UDS service 16#1904 environment data.\n/// The ECU's persistent operating-hours counter is not changed.\n/// Return TRUE after writing the timestamp, or FALSE to continue without writing.\nMETHOD OverwriteOpHrsCbk : BOOL\nVAR_INPUT\n\t/// Writable four-byte timestamp. Use this pointer only during the callback.\n\topHrs_pu32 : POINTER TO UDINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)4ddf6125-89f3-49bf-970a-995544cf8906_Decl_LineIds"
                 }
               }
