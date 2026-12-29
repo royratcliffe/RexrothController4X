@@ -49,6 +49,7 @@ standard library.
 | `st/rexroth_controller_4x/` | Extracted library source |
 | `st/rexroth_controller_4x/interfaces/i_canrx` | CAN receive callback interface |
 | `st/rexroth_controller_4x/interfaces/i_canbusoff` | CAN bus-off callback interface |
+| `st/rexroth_controller_4x/interfaces/i_overwriteophrs` | UDS environment-data timestamp callback interface |
 | `st/rexroth_controller_4x/interfaces/i_udsdidread` and `i_udsdidwrite` | UDS DID callback interfaces |
 | `st/rexroth_controller_4x/interfaces/i_udsroutinef000` | UDS RoutineControl F000 callback interface |
 | `st/rexroth_controller_4x/functions` | CAN/UDS trampolines and callback registration |
@@ -110,6 +111,19 @@ systemTime_ms_u64 := systemTime_fb.ms_u64;
 
 Call the block once per application cycle. Use the block in trusted partitions.
 Applications in untrusted partitions must call `bds_sys_getTime_ffi` instead.
+
+## Diagnostic environment-data timestamp
+
+Implement `I_OverwriteOpHrs` to supply a replacement timestamp for the
+environment data reported by UDS service `16#1904`. `OverwriteOpHrsCbk`
+receives a writable `POINTER TO UDINT`; use it only during the callback.
+This changes the diagnostic timestamp, not the ECU's persistent
+operating-hours counter reported by `SysAge`.
+
+The interface does not register a BDS callback. An application using it must
+register its own BDS adapter with `bds_sys_regOverwriteOpHrsCbk` from
+`OsIniProc` in a trusted partition. Without a registered callback, BDS
+supplies the timestamp.
 
 ## UDS UUID configuration
 

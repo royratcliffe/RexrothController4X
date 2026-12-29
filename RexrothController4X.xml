@@ -8441,6 +8441,67 @@ END_VAR
       </Interface>
     </data>
     <data name="http://www.3s-software.com/plcopenxml/interface" handleUnknown="implementation">
+      <Interface name="I_OverwriteOpHrs">
+        <Methods>
+          <Method name="OverwriteOpHrsCbk">
+            <interface>
+              <inputVars>
+                <variable name="opHrs_pu32">
+                  <type>
+                    <pointer>
+                      <baseType>
+                        <UDINT />
+                      </baseType>
+                    </pointer>
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Writable four-byte timestamp. Use this pointer only during the callback.</xhtml>
+                  </documentation>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Supplies a replacement timestamp for UDS service 16#1904 environment data.
+/// The ECU's persistent operating-hours counter is not changed.
+METHOD OverwriteOpHrsCbk
+VAR_INPUT
+	/// Writable four-byte timestamp. Use this pointer only during the callback.
+	opHrs_pu32 : POINTER TO UDINT;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </inputVars>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Supplies a replacement timestamp for UDS service 16#1904 environment data.
+ The ECU's persistent operating-hours counter is not changed.</xhtml>
+              </documentation>
+            </interface>
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Supplies a replacement timestamp for UDS service 16#1904 environment data.
+/// The ECU's persistent operating-hours counter is not changed.
+METHOD OverwriteOpHrsCbk
+VAR_INPUT
+	/// Writable four-byte timestamp. Use this pointer only during the callback.
+	opHrs_pu32 : POINTER TO UDINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+            <addData />
+          </Method>
+        </Methods>
+        <Inheritance>
+          <Extends>__SYSTEM.IQueryInterface</Extends>
+        </Inheritance>
+        <InterfaceAsPlainText>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml">INTERFACE I_OverwriteOpHrs EXTENDS __SYSTEM.IQueryInterface
+</xhtml>
+        </InterfaceAsPlainText>
+        <addData />
+      </Interface>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/interface" handleUnknown="implementation">
       <Interface name="I_UdsDidRead">
         <Methods>
           <Method name="UdsDidReadCallback">
