@@ -7,11 +7,16 @@
 
 # Ignore everything
 /*
+
+# Everything except these specified files and directories
+!/.github/
 !/st/
+!/_doc/
+!/tests/
 !/README.md
 !/LICENSE
 !/.STweep
-!/_doc/
+!/RexrothController4X.xml
 
 # Do not ignore .gitignore files
 !.gitignore
