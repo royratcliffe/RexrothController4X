@@ -74,7 +74,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Invokes timestamp providers until one returns TRUE. Flags do not apply.\nFUNCTION sys_trampolineOverwriteOpHrs\nVAR_INPUT\n\topHrs_pu32 : POINTER TO UDINT;\nEND_VAR\nVAR\n\topaque : USINT := 0;\n\titfHas : __SYSTEM.IQueryInterface;\n\titf    : I_OverwriteOpHrs;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Invokes timestamp providers until one returns TRUE. Flags do not apply.\n/// BODAS 3.0.1 declares the bds_sys_regOverwriteOpHrsCbk argument as UINT,\n/// not a function pointer, so this library does not register the trampoline.\nFUNCTION sys_trampolineOverwriteOpHrs\nVAR_INPUT\n\topHrs_pu32 : POINTER TO UDINT;\nEND_VAR\nVAR\n\topaque : USINT := 0;\n\titfHas : __SYSTEM.IQueryInterface;\n\titf    : I_OverwriteOpHrs;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)3b9f95c0-1022-47b4-be22-e722d9956a24_Decl_LineIds"
                 }
               }

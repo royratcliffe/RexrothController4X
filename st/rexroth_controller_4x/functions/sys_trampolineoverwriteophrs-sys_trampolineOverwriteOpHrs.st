@@ -1,5 +1,7 @@
 (* --- Interface --- *)
 /// Invokes timestamp providers until one returns TRUE. Flags do not apply.
+/// BODAS 3.0.1 declares the bds_sys_regOverwriteOpHrsCbk argument as UINT,
+/// not a function pointer, so this library does not register the trampoline.
 FUNCTION sys_trampolineOverwriteOpHrs
 VAR_INPUT
 	opHrs_pu32 : POINTER TO UDINT;
