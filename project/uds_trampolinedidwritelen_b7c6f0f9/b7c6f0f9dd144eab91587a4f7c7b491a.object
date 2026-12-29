@@ -1,0 +1,111 @@
+{
+  "payload": {
+    "meta": {
+      "Graph": {
+        "@Type": "81297157",
+        "@Value": {
+          "Guid": "(Guid)b7c6f0f9-dd14-4eab-9158-7a4f7c7b491a",
+          "ParentGuid": "(Guid)00000000-0000-0000-0000-000000000000",
+          "Name": "(string)uds_trampolineDidWriteLen",
+          "Properties": {
+            "@Type": "2c41fa04:IDictionary",
+            "@Value": [
+              {
+                "@Key": "(Guid)24568a24-c491-472c-a21f-ee5d33859fab",
+                "@Value": {
+                  "@Type": "24568a24",
+                  "@Value": {
+                    "MemoryReserveForOnlineChange": "(int)0",
+                    "ExcludeFromBuild": "(bool)False",
+                    "External": "(bool)False",
+                    "EnableSystemCall": "(bool)False",
+                    "CompilerDefines": "(string)",
+                    "LinkAlways": "(bool)False",
+                    "Undefines": {
+                      "@Type": "[string]",
+                      "@Value": []
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "TypeGuid": "(Guid)6f9dac99-8de1-4efc-8465-68ac443b7d08",
+          "EmbeddedTypeGuids": {
+            "@Type": "[Guid]",
+            "@Value": [
+              "(Guid)a9ed5b7e-75c5-4651-af16-d2c27e98cb94",
+              "(Guid)3b83b776-fb25-43b8-99f2-3c507c9143fc"
+            ]
+          }
+        }
+      },
+      "TypeInfos": {
+        "24568a24": "{24568a24-c491-472c-a21f-ee5d33859fab}",
+        "2c41fa04": "{2c41fa04-1834-41c1-816e-303c7aa2c05b}",
+        "81297157": "{81297157-7ec9-45ce-845e-84cab2b88ade}",
+        "bool": "System.Boolean",
+        "Guid": "System.Guid",
+        "int": "System.Int32",
+        "string": "System.String"
+      }
+    },
+    "object": {
+      "Graph": {
+        "@Type": "6f9dac99",
+        "@Value": {
+          "SpecialFunc": {
+            "@Type": "0db3d7bb:Enum",
+            "@Value": "None"
+          },
+          "Implementation": {
+            "@Type": "3b83b776",
+            "@Value": {
+              "TextDocument": {
+                "@Type": "f3878285",
+                "@Value": {
+                  "TextBlobForSerialisation": "(string)uds_trampolineDidWriteLen := 1;\nIF bds_uds_GetActiveDid(ADR(activeDid_u16)) <> 0 THEN\n\tbds_uds_setCallbackStatus(1);\n\tRETURN;\nEND_IF\ndidFlags_u8 := TO_BYTE(SHR(activeDid_u16, 8)) XOR TO_BYTE(activeDid_u16);\nWHILE callbackFanoutHasNext(opaque, itf => itfHas, flags => flagsHas) DO\n\tIF __QUERYINTERFACE(itfHas, itf) AND (flagsHas = 0 OR (flagsHas AND didFlags_u8) <> 0) THEN\n\t\tIF itf.UdsDidWriteLenCallback(activeDid_u16, data_pau8, dataLen_u16, errorCode_pu8, result_u16 => result_u16) THEN\n\t\t\tuds_trampolineDidWriteLen := result_u16;\n\t\t\tRETURN;\n\t\tEND_IF\n\tEND_IF\nEND_WHILE\nbds_uds_setCallbackStatus(1);\n",
+                  "LineInfoPersistence": "(string)b7c6f0f9-dd14-4eab-9158-7a4f7c7b491a_Impl_LineIds"
+                }
+              }
+            }
+          },
+          "Interface": {
+            "@Type": "a9ed5b7e",
+            "@Value": {
+              "TextDocument": {
+                "@Type": "f3878285",
+                "@Value": {
+                  "TextBlobForSerialisation": "(string)/// Dispatches the BDS callback and rejects the request if no provider handles it.\nFUNCTION uds_trampolineDidWriteLen : UINT\nVAR_INPUT\n\tdata_pau8 : POINTER TO USINT;\n\tdataLen_u16 : UINT;\n\terrorCode_pu8 : POINTER TO USINT;\nEND_VAR\nVAR\n\tactiveDid_u16 : UINT;\n\tdidFlags_u8 : BYTE;\n\topaque : USINT := 0;\n\titfHas : __SYSTEM.IQueryInterface;\n\tflagsHas : BYTE;\n\titf : I_UdsDidWriteLen;\n\tresult_u16 : UINT;\nEND_VAR\n",
+                  "LineInfoPersistence": "(string)b7c6f0f9-dd14-4eab-9158-7a4f7c7b491a_Decl_LineIds"
+                }
+              }
+            }
+          },
+          "UniqueIdGenerator": "(string)33",
+          "POULevel": {
+            "@Type": "8e575c5b:Enum",
+            "@Value": "Standard"
+          },
+          "ChildObjectGuids": {
+            "@Type": "ArrayList:IList",
+            "@Value": []
+          },
+          "AddAttributeSubsequent": "(bool)False"
+        }
+      },
+      "TypeInfos": {
+        "0db3d7bb": "{0db3d7bb-cde0-4416-9a7b-ce49a0124323}",
+        "3b83b776": "{3b83b776-fb25-43b8-99f2-3c507c9143fc}",
+        "6f9dac99": "{6f9dac99-8de1-4efc-8465-68ac443b7d08}",
+        "8e575c5b": "{8e575c5b-1d37-49c6-941b-5c0ec7874787}",
+        "a9ed5b7e": "{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}",
+        "ArrayList": "System.Collections.ArrayList",
+        "bool": "System.Boolean",
+        "f3878285": "{f3878285-8e4f-490b-bb1b-9acbb7eb04db}",
+        "string": "System.String"
+      }
+    }
+  },
+  "FormatVersion": "1.0"
+}

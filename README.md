@@ -20,9 +20,9 @@ project data is stored beneath `project/`.
 ## Features
 
 - Dispatches classic CAN receive and bus-off events on channels 1 through 4.
-- Dispatches UDS data identifier (DID) reads and writes and RoutineControl F000
-  requests. Supports optional filtering by CAN channel, DID prefilter or
-  routine subfunction.
+- Dispatches UDS fixed- and dynamic-length DID reads and writes, RoutineControl
+  F000 and F001, VIN and SecurityAccess callbacks. Supports optional filtering
+  by CAN channel, DID prefilter or routine subfunction.
 - Wraps digital, current, resistance, phase and frequency inputs, and digital,
   PWM and closed-loop voltage outputs.
 - Exposes controller uptime, persistent operating age and UDS ODX UUID setup.
@@ -412,12 +412,15 @@ and call `uds_registerDidReadTrampoline` or `uds_registerDidWriteTrampoline`
 once during initialisation from a trusted partition. Both registration
 functions return `USINT`: `0` means success and `1` means an invalid pointer.
 
-Check `activeDid_u16` before using `data_pu8`. The callback does not receive a
-buffer length, so use the configured size of the DID. The wrappers do not
-cover dynamic-length DIDs; BDS provides `bds_uds_registerDidReadLenCallback`
-and `bds_uds_registerDidWriteLenCallback` for those.
+For fixed-length callbacks, check `activeDid_u16` before using `data_pu8`
+and use the configured size of the DID. For dynamic-length DIDs, use
+`I_UdsDidReadLen` to supply the read length and `I_UdsDidWriteLen` to
+handle writes with a byte count and error-code pointer. Register those
+trampolines with `uds_registerDidReadLenTrampoline` and
+`uds_registerDidWriteLenTrampoline`. The DID prefilter applies to both
+fixed- and dynamic-length callbacks; always check the full DID.
 
-## UDS RoutineControl F000 callbacks
+## UDS RoutineControl callbacks
 
 Implement `I_UdsRoutineF000` and define `UdsRoutineF000Callback`:
 
@@ -436,11 +439,49 @@ Register the object with `registerCallback`. The library fans out start,
 stop, and request-results subservices for routine identifier F000. Set the
 BDS response status with `bds_uds_setCallbackStatus` before returning.
 
+For F001, implement `I_UdsRoutineF001` and call
+`uds_registerRoutineF001Trampoline`. Its flags select the same subfunctions
+as F000. The `result_u8` method output is passed back as the native F001
+callback's return value; it does not replace the BDS response status.
+
 For both DID and routine handlers, return `TRUE` to stop fan-out or `FALSE`
 to let the next object handle the request. Set the diagnostic response
 separately with `bds_uds_setCallbackStatus`: `0` for positive, `1` for negative
 or `16#10` for pending. For a pending response, BDS calls the callback again
 with the same parameters.
+
+## UDS VIN and SecurityAccess callbacks
+
+| Interface | Trampoline registration | Role |
+| --- | --- | --- |
+| `I_UdsVin` | `uds_registerVinTrampoline` | VIN read and write for DID `16#F190`; BDS registers both callbacks together. |
+| `I_UdsVinLen` | `uds_registerVinLenTrampoline` | VIN length callback before the read. |
+| `I_UdsSecurityAccess` | `uds_registerGetSeedTrampoline` and `uds_registerEvalKeyTrampoline` | Routes seed generation and key validation to the application's configured provider. |
+
+Add providers with `registerCallback` and check its result before enabling
+the BDS trampolines from a trusted partition during initialisation. VIN
+registration returns `bds_udsCmn_statusApi_te`; the other new registrations
+return `USINT` (`0` on success, `1` for an invalid pointer). VIN and
+SecurityAccess ignore the local filter flags. The VIN read and write
+callbacks do not receive a buffer length; use the configured VIN length
+(at most 17 bytes).
+
+The new trampolines report a negative UDS status if no provider handles the
+request. Return `FALSE` without modifying the response to let the next
+provider try. For handlers with an output, set it before returning `TRUE`;
+it supplies the native callback return value. Use SecurityAccess callbacks
+only for levels configured for an application provider. The library does
+not implement a seed or key algorithm, and `TRUE` only stops dispatch; it
+does not grant access.
+
+### UDS callbacks without wrappers
+
+- **General RoutineControl**: the BODAS 3.0.1 example declares no subfunction
+  argument but then uses one. The native callback signature needs confirmation
+  before a trampoline can forward its arguments safely.
+- **CommunicationControl**: the BODAS 3.0.1 registration declarations list
+  a pointer but do not specify the callback parameter or return types.
+  The vendor prototypes are needed before adding trampolines.
 
 ## Structured Text tests
 

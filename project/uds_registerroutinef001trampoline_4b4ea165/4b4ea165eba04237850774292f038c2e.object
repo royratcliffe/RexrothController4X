@@ -4,25 +4,26 @@
       "Graph": {
         "@Type": "81297157",
         "@Value": {
-          "Guid": "(Guid)3b9f95c0-1022-47b4-be22-e722d9956a24",
+          "Guid": "(Guid)4b4ea165-eba0-4237-8507-74292f038c2e",
           "ParentGuid": "(Guid)00000000-0000-0000-0000-000000000000",
-          "Name": "(string)sys_trampolineOverwriteOpHrs",
+          "Name": "(string)uds_registerRoutineF001Trampoline",
           "Properties": {
             "@Type": "2c41fa04:IDictionary",
             "@Value": [
               {
-                "@Key": "(Guid)829a18f2-c514-4f6e-9634-1df173429203",
+                "@Key": "(Guid)24568a24-c491-472c-a21f-ee5d33859fab",
                 "@Value": {
-                  "@Type": "829a18f2",
+                  "@Type": "24568a24",
                   "@Value": {
-                    "ParentObjects": {
-                      "@Type": "fa2ee218:IDictionary",
-                      "@Value": [
-                        {
-                          "@Key": "(Guid)21af5390-2942-461a-bf89-951aaf6999f1",
-                          "@Value": "(Guid)a1970cad-fb7e-4f32-9f9c-fd8f237326f9"
-                        }
-                      ]
+                    "MemoryReserveForOnlineChange": "(int)0",
+                    "ExcludeFromBuild": "(bool)False",
+                    "External": "(bool)False",
+                    "EnableSystemCall": "(bool)False",
+                    "CompilerDefines": "(string)",
+                    "LinkAlways": "(bool)False",
+                    "Undefines": {
+                      "@Type": "[string]",
+                      "@Value": []
                     }
                   }
                 }
@@ -40,11 +41,12 @@
         }
       },
       "TypeInfos": {
+        "24568a24": "{24568a24-c491-472c-a21f-ee5d33859fab}",
         "2c41fa04": "{2c41fa04-1834-41c1-816e-303c7aa2c05b}",
         "81297157": "{81297157-7ec9-45ce-845e-84cab2b88ade}",
-        "829a18f2": "{829a18f2-c514-4f6e-9634-1df173429203}",
-        "fa2ee218": "{fa2ee218-a39b-4b6d-b249-49dbddbd168a}",
+        "bool": "System.Boolean",
         "Guid": "System.Guid",
+        "int": "System.Int32",
         "string": "System.String"
       }
     },
@@ -62,8 +64,8 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)WHILE callbackFanoutHasNext(opaque, itf => itfHas) DO\n\tIF __QUERYINTERFACE(itfHas, itf) THEN\n\t\tIF itf.OverwriteOpHrsCbk(opHrs_pu32) THEN\n\t\t\tEXIT;\n\t\tEND_IF\n\tEND_IF\nEND_WHILE\n",
-                  "LineInfoPersistence": "(string)3b9f95c0-1022-47b4-be22-e722d9956a24_Impl_LineIds"
+                  "TextBlobForSerialisation": "(string)uds_registerRoutineF001Trampoline := bds_uds_registerRoutineF001Callback(ADR(uds_trampolineRoutineF001));\n",
+                  "LineInfoPersistence": "(string)4b4ea165-eba0-4237-8507-74292f038c2e_Impl_LineIds"
                 }
               }
             }
@@ -74,13 +76,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Invokes timestamp providers until one returns TRUE. Flags do not apply.\n/// BODAS 3.0.1 declares the bds_sys_regOverwriteOpHrsCbk argument as UINT,\n/// not a function pointer, so this library does not register the trampoline.\nFUNCTION sys_trampolineOverwriteOpHrs\nVAR_INPUT\n\topHrs_pu32 : POINTER TO UDINT;\nEND_VAR\nVAR\n\topaque : USINT := 0;\n\titfHas : __SYSTEM.IQueryInterface;\n\titf    : I_OverwriteOpHrs;\nEND_VAR\n",
-                  "LineInfoPersistence": "(string)3b9f95c0-1022-47b4-be22-e722d9956a24_Decl_LineIds"
+                  "TextBlobForSerialisation": "(string)/// Registers the library UDS RoutineF001 trampoline.\n/// Call once during initialisation in a trusted partition.\n/// Returns the BDS registration status unchanged.\n{attribute 'analysis' := '-19'}\nFUNCTION uds_registerRoutineF001Trampoline : USINT\nVAR_INPUT\nEND_VAR\nVAR\nEND_VAR\n",
+                  "LineInfoPersistence": "(string)4b4ea165-eba0-4237-8507-74292f038c2e_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)32",
+          "UniqueIdGenerator": "(string)12",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"
