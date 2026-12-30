@@ -59,7 +59,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Fills the BDS response buffer for VIN DID 16#F190.\n/// Set the BDS response status when handling the request.\n/// Return TRUE to stop fan-out, or FALSE without changing the response.\n/// Set the output before returning TRUE.\nMETHOD UdsVinReadCallback : BOOL\nVAR_INPUT\n\tdata_pau8 : POINTER TO USINT;\nEND_VAR\nVAR_OUTPUT\n\tresult_u8 : USINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Supplies the VIN bytes for DID 16#F190.\n///\n/// BDS does not pass a buffer length. Write only the configured VIN length\n/// (at most 17 bytes), consistent with the separate UdsVinLenCallback if\n/// it is registered.\n///\n/// On TRUE, the trampoline returns result_u8 to BDS. Set any required BDS\n/// response status separately. Return FALSE with the buffer and response\n/// status unchanged to let another provider try.\nMETHOD UdsVinReadCallback : BOOL\nVAR_INPUT\n\t/// Writable BDS response buffer, valid for this invocation only.\n\tdata_pau8 : POINTER TO USINT;\nEND_VAR\nVAR_OUTPUT\n\t/// Native BDS read callback return value; assign before returning TRUE.\n\tresult_u8 : USINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)b9a3c0b7-93a8-434e-818f-98faa1984ad2_Decl_LineIds"
                 }
               }

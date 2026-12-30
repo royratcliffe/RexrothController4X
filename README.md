@@ -405,6 +405,29 @@ The callback receives:
 - `numBytes_u8`: number of bytes in the frame.
 - `data_pau8`: pointer to the frame data.
 
+## UDS callback contract
+
+The method's `BOOL` return controls fan-out, not the diagnostic response.
+Return `TRUE` to claim the request, including if you reject it or report it
+as pending. Return `FALSE` without modifying application state, the response
+status or the BDS buffers so another handler can try.
+
+Where required by the BDS callback, set the diagnostic response with
+`bds_uds_setCallbackStatus`: `0` for positive, `1` for negative, or `16#10`
+for pending. A native return value or an error-code byte does not replace
+that status. For a pending response, BDS calls the callback again with the
+same parameters. Do not retain BDS buffer pointers between invocations.
+
+If no handler claims the request, the trampolines behave as follows:
+
+| Callback | What the trampoline does |
+| --- | --- |
+| DID read/write, RoutineControl F000, SecurityAccess EvalKey | Returns without a value and leaves the BDS response status unchanged. |
+| DID read length | Returns `0` without setting the BDS response status. |
+| DID write length, RoutineControl F001, VIN read | Returns `1` without setting the BDS response status. |
+| VIN length, VIN write | Sets the BDS response status to `1`; VIN length returns `0` and VIN write returns `1`. |
+| SecurityAccess GetSeed | Sets the BDS response status to `1`. |
+
 ## UDS DID callbacks
 
 Configure DIDs in easyConfig, including their data sizes and access rules.
@@ -414,13 +437,21 @@ and call `uds_registerDidReadTrampoline` or `uds_registerDidWriteTrampoline`
 once during initialisation from a trusted partition. Both registration
 functions return `USINT`: `0` means success and `1` means an invalid pointer.
 
-For fixed-length callbacks, check `activeDid_u16` before using `data_pu8`
-and use the configured size of the DID. For dynamic-length DIDs, use
-`I_UdsDidReadLen` to supply the read length and `I_UdsDidWriteLen` to
-handle writes with a byte count and error-code pointer. Register those
-trampolines with `uds_registerDidReadLenTrampoline` and
-`uds_registerDidWriteLenTrampoline`. The DID prefilter applies to both
-fixed- and dynamic-length callbacks; always check the full DID.
+Always check the full `activeDid_u16` before accessing a buffer. The DID
+prefilter applies to both fixed- and dynamic-length callbacks and can match
+more than one DID.
+
+- **Fixed-length read/write:** the callback has no length argument. Use only
+  the configured number of bytes in `data_pu8`.
+- **Dynamic-length read:** register `uds_registerDidReadLenTrampoline`
+  and implement `I_UdsDidReadLen` to supply `dataLen_u16`, not the payload.
+  The trampoline writes this byte count through the BDS length pointer and
+  returns the same value.
+- **Dynamic-length write:** register `uds_registerDidWriteLenTrampoline`
+  and implement `I_UdsDidWriteLen`. Validate the supplied `dataLen_u16`
+  before using the request buffer. `errorCode_pu8` is the BDS error-code
+  byte; `result_u16` is the native callback return value when you claim the
+  request.
 
 ## UDS RoutineControl callbacks
 
@@ -437,20 +468,16 @@ VAR_INPUT
 END_VAR
 ```
 
-Register the object with `registerCallback`. The library fans out start,
-stop, and request-results subservices for routine identifier F000. Set the
-BDS response status with `bds_uds_setCallbackStatus` before returning.
+Register the object with `registerCallback`. For F000 and F001,
+`subService_u8` is the request code: `16#01` for start, `16#02` for stop,
+and `16#03` for request results. A non-zero registration mask selects these
+subfunctions with bits 1, 2 and 3 respectively; the mask is not passed to
+the method. `status_u8` is input from BDS, not the response status.
 
 For F001, implement `I_UdsRoutineF001` and call
 `uds_registerRoutineF001Trampoline`. Its flags select the same subfunctions
 as F000. The `result_u8` method output is passed back as the native F001
 callback's return value; it does not replace the BDS response status.
-
-For both DID and routine handlers, return `TRUE` to stop fan-out or `FALSE`
-to let the next object handle the request. Set the diagnostic response
-separately with `bds_uds_setCallbackStatus`: `0` for positive, `1` for negative
-or `16#10` for pending. For a pending response, BDS calls the callback again
-with the same parameters.
 
 ## UDS VIN and SecurityAccess callbacks
 
@@ -461,20 +488,23 @@ with the same parameters.
 | `I_UdsSecurityAccess` | `uds_registerGetSeedTrampoline` and `uds_registerEvalKeyTrampoline` | Routes seed generation and key validation to the application's configured provider. |
 
 Add providers with `registerCallback` and check its result before enabling
-the BDS trampolines from a trusted partition during initialisation. VIN
-registration returns `bds_udsCmn_statusApi_te`; the other new registrations
-return `USINT` (`0` on success, `1` for an invalid pointer). VIN and
-SecurityAccess ignore the local filter flags. The VIN read and write
-callbacks do not receive a buffer length; use the configured VIN length
-(at most 17 bytes).
+the BDS trampolines from a trusted partition during initialisation. Both VIN
+registration functions return `bds_udsCmn_statusApi_te`; the SecurityAccess
+registration functions return `USINT` (`0` on success, `1` for an invalid
+pointer). VIN and SecurityAccess ignore the local filter flags.
 
-The new trampolines report a negative UDS status if no provider handles the
-request. Return `FALSE` without modifying the response to let the next
-provider try. For handlers with an output, set it before returning `TRUE`;
-it supplies the native callback return value. Use SecurityAccess callbacks
-only for levels configured for an application provider. The library does
-not implement a seed or key algorithm, and `TRUE` only stops dispatch; it
-does not grant access.
+The VIN read and write methods have no buffer-length argument. Read or
+write only the configured VIN length (at most 17 bytes). The VIN length
+method receives the BDS length pointer directly: it writes the byte count
+through `dataLen_pu16` and sets `result_u16` separately for the native BDS
+return. The trampoline does not copy `result_u16` into the pointed-to value.
+
+For SecurityAccess, dispatch by the BDS diagnostic instance and security
+level configured for your application provider. `UdsGetSeedCallback` writes
+the response buffer within the requested `seedLen_u8`; `UdsEvalKeyCallback`
+uses the received key buffer read-only, bounded by `keyLen_u8`. The library
+does not implement a seed or key algorithm, and `TRUE` only stops dispatch;
+it does not grant access.
 
 ### UDS callbacks without wrappers
 

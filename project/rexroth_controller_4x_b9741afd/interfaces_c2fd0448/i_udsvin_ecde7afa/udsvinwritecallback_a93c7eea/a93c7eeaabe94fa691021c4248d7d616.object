@@ -59,7 +59,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Consumes the BDS request buffer for VIN DID 16#F190.\n/// Set the BDS response status when handling the request.\n/// Return TRUE to stop fan-out, or FALSE without changing the response.\n/// Set the output before returning TRUE.\nMETHOD UdsVinWriteCallback : BOOL\nVAR_INPUT\n\tdata_pau8     : POINTER TO USINT;\n\terrorCode_pu8 : POINTER TO USINT;\nEND_VAR\nVAR_OUTPUT\n\tresult_u8 : USINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Consumes the VIN bytes for a write to DID 16#F190.\n///\n/// BDS does not pass a buffer length. Read only the configured VIN length\n/// (at most 17 bytes) and validate the value before applying the write.\n///\n/// On TRUE, the trampoline returns result_u8 to BDS, including when the\n/// provider rejects the write. Set any required error code or response\n/// status separately. Return FALSE without applying the write or changing\n/// the response so another provider can try.\nMETHOD UdsVinWriteCallback : BOOL\nVAR_INPUT\n\t/// Read-only BDS request buffer, valid for this invocation only.\n\tdata_pau8     : POINTER TO USINT;\n\t/// BDS error-code byte; write it when required for a rejected request.\n\terrorCode_pu8 : POINTER TO USINT;\nEND_VAR\nVAR_OUTPUT\n\t/// Native BDS callback return value; assign before returning TRUE.\n\tresult_u8 : USINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)a93c7eea-abe9-4fa6-9102-1c4248d7d616_Decl_LineIds"
                 }
               }
