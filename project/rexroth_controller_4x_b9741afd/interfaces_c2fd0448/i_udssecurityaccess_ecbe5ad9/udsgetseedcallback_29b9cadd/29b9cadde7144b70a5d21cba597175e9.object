@@ -59,7 +59,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Delegates seed generation to the application's configured SecurityAccess provider.\n/// Set the BDS response status when handling the request.\n/// Return TRUE to stop fan-out, or FALSE without changing the response.\nMETHOD UdsGetSeedCallback : BOOL\nVAR_INPUT\n\tdiagInst_pu8 : POINTER TO BYTE;\n\tsecLevel_u8  : USINT;\n\tseed_pau8    : POINTER TO USINT;\n\tseedLen_u8   : USINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Requests seed bytes from the configured application SecurityAccess provider.\n///\n/// Handle only the diagnostic instance and security level your provider serves;\n/// the trampoline does not filter by level. Use the buffer only during this\n/// invocation and never write more than seedLen_u8 bytes.\n///\n/// Return TRUE to claim the request and report the BDS response status\n/// separately. Return FALSE without modifying the seed buffer or response\n/// status to let another provider try.\nMETHOD UdsGetSeedCallback : BOOL\nVAR_INPUT\n\t/// BDS diagnostic instance context for this request.\n\tdiagInst_pu8 : POINTER TO BYTE;\n\t/// SecurityAccess level supplied by BDS, not a registration mask.\n\tsecLevel_u8  : USINT;\n\t/// Writable BDS seed response buffer.\n\tseed_pau8    : POINTER TO USINT;\n\t/// Number of seed bytes requested by BDS.\n\tseedLen_u8   : USINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)29b9cadd-e714-4b70-a5d2-1cba597175e9_Decl_LineIds"
                 }
               }

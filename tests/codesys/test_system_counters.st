@@ -12,6 +12,7 @@ VAR
     testCase : INT := 1;
     firstAgeFailure : INT;
     firstTimeFailure : INT;
+    failure : STRING;
     finished : BOOL;
 END_VAR
 
@@ -29,6 +30,17 @@ IF NOT finished THEN
         firstTimeFailure := testCase;
     END_IF;
 
-    finished := testCase = caseCount;
+    IF testCase = caseCount THEN
+        IF firstAgeFailure <> 0 THEN
+            failure := CONCAT('SysAge failed counter case ', INT_TO_STRING(firstAgeFailure));
+        END_IF;
+        IF firstTimeFailure <> 0 THEN
+            IF failure <> '' THEN
+                failure := CONCAT(failure, '; ');
+            END_IF;
+            failure := CONCAT(failure, CONCAT('SysTime failed counter case ', INT_TO_STRING(firstTimeFailure)));
+        END_IF;
+        finished := TRUE;
+    END_IF;
     testCase := testCase + 1;
 END_IF;

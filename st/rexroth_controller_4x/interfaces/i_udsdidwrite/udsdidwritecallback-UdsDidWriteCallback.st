@@ -1,13 +1,19 @@
 (* --- Interface --- *)
-/// Handles a DID write. Check the full DID before reading the request buffer
-/// using the configured data size; this callback receives no length argument.
-/// Return TRUE to stop fan-out or FALSE to let another object handle the DID.
-/// For a handled request, use bds_uds_setCallbackStatus separately: 0 for
-/// positive, 1 for negative, or 16#10 for pending.
+/// Consumes the request data for a fixed-length DID write.
+///
+/// Check the full active DID before reading. The registration flags only
+/// prefilter requests; they do not uniquely identify a DID. There is no
+/// length argument, so read only the byte count configured for the DID.
+///
+/// Return TRUE if this handler owns the request, even when it rejects the
+/// write or reports it as pending. Report the result separately with
+/// bds_uds_setCallbackStatus: 0 for positive, 1 for negative, 16#10 for pending.
+/// Return FALSE without applying the write or changing the response status
+/// if this is not your DID.
 METHOD UdsDidWriteCallback : BOOL
 VAR_INPUT
-	/// Active DID.
+	/// Full 16-bit identifier of the active DID.
 	activeDid_u16 : UINT;
-	/// Pointer to the BDS request buffer.
+	/// Read-only BDS request buffer, valid for this invocation only.
 	data_pu8 : POINTER TO BYTE;
 END_VAR

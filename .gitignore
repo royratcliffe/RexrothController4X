@@ -16,7 +16,7 @@
 !/README.md
 !/LICENSE
 !/.STweep
-!/RexrothController4X.xml
+!/*.xml
 
 # Do not ignore .gitignore files
 !.gitignore

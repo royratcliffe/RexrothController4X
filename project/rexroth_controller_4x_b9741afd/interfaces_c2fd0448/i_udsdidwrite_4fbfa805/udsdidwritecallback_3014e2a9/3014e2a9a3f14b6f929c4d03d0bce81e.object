@@ -37,7 +37,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Handles a DID write. Check the full DID before reading the request buffer\n/// using the configured data size; this callback receives no length argument.\n/// Return TRUE to stop fan-out or FALSE to let another object handle the DID.\n/// For a handled request, use bds_uds_setCallbackStatus separately: 0 for\n/// positive, 1 for negative, or 16#10 for pending.\nMETHOD UdsDidWriteCallback : BOOL\nVAR_INPUT\n\t/// Active DID.\n\tactiveDid_u16 : UINT;\n\t/// Pointer to the BDS request buffer.\n\tdata_pu8 : POINTER TO BYTE;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Consumes the request data for a fixed-length DID write.\n///\n/// Check the full active DID before reading. The registration flags only\n/// prefilter requests; they do not uniquely identify a DID. There is no\n/// length argument, so read only the byte count configured for the DID.\n///\n/// Return TRUE if this handler owns the request, even when it rejects the\n/// write or reports it as pending. Report the result separately with\n/// bds_uds_setCallbackStatus: 0 for positive, 1 for negative, 16#10 for pending.\n/// Return FALSE without applying the write or changing the response status\n/// if this is not your DID.\nMETHOD UdsDidWriteCallback : BOOL\nVAR_INPUT\n\t/// Full 16-bit identifier of the active DID.\n\tactiveDid_u16 : UINT;\n\t/// Read-only BDS request buffer, valid for this invocation only.\n\tdata_pu8 : POINTER TO BYTE;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)3014e2a9-a3f1-4b6f-929c-4d03d0bce81e_Decl_LineIds"
                 }
               }

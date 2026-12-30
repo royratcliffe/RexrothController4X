@@ -59,7 +59,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Supplies the VIN length before BDS reads DID 16#F190.\n/// Set the BDS response status when handling the request.\n/// Return TRUE to stop fan-out, or FALSE without changing the response.\n/// Set the output before returning TRUE.\nMETHOD UdsVinLenCallback : BOOL\nVAR_INPUT\n\tdataLen_pu16 : POINTER TO UINT;\nEND_VAR\nVAR_OUTPUT\n\tresult_u16 : UINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Supplies the configured VIN length before BDS reads DID 16#F190.\n///\n/// Report the same byte count that UdsVinReadCallback will write, up to 17.\n/// Unlike UdsDidReadLenCallback, this method receives BDS's length pointer\n/// directly. The trampoline does not copy result_u16 into that pointer.\n///\n/// On TRUE, the trampoline returns result_u16 to BDS. Set any required BDS\n/// response status separately. Return FALSE without writing through the\n/// pointer or changing the response status to let another provider try.\nMETHOD UdsVinLenCallback : BOOL\nVAR_INPUT\n\t/// BDS length output in bytes, valid for this invocation only.\n\tdataLen_pu16 : POINTER TO UINT;\nEND_VAR\nVAR_OUTPUT\n\t/// Native BDS callback return value; assign before returning TRUE.\n\tresult_u16 : UINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)1f410b29-82bd-4361-b3d8-ad1fe0cbe0f7_Decl_LineIds"
                 }
               }
