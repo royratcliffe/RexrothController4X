@@ -5,7 +5,7 @@ Rexroth RC40 and RC41 controllers. Here, `RC4X` is a placeholder for the RC4x
 series, with `X` standing in for the model-specific digit (such as `0` in
 `RC40` or `1` in `RC41`). The library wraps Bosch Rexroth BODAS APIs for
 I/O, system counters and diagnostics. It uses CANNY registered interfaces to
-dispatch classic CAN and UDS events to application objects.
+dispatch classic CAN, UDS and ISOBUS events to application objects.
 
 This library adds a layer of "sugar" to sweeten development with the
 RC4X. The IEC Structured Text keeps BDS C API calls, function-block state,
@@ -23,6 +23,8 @@ project data is stored beneath `project/`.
 - Dispatches UDS fixed- and dynamic-length DID reads and writes, RoutineControl
   F000 and F001, VIN and SecurityAccess callbacks. Supports optional filtering
   by CAN channel, DID prefilter or routine subfunction.
+- Dispatches ISOBUS address-claim and DM3/DM11 notifications for instances 1
+  through 10.
 - Wraps digital, current, resistance, phase and frequency inputs, and digital,
   PWM and closed-loop voltage outputs.
 - Exposes controller uptime, persistent operating age and UDS ODX UUID setup.
@@ -52,7 +54,8 @@ standard library.
 | `st/rexroth_controller_4x/interfaces/i_overwriteophrs` | UDS environment-data timestamp callback interface |
 | `st/rexroth_controller_4x/interfaces/i_udsdidread` and `i_udsdidwrite` | UDS DID callback interfaces |
 | `st/rexroth_controller_4x/interfaces/i_udsroutinef000` | UDS RoutineControl F000 callback interface |
-| `st/rexroth_controller_4x/functions` | CAN, UDS and system trampolines and callback registration |
+| `st/rexroth_controller_4x/interfaces/i_isobuscaaddrinfo` and `i_isobuserrclr` | ISOBUS notification interfaces |
+| `st/rexroth_controller_4x/functions` | CAN, UDS, ISOBUS and system trampolines and callback registration |
 | `st/rexroth_controller_4x/function_blocks/canrxlogger` | Example CAN receive callback implementation |
 | `project/` | CODESYS `.object` project data |
 | `.vscode/` | CODESYS helper scripts and VS Code tasks |
@@ -482,6 +485,33 @@ does not grant access.
 - **CommunicationControl**: the BODAS 3.0.1 registration declarations list
   a pointer but do not specify the callback parameter or return types.
   The vendor prototypes are needed before adding trampolines.
+
+## ISOBUS notifications
+
+Add the subscriber with `registerCallback` and check its result. Then
+register the BDS trampolines during initialisation in a trusted partition
+for each configured instance you want to monitor (1 through 10).
+
+| Interface | BDS trampoline registration | Notification |
+| --- | --- | --- |
+| `I_IsobusCaAddrInfo` | `isobus_registerCaAddrInfoTrampoline(instanceNum_u8)` | `IsobusCaAddrInfoCbk` receives the address-claim event type, claimed address and a pointer to the eight-byte controller application NAME. |
+| `I_IsobusErrClr` | `isobus_registerErrClrTrampoline(instanceNum_u8)` | `IsobusDm3Cbk` and `IsobusDm11Cbk` report receipt of DM3 and DM11. BDS handles error clearing; these callbacks only provide notifications. |
+
+Call the address-claim registration before `bds_isobus_initComm`. It returns
+the BDS status (`0` on success), or the BDS invalid-instance code if the
+requested instance is outside 1 through 10. For error-clear notifications,
+both are enabled by default; set `dm3_l` or `dm11_l` to `FALSE` to omit that
+callback. Use named arguments when omitting an optional input, for example
+`isobus_registerErrClrTrampoline(instanceNum_u8 := 10, dm3_l := FALSE)`.
+The function returns the vendor `BOOL` unchanged on registration, and
+returns `FALSE` without calling BDS for an out-of-range instance or if both
+notifications are disabled.
+
+The trampolines pass the instance number to every subscriber implementing
+the corresponding interface. They ignore registration flags; check
+`instanceNum_u8` in the subscriber if it is only interested in certain
+instances. Treat the NAME as read-only and copy it during the callback if
+you need it later.
 
 ## Structured Text tests
 
