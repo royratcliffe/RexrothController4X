@@ -1,4 +1,5 @@
 (* --- Interface --- *)
+{attribute 'analysis' := '-140'}
 /// Sets the major and minor version bytes in the UUID data array.
 ///
 /// SetVer stores maj_u8 at array offset 16 and min_u8 at array offset 17.

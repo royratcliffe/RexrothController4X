@@ -32,7 +32,7 @@
 /// Call SysAge once per required application cycle. If the application needs
 /// the original minute value, use bds_sys_getAge directly. To convert minutes
 /// to hours, divide by 60 as shown by this function block.
-{attribute 'analysis' := '-57'}
+{attribute 'analysis' := '-57, -140'}
 FUNCTION_BLOCK SysAge
 VAR_INPUT
 END_VAR

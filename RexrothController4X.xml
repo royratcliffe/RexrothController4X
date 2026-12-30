@@ -8254,6 +8254,2798 @@ END_VAR
           </data>
         </addData>
       </pou>
+      <pou name="uds_registerDidReadLenTrampoline" pouType="function">
+        <interface>
+          <returnType>
+            <USINT />
+          </returnType>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+              <Attributes>
+                <Attribute Name="analysis" Value="-19" />
+              </Attributes>
+            </data>
+          </addData>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Registers the library UDS DidReadLen trampoline.
+ Call once during initialisation in a trusted partition.
+ Returns the BDS registration status unchanged.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">uds_registerDidReadLenTrampoline := bds_uds_registerDidReadLenCallback(ADR(uds_trampolineDidReadLen));
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Registers the library UDS DidReadLen trampoline.
+/// Call once during initialisation in a trusted partition.
+/// Returns the BDS registration status unchanged.
+{attribute 'analysis' := '-19'}
+FUNCTION uds_registerDidReadLenTrampoline : USINT
+VAR_INPUT
+END_VAR
+VAR
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="uds_registerDidWriteLenTrampoline" pouType="function">
+        <interface>
+          <returnType>
+            <USINT />
+          </returnType>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+              <Attributes>
+                <Attribute Name="analysis" Value="-19" />
+              </Attributes>
+            </data>
+          </addData>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Registers the library UDS DidWriteLen trampoline.
+ Call once during initialisation in a trusted partition.
+ Returns the BDS registration status unchanged.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">uds_registerDidWriteLenTrampoline := bds_uds_registerDidWriteLenCallback(ADR(uds_trampolineDidWriteLen));
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Registers the library UDS DidWriteLen trampoline.
+/// Call once during initialisation in a trusted partition.
+/// Returns the BDS registration status unchanged.
+{attribute 'analysis' := '-19'}
+FUNCTION uds_registerDidWriteLenTrampoline : USINT
+VAR_INPUT
+END_VAR
+VAR
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="uds_registerEvalKeyTrampoline" pouType="function">
+        <interface>
+          <returnType>
+            <USINT />
+          </returnType>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+              <Attributes>
+                <Attribute Name="analysis" Value="-19" />
+              </Attributes>
+            </data>
+          </addData>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Registers the library UDS EvalKey trampoline.
+ Call once during initialisation in a trusted partition.
+ Returns the BDS registration status unchanged.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">uds_registerEvalKeyTrampoline := bds_uds_registerEvalKeyCallback(ADR(uds_trampolineEvalKey));
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Registers the library UDS EvalKey trampoline.
+/// Call once during initialisation in a trusted partition.
+/// Returns the BDS registration status unchanged.
+{attribute 'analysis' := '-19'}
+FUNCTION uds_registerEvalKeyTrampoline : USINT
+VAR_INPUT
+END_VAR
+VAR
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="uds_registerGetSeedTrampoline" pouType="function">
+        <interface>
+          <returnType>
+            <USINT />
+          </returnType>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+              <Attributes>
+                <Attribute Name="analysis" Value="-19" />
+              </Attributes>
+            </data>
+          </addData>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Registers the library UDS GetSeed trampoline.
+ Call once during initialisation in a trusted partition.
+ Returns the BDS registration status unchanged.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">uds_registerGetSeedTrampoline := bds_uds_registerGetSeedCallback(ADR(uds_trampolineGetSeed));
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Registers the library UDS GetSeed trampoline.
+/// Call once during initialisation in a trusted partition.
+/// Returns the BDS registration status unchanged.
+{attribute 'analysis' := '-19'}
+FUNCTION uds_registerGetSeedTrampoline : USINT
+VAR_INPUT
+END_VAR
+VAR
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="uds_registerRoutineF001Trampoline" pouType="function">
+        <interface>
+          <returnType>
+            <USINT />
+          </returnType>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+              <Attributes>
+                <Attribute Name="analysis" Value="-19" />
+              </Attributes>
+            </data>
+          </addData>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Registers the library UDS RoutineF001 trampoline.
+ Call once during initialisation in a trusted partition.
+ Returns the BDS registration status unchanged.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">uds_registerRoutineF001Trampoline := bds_uds_registerRoutineF001Callback(ADR(uds_trampolineRoutineF001));
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Registers the library UDS RoutineF001 trampoline.
+/// Call once during initialisation in a trusted partition.
+/// Returns the BDS registration status unchanged.
+{attribute 'analysis' := '-19'}
+FUNCTION uds_registerRoutineF001Trampoline : USINT
+VAR_INPUT
+END_VAR
+VAR
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="uds_registerVinLenTrampoline" pouType="function">
+        <interface>
+          <returnType>
+            <derived name="bds_udsCmn_statusApi_te" />
+          </returnType>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+              <Attributes>
+                <Attribute Name="analysis" Value="-19" />
+              </Attributes>
+            </data>
+          </addData>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Registers the library UDS VinLen trampoline.
+ Call once during initialisation in a trusted partition.
+ Returns the BDS registration status unchanged.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">uds_registerVinLenTrampoline := bds_uds_registerVinLenCallback(ADR(uds_trampolineVinLen));
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Registers the library UDS VinLen trampoline.
+/// Call once during initialisation in a trusted partition.
+/// Returns the BDS registration status unchanged.
+{attribute 'analysis' := '-19'}
+FUNCTION uds_registerVinLenTrampoline : bds_udsCmn_statusApi_te
+VAR_INPUT
+END_VAR
+VAR
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="uds_registerVinTrampoline" pouType="function">
+        <interface>
+          <returnType>
+            <derived name="bds_udsCmn_statusApi_te" />
+          </returnType>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+              <Attributes>
+                <Attribute Name="analysis" Value="-19" />
+              </Attributes>
+            </data>
+          </addData>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Registers the library UDS Vin trampoline.
+ Call once during initialisation in a trusted partition.
+ Returns the BDS registration status unchanged.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">uds_registerVinTrampoline := bds_uds_registerVinCallback(ADR(uds_trampolineVinRead), ADR(uds_trampolineVinWrite));
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Registers the library UDS Vin trampoline.
+/// Call once during initialisation in a trusted partition.
+/// Returns the BDS registration status unchanged.
+{attribute 'analysis' := '-19'}
+FUNCTION uds_registerVinTrampoline : bds_udsCmn_statusApi_te
+VAR_INPUT
+END_VAR
+VAR
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="uds_trampolineDidReadLen" pouType="function">
+        <interface>
+          <returnType>
+            <UINT />
+          </returnType>
+          <inputVars>
+            <variable name="dataLen_pu16">
+              <type>
+                <pointer>
+                  <baseType>
+                    <UINT />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches the BDS callback and rejects the request if no provider handles it.
+FUNCTION uds_trampolineDidReadLen : UINT
+VAR_INPUT
+	dataLen_pu16 : POINTER TO UINT;
+END_VAR
+VAR
+	activeDid_u16 : UINT;
+	didFlags_u8 : BYTE;
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf : I_UdsDidReadLen;
+	dataLen_u16 : UINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <localVars>
+            <variable name="activeDid_u16">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <variable name="didFlags_u8">
+              <type>
+                <BYTE />
+              </type>
+            </variable>
+            <variable name="opaque">
+              <type>
+                <USINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="itfHas">
+              <type>
+                <derived name="__SYSTEM.IQueryInterface" />
+              </type>
+            </variable>
+            <variable name="flagsHas">
+              <type>
+                <BYTE />
+              </type>
+            </variable>
+            <variable name="itf">
+              <type>
+                <derived name="I_UdsDidReadLen" />
+              </type>
+            </variable>
+            <variable name="dataLen_u16">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches the BDS callback and rejects the request if no provider handles it.
+FUNCTION uds_trampolineDidReadLen : UINT
+VAR_INPUT
+	dataLen_pu16 : POINTER TO UINT;
+END_VAR
+VAR
+	activeDid_u16 : UINT;
+	didFlags_u8 : BYTE;
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf : I_UdsDidReadLen;
+	dataLen_u16 : UINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Dispatches the BDS callback and rejects the request if no provider handles it.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">uds_trampolineDidReadLen := 0;
+IF bds_uds_GetActiveDid(ADR(activeDid_u16)) &lt;&gt; 0 THEN
+	bds_uds_setCallbackStatus(1);
+	RETURN;
+END_IF
+didFlags_u8 := TO_BYTE(SHR(activeDid_u16, 8)) XOR TO_BYTE(activeDid_u16);
+IF dataLen_pu16 = 0 THEN
+	bds_uds_setCallbackStatus(1);
+	RETURN;
+END_IF
+WHILE callbackFanoutHasNext(opaque, itf =&gt; itfHas, flags =&gt; flagsHas) DO
+	IF __QUERYINTERFACE(itfHas, itf) AND (flagsHas = 0 OR (flagsHas AND didFlags_u8) &lt;&gt; 0) THEN
+		IF itf.UdsDidReadLenCallback(activeDid_u16, dataLen_u16 =&gt; dataLen_u16) THEN
+			dataLen_pu16^ := dataLen_u16;
+			uds_trampolineDidReadLen := dataLen_u16;
+			RETURN;
+		END_IF
+	END_IF
+END_WHILE
+bds_uds_setCallbackStatus(1);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches the BDS callback and rejects the request if no provider handles it.
+FUNCTION uds_trampolineDidReadLen : UINT
+VAR_INPUT
+	dataLen_pu16 : POINTER TO UINT;
+END_VAR
+VAR
+	activeDid_u16 : UINT;
+	didFlags_u8 : BYTE;
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf : I_UdsDidReadLen;
+	dataLen_u16 : UINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="uds_trampolineDidWriteLen" pouType="function">
+        <interface>
+          <returnType>
+            <UINT />
+          </returnType>
+          <inputVars>
+            <variable name="data_pau8">
+              <type>
+                <pointer>
+                  <baseType>
+                    <USINT />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <variable name="dataLen_u16">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <variable name="errorCode_pu8">
+              <type>
+                <pointer>
+                  <baseType>
+                    <USINT />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches the BDS callback and rejects the request if no provider handles it.
+FUNCTION uds_trampolineDidWriteLen : UINT
+VAR_INPUT
+	data_pau8 : POINTER TO USINT;
+	dataLen_u16 : UINT;
+	errorCode_pu8 : POINTER TO USINT;
+END_VAR
+VAR
+	activeDid_u16 : UINT;
+	didFlags_u8 : BYTE;
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf : I_UdsDidWriteLen;
+	result_u16 : UINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <localVars>
+            <variable name="activeDid_u16">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <variable name="didFlags_u8">
+              <type>
+                <BYTE />
+              </type>
+            </variable>
+            <variable name="opaque">
+              <type>
+                <USINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="itfHas">
+              <type>
+                <derived name="__SYSTEM.IQueryInterface" />
+              </type>
+            </variable>
+            <variable name="flagsHas">
+              <type>
+                <BYTE />
+              </type>
+            </variable>
+            <variable name="itf">
+              <type>
+                <derived name="I_UdsDidWriteLen" />
+              </type>
+            </variable>
+            <variable name="result_u16">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches the BDS callback and rejects the request if no provider handles it.
+FUNCTION uds_trampolineDidWriteLen : UINT
+VAR_INPUT
+	data_pau8 : POINTER TO USINT;
+	dataLen_u16 : UINT;
+	errorCode_pu8 : POINTER TO USINT;
+END_VAR
+VAR
+	activeDid_u16 : UINT;
+	didFlags_u8 : BYTE;
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf : I_UdsDidWriteLen;
+	result_u16 : UINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Dispatches the BDS callback and rejects the request if no provider handles it.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">uds_trampolineDidWriteLen := 1;
+IF bds_uds_GetActiveDid(ADR(activeDid_u16)) &lt;&gt; 0 THEN
+	bds_uds_setCallbackStatus(1);
+	RETURN;
+END_IF
+didFlags_u8 := TO_BYTE(SHR(activeDid_u16, 8)) XOR TO_BYTE(activeDid_u16);
+WHILE callbackFanoutHasNext(opaque, itf =&gt; itfHas, flags =&gt; flagsHas) DO
+	IF __QUERYINTERFACE(itfHas, itf) AND (flagsHas = 0 OR (flagsHas AND didFlags_u8) &lt;&gt; 0) THEN
+		IF itf.UdsDidWriteLenCallback(activeDid_u16, data_pau8, dataLen_u16, errorCode_pu8, result_u16 =&gt; result_u16) THEN
+			uds_trampolineDidWriteLen := result_u16;
+			RETURN;
+		END_IF
+	END_IF
+END_WHILE
+bds_uds_setCallbackStatus(1);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches the BDS callback and rejects the request if no provider handles it.
+FUNCTION uds_trampolineDidWriteLen : UINT
+VAR_INPUT
+	data_pau8 : POINTER TO USINT;
+	dataLen_u16 : UINT;
+	errorCode_pu8 : POINTER TO USINT;
+END_VAR
+VAR
+	activeDid_u16 : UINT;
+	didFlags_u8 : BYTE;
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf : I_UdsDidWriteLen;
+	result_u16 : UINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="uds_trampolineEvalKey" pouType="function">
+        <interface>
+          <inputVars>
+            <variable name="diagInst_pu8">
+              <type>
+                <pointer>
+                  <baseType>
+                    <BYTE />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <variable name="secLevel_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <variable name="key_pau8">
+              <type>
+                <pointer>
+                  <baseType>
+                    <USINT />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <variable name="keyLen_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches the BDS callback and rejects the request if no provider handles it.
+FUNCTION uds_trampolineEvalKey
+VAR_INPUT
+	diagInst_pu8 : POINTER TO BYTE;
+	secLevel_u8 : USINT;
+	key_pau8 : POINTER TO USINT;
+	keyLen_u8 : USINT;
+END_VAR
+VAR
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	itf : I_UdsSecurityAccess;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <localVars>
+            <variable name="opaque">
+              <type>
+                <USINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="itfHas">
+              <type>
+                <derived name="__SYSTEM.IQueryInterface" />
+              </type>
+            </variable>
+            <variable name="itf">
+              <type>
+                <derived name="I_UdsSecurityAccess" />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches the BDS callback and rejects the request if no provider handles it.
+FUNCTION uds_trampolineEvalKey
+VAR_INPUT
+	diagInst_pu8 : POINTER TO BYTE;
+	secLevel_u8 : USINT;
+	key_pau8 : POINTER TO USINT;
+	keyLen_u8 : USINT;
+END_VAR
+VAR
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	itf : I_UdsSecurityAccess;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Dispatches the BDS callback and rejects the request if no provider handles it.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">WHILE callbackFanoutHasNext(opaque, itf =&gt; itfHas) DO
+	IF __QUERYINTERFACE(itfHas, itf) THEN
+		IF itf.UdsEvalKeyCallback(diagInst_pu8, secLevel_u8, key_pau8, keyLen_u8) THEN
+			RETURN;
+		END_IF
+	END_IF
+END_WHILE
+bds_uds_setCallbackStatus(1);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches the BDS callback and rejects the request if no provider handles it.
+FUNCTION uds_trampolineEvalKey
+VAR_INPUT
+	diagInst_pu8 : POINTER TO BYTE;
+	secLevel_u8 : USINT;
+	key_pau8 : POINTER TO USINT;
+	keyLen_u8 : USINT;
+END_VAR
+VAR
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	itf : I_UdsSecurityAccess;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="uds_trampolineGetSeed" pouType="function">
+        <interface>
+          <inputVars>
+            <variable name="diagInst_pu8">
+              <type>
+                <pointer>
+                  <baseType>
+                    <BYTE />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <variable name="secLevel_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <variable name="seed_pau8">
+              <type>
+                <pointer>
+                  <baseType>
+                    <USINT />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <variable name="seedLen_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches the BDS callback and rejects the request if no provider handles it.
+FUNCTION uds_trampolineGetSeed
+VAR_INPUT
+	diagInst_pu8 : POINTER TO BYTE;
+	secLevel_u8 : USINT;
+	seed_pau8 : POINTER TO USINT;
+	seedLen_u8 : USINT;
+END_VAR
+VAR
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	itf : I_UdsSecurityAccess;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <localVars>
+            <variable name="opaque">
+              <type>
+                <USINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="itfHas">
+              <type>
+                <derived name="__SYSTEM.IQueryInterface" />
+              </type>
+            </variable>
+            <variable name="itf">
+              <type>
+                <derived name="I_UdsSecurityAccess" />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches the BDS callback and rejects the request if no provider handles it.
+FUNCTION uds_trampolineGetSeed
+VAR_INPUT
+	diagInst_pu8 : POINTER TO BYTE;
+	secLevel_u8 : USINT;
+	seed_pau8 : POINTER TO USINT;
+	seedLen_u8 : USINT;
+END_VAR
+VAR
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	itf : I_UdsSecurityAccess;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Dispatches the BDS callback and rejects the request if no provider handles it.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">WHILE callbackFanoutHasNext(opaque, itf =&gt; itfHas) DO
+	IF __QUERYINTERFACE(itfHas, itf) THEN
+		IF itf.UdsGetSeedCallback(diagInst_pu8, secLevel_u8, seed_pau8, seedLen_u8) THEN
+			RETURN;
+		END_IF
+	END_IF
+END_WHILE
+bds_uds_setCallbackStatus(1);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches the BDS callback and rejects the request if no provider handles it.
+FUNCTION uds_trampolineGetSeed
+VAR_INPUT
+	diagInst_pu8 : POINTER TO BYTE;
+	secLevel_u8 : USINT;
+	seed_pau8 : POINTER TO USINT;
+	seedLen_u8 : USINT;
+END_VAR
+VAR
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	itf : I_UdsSecurityAccess;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="uds_trampolineRoutineF001" pouType="function">
+        <interface>
+          <returnType>
+            <BYTE />
+          </returnType>
+          <inputVars>
+            <variable name="dataIn1_u8">
+              <type>
+                <BYTE />
+              </type>
+            </variable>
+            <variable name="status_u8">
+              <type>
+                <BYTE />
+              </type>
+            </variable>
+            <variable name="dataOut1_pu8">
+              <type>
+                <pointer>
+                  <baseType>
+                    <BYTE />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <variable name="errorCode_pu8">
+              <type>
+                <pointer>
+                  <baseType>
+                    <BYTE />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <variable name="subService_u8">
+              <type>
+                <BYTE />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches the BDS callback and rejects the request if no provider handles it.
+FUNCTION uds_trampolineRoutineF001 : BYTE
+VAR_INPUT
+	dataIn1_u8 : BYTE;
+	status_u8 : BYTE;
+	dataOut1_pu8 : POINTER TO BYTE;
+	errorCode_pu8 : POINTER TO BYTE;
+	subService_u8 : BYTE;
+END_VAR
+VAR
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf : I_UdsRoutineF001;
+	result_u8 : BYTE;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <localVars>
+            <variable name="opaque">
+              <type>
+                <USINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="itfHas">
+              <type>
+                <derived name="__SYSTEM.IQueryInterface" />
+              </type>
+            </variable>
+            <variable name="flagsHas">
+              <type>
+                <BYTE />
+              </type>
+            </variable>
+            <variable name="itf">
+              <type>
+                <derived name="I_UdsRoutineF001" />
+              </type>
+            </variable>
+            <variable name="result_u8">
+              <type>
+                <BYTE />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches the BDS callback and rejects the request if no provider handles it.
+FUNCTION uds_trampolineRoutineF001 : BYTE
+VAR_INPUT
+	dataIn1_u8 : BYTE;
+	status_u8 : BYTE;
+	dataOut1_pu8 : POINTER TO BYTE;
+	errorCode_pu8 : POINTER TO BYTE;
+	subService_u8 : BYTE;
+END_VAR
+VAR
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf : I_UdsRoutineF001;
+	result_u8 : BYTE;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Dispatches the BDS callback and rejects the request if no provider handles it.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">uds_trampolineRoutineF001 := 1;
+WHILE callbackFanoutHasNext(opaque, itf =&gt; itfHas, flags =&gt; flagsHas) DO
+	IF __QUERYINTERFACE(itfHas, itf) AND (flagsHas = 0 OR (flagsHas AND SHL(1, subService_u8)) &lt;&gt; 0) THEN
+		IF itf.UdsRoutineF001Callback(dataIn1_u8, status_u8, dataOut1_pu8, errorCode_pu8, subService_u8, result_u8 =&gt; result_u8) THEN
+			uds_trampolineRoutineF001 := result_u8;
+			RETURN;
+		END_IF
+	END_IF
+END_WHILE
+bds_uds_setCallbackStatus(1);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches the BDS callback and rejects the request if no provider handles it.
+FUNCTION uds_trampolineRoutineF001 : BYTE
+VAR_INPUT
+	dataIn1_u8 : BYTE;
+	status_u8 : BYTE;
+	dataOut1_pu8 : POINTER TO BYTE;
+	errorCode_pu8 : POINTER TO BYTE;
+	subService_u8 : BYTE;
+END_VAR
+VAR
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf : I_UdsRoutineF001;
+	result_u8 : BYTE;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="uds_trampolineVinLen" pouType="function">
+        <interface>
+          <returnType>
+            <UINT />
+          </returnType>
+          <inputVars>
+            <variable name="dataLen_pu16">
+              <type>
+                <pointer>
+                  <baseType>
+                    <UINT />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches the BDS callback and rejects the request if no provider handles it.
+FUNCTION uds_trampolineVinLen : UINT
+VAR_INPUT
+	dataLen_pu16 : POINTER TO UINT;
+END_VAR
+VAR
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	itf : I_UdsVinLen;
+	result_u16 : UINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <localVars>
+            <variable name="opaque">
+              <type>
+                <USINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="itfHas">
+              <type>
+                <derived name="__SYSTEM.IQueryInterface" />
+              </type>
+            </variable>
+            <variable name="itf">
+              <type>
+                <derived name="I_UdsVinLen" />
+              </type>
+            </variable>
+            <variable name="result_u16">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches the BDS callback and rejects the request if no provider handles it.
+FUNCTION uds_trampolineVinLen : UINT
+VAR_INPUT
+	dataLen_pu16 : POINTER TO UINT;
+END_VAR
+VAR
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	itf : I_UdsVinLen;
+	result_u16 : UINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Dispatches the BDS callback and rejects the request if no provider handles it.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">uds_trampolineVinLen := 0;
+WHILE callbackFanoutHasNext(opaque, itf =&gt; itfHas) DO
+	IF __QUERYINTERFACE(itfHas, itf) THEN
+		IF itf.UdsVinLenCallback(dataLen_pu16, result_u16 =&gt; result_u16) THEN
+			uds_trampolineVinLen := result_u16;
+			RETURN;
+		END_IF
+	END_IF
+END_WHILE
+bds_uds_setCallbackStatus(1);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches the BDS callback and rejects the request if no provider handles it.
+FUNCTION uds_trampolineVinLen : UINT
+VAR_INPUT
+	dataLen_pu16 : POINTER TO UINT;
+END_VAR
+VAR
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	itf : I_UdsVinLen;
+	result_u16 : UINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="uds_trampolineVinRead" pouType="function">
+        <interface>
+          <returnType>
+            <USINT />
+          </returnType>
+          <inputVars>
+            <variable name="data_pau8">
+              <type>
+                <pointer>
+                  <baseType>
+                    <USINT />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches the BDS callback and rejects the request if no provider handles it.
+FUNCTION uds_trampolineVinRead : USINT
+VAR_INPUT
+	data_pau8 : POINTER TO USINT;
+END_VAR
+VAR
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	itf : I_UdsVin;
+	result_u8 : USINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <localVars>
+            <variable name="opaque">
+              <type>
+                <USINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="itfHas">
+              <type>
+                <derived name="__SYSTEM.IQueryInterface" />
+              </type>
+            </variable>
+            <variable name="itf">
+              <type>
+                <derived name="I_UdsVin" />
+              </type>
+            </variable>
+            <variable name="result_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches the BDS callback and rejects the request if no provider handles it.
+FUNCTION uds_trampolineVinRead : USINT
+VAR_INPUT
+	data_pau8 : POINTER TO USINT;
+END_VAR
+VAR
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	itf : I_UdsVin;
+	result_u8 : USINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Dispatches the BDS callback and rejects the request if no provider handles it.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">uds_trampolineVinRead := 1;
+WHILE callbackFanoutHasNext(opaque, itf =&gt; itfHas) DO
+	IF __QUERYINTERFACE(itfHas, itf) THEN
+		IF itf.UdsVinReadCallback(data_pau8, result_u8 =&gt; result_u8) THEN
+			uds_trampolineVinRead := result_u8;
+			RETURN;
+		END_IF
+	END_IF
+END_WHILE
+bds_uds_setCallbackStatus(1);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches the BDS callback and rejects the request if no provider handles it.
+FUNCTION uds_trampolineVinRead : USINT
+VAR_INPUT
+	data_pau8 : POINTER TO USINT;
+END_VAR
+VAR
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	itf : I_UdsVin;
+	result_u8 : USINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="uds_trampolineVinWrite" pouType="function">
+        <interface>
+          <returnType>
+            <USINT />
+          </returnType>
+          <inputVars>
+            <variable name="data_pau8">
+              <type>
+                <pointer>
+                  <baseType>
+                    <USINT />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <variable name="errorCode_pu8">
+              <type>
+                <pointer>
+                  <baseType>
+                    <USINT />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches the BDS callback and rejects the request if no provider handles it.
+FUNCTION uds_trampolineVinWrite : USINT
+VAR_INPUT
+	data_pau8 : POINTER TO USINT;
+	errorCode_pu8 : POINTER TO USINT;
+END_VAR
+VAR
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	itf : I_UdsVin;
+	result_u8 : USINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <localVars>
+            <variable name="opaque">
+              <type>
+                <USINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="itfHas">
+              <type>
+                <derived name="__SYSTEM.IQueryInterface" />
+              </type>
+            </variable>
+            <variable name="itf">
+              <type>
+                <derived name="I_UdsVin" />
+              </type>
+            </variable>
+            <variable name="result_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches the BDS callback and rejects the request if no provider handles it.
+FUNCTION uds_trampolineVinWrite : USINT
+VAR_INPUT
+	data_pau8 : POINTER TO USINT;
+	errorCode_pu8 : POINTER TO USINT;
+END_VAR
+VAR
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	itf : I_UdsVin;
+	result_u8 : USINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Dispatches the BDS callback and rejects the request if no provider handles it.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">uds_trampolineVinWrite := 1;
+WHILE callbackFanoutHasNext(opaque, itf =&gt; itfHas) DO
+	IF __QUERYINTERFACE(itfHas, itf) THEN
+		IF itf.UdsVinWriteCallback(data_pau8, errorCode_pu8, result_u8 =&gt; result_u8) THEN
+			uds_trampolineVinWrite := result_u8;
+			RETURN;
+		END_IF
+	END_IF
+END_WHILE
+bds_uds_setCallbackStatus(1);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches the BDS callback and rejects the request if no provider handles it.
+FUNCTION uds_trampolineVinWrite : USINT
+VAR_INPUT
+	data_pau8 : POINTER TO USINT;
+	errorCode_pu8 : POINTER TO USINT;
+END_VAR
+VAR
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	itf : I_UdsVin;
+	result_u8 : USINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_fanOutCaAddrInfo" pouType="function">
+        <interface>
+          <inputVars>
+            <variable name="instanceNum_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <variable name="eventType_e">
+              <type>
+                <derived name="bds_isobus_caAddrCbEventType_te" />
+              </type>
+            </variable>
+            <variable name="newClaimAddr_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <variable name="caName_pu8">
+              <type>
+                <pointer>
+                  <baseType>
+                    <USINT />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_fanOutCaAddrInfo
+VAR_INPUT
+	instanceNum_u8 : USINT;
+	eventType_e : bds_isobus_caAddrCbEventType_te;
+	newClaimAddr_u8 : USINT;
+	caName_pu8 : POINTER TO USINT;
+END_VAR
+VAR
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	itf : I_IsobusCaAddrInfo;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <localVars>
+            <variable name="opaque">
+              <type>
+                <USINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="itfHas">
+              <type>
+                <derived name="__SYSTEM.IQueryInterface" />
+              </type>
+            </variable>
+            <variable name="itf">
+              <type>
+                <derived name="I_IsobusCaAddrInfo" />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_fanOutCaAddrInfo
+VAR_INPUT
+	instanceNum_u8 : USINT;
+	eventType_e : bds_isobus_caAddrCbEventType_te;
+	newClaimAddr_u8 : USINT;
+	caName_pu8 : POINTER TO USINT;
+END_VAR
+VAR
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	itf : I_IsobusCaAddrInfo;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">WHILE callbackFanoutHasNext(opaque, itf =&gt; itfHas) DO
+	IF __QUERYINTERFACE(itfHas, itf) THEN
+		itf.IsobusCaAddrInfoCbk(instanceNum_u8, eventType_e, newClaimAddr_u8, caName_pu8);
+	END_IF
+END_WHILE
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_fanOutCaAddrInfo
+VAR_INPUT
+	instanceNum_u8 : USINT;
+	eventType_e : bds_isobus_caAddrCbEventType_te;
+	newClaimAddr_u8 : USINT;
+	caName_pu8 : POINTER TO USINT;
+END_VAR
+VAR
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	itf : I_IsobusCaAddrInfo;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_fanOutErrClr" pouType="function">
+        <interface>
+          <inputVars>
+            <variable name="instanceNum_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <variable name="dm11_l">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_fanOutErrClr
+VAR_INPUT
+	instanceNum_u8 : USINT;
+	dm11_l : BOOL;
+END_VAR
+VAR
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	itf : I_IsobusErrClr;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <localVars>
+            <variable name="opaque">
+              <type>
+                <USINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="itfHas">
+              <type>
+                <derived name="__SYSTEM.IQueryInterface" />
+              </type>
+            </variable>
+            <variable name="itf">
+              <type>
+                <derived name="I_IsobusErrClr" />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_fanOutErrClr
+VAR_INPUT
+	instanceNum_u8 : USINT;
+	dm11_l : BOOL;
+END_VAR
+VAR
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	itf : I_IsobusErrClr;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">WHILE callbackFanoutHasNext(opaque, itf =&gt; itfHas) DO
+	IF __QUERYINTERFACE(itfHas, itf) THEN
+		IF dm11_l THEN
+			itf.IsobusDm11Cbk(instanceNum_u8);
+		ELSE
+			itf.IsobusDm3Cbk(instanceNum_u8);
+		END_IF
+	END_IF
+END_WHILE
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_fanOutErrClr
+VAR_INPUT
+	instanceNum_u8 : USINT;
+	dm11_l : BOOL;
+END_VAR
+VAR
+	opaque : USINT := 0;
+	itfHas : __SYSTEM.IQueryInterface;
+	itf : I_IsobusErrClr;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_registerCaAddrInfoTrampoline" pouType="function">
+        <interface>
+          <returnType>
+            <UINT />
+          </returnType>
+          <inputVars>
+            <variable name="instanceNum_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Registers address-claim notifications for one configured ISOBUS instance (1 through 10).
+/// Call before bds_isobus_initComm in a trusted partition.
+/// Returns the BDS status, or the invalid-instance code if no trampoline exists.
+{attribute 'analysis' := '-19, -76'}
+FUNCTION isobus_registerCaAddrInfoTrampoline : UINT
+VAR_INPUT
+	instanceNum_u8 : USINT;
+END_VAR
+VAR
+	callback_pf : POINTER TO UINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <localVars>
+            <variable name="callback_pf">
+              <type>
+                <pointer>
+                  <baseType>
+                    <UINT />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Registers address-claim notifications for one configured ISOBUS instance (1 through 10).
+/// Call before bds_isobus_initComm in a trusted partition.
+/// Returns the BDS status, or the invalid-instance code if no trampoline exists.
+{attribute 'analysis' := '-19, -76'}
+FUNCTION isobus_registerCaAddrInfoTrampoline : UINT
+VAR_INPUT
+	instanceNum_u8 : USINT;
+END_VAR
+VAR
+	callback_pf : POINTER TO UINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+              <Attributes>
+                <Attribute Name="analysis" Value="-19, -76" />
+              </Attributes>
+            </data>
+          </addData>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Registers address-claim notifications for one configured ISOBUS instance (1 through 10).
+ Call before bds_isobus_initComm in a trusted partition.
+ Returns the BDS status, or the invalid-instance code if no trampoline exists.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">CASE instanceNum_u8 OF
+1: callback_pf := ADR(isobus_trampolineCaAddrInfo1);
+2: callback_pf := ADR(isobus_trampolineCaAddrInfo2);
+3: callback_pf := ADR(isobus_trampolineCaAddrInfo3);
+4: callback_pf := ADR(isobus_trampolineCaAddrInfo4);
+5: callback_pf := ADR(isobus_trampolineCaAddrInfo5);
+6: callback_pf := ADR(isobus_trampolineCaAddrInfo6);
+7: callback_pf := ADR(isobus_trampolineCaAddrInfo7);
+8: callback_pf := ADR(isobus_trampolineCaAddrInfo8);
+9: callback_pf := ADR(isobus_trampolineCaAddrInfo9);
+10: callback_pf := ADR(isobus_trampolineCaAddrInfo10);
+ELSE
+	isobus_registerCaAddrInfoTrampoline := BDS_ISOBUS_RC_INV_INST_NUM_DU16;
+	RETURN;
+END_CASE
+isobus_registerCaAddrInfoTrampoline := bds_isobus_registerCaAddrInfoCbk(instanceNum_u8, callback_pf);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Registers address-claim notifications for one configured ISOBUS instance (1 through 10).
+/// Call before bds_isobus_initComm in a trusted partition.
+/// Returns the BDS status, or the invalid-instance code if no trampoline exists.
+{attribute 'analysis' := '-19, -76'}
+FUNCTION isobus_registerCaAddrInfoTrampoline : UINT
+VAR_INPUT
+	instanceNum_u8 : USINT;
+END_VAR
+VAR
+	callback_pf : POINTER TO UINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_registerErrClrTrampoline" pouType="function">
+        <interface>
+          <returnType>
+            <BOOL />
+          </returnType>
+          <inputVars>
+            <variable name="instanceNum_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <variable name="dm11_l">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <variable name="dm3_l">
+              <type>
+                <BOOL />
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE" />
+              </initialValue>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Registers the optional DM11 and DM3 notifications for one configured ISOBUS instance.
+/// Call during initialisation in a trusted partition. Returns the BDS result unchanged.
+/// Returns FALSE without calling BDS for an instance outside 1 through 10 or if both notifications are disabled.
+{attribute 'analysis' := '-19, -76'}
+FUNCTION isobus_registerErrClrTrampoline : BOOL
+VAR_INPUT
+	instanceNum_u8 : USINT;
+	dm11_l : BOOL := TRUE;
+	dm3_l : BOOL := TRUE;
+END_VAR
+VAR
+	dm11_pf : POINTER TO BOOL;
+	dm3_pf : POINTER TO BOOL;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <localVars>
+            <variable name="dm11_pf">
+              <type>
+                <pointer>
+                  <baseType>
+                    <BOOL />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <variable name="dm3_pf">
+              <type>
+                <pointer>
+                  <baseType>
+                    <BOOL />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Registers the optional DM11 and DM3 notifications for one configured ISOBUS instance.
+/// Call during initialisation in a trusted partition. Returns the BDS result unchanged.
+/// Returns FALSE without calling BDS for an instance outside 1 through 10 or if both notifications are disabled.
+{attribute 'analysis' := '-19, -76'}
+FUNCTION isobus_registerErrClrTrampoline : BOOL
+VAR_INPUT
+	instanceNum_u8 : USINT;
+	dm11_l : BOOL := TRUE;
+	dm3_l : BOOL := TRUE;
+END_VAR
+VAR
+	dm11_pf : POINTER TO BOOL;
+	dm3_pf : POINTER TO BOOL;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+              <Attributes>
+                <Attribute Name="analysis" Value="-19, -76" />
+              </Attributes>
+            </data>
+          </addData>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Registers the optional DM11 and DM3 notifications for one configured ISOBUS instance.
+ Call during initialisation in a trusted partition. Returns the BDS result unchanged.
+ Returns FALSE without calling BDS for an instance outside 1 through 10 or if both notifications are disabled.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">IF NOT (dm11_l OR dm3_l) THEN
+	isobus_registerErrClrTrampoline := FALSE;
+	RETURN;
+END_IF
+CASE instanceNum_u8 OF
+1:
+	dm11_pf := ADR(isobus_trampolineDm11_1);
+	dm3_pf := ADR(isobus_trampolineDm3_1);
+2:
+	dm11_pf := ADR(isobus_trampolineDm11_2);
+	dm3_pf := ADR(isobus_trampolineDm3_2);
+3:
+	dm11_pf := ADR(isobus_trampolineDm11_3);
+	dm3_pf := ADR(isobus_trampolineDm3_3);
+4:
+	dm11_pf := ADR(isobus_trampolineDm11_4);
+	dm3_pf := ADR(isobus_trampolineDm3_4);
+5:
+	dm11_pf := ADR(isobus_trampolineDm11_5);
+	dm3_pf := ADR(isobus_trampolineDm3_5);
+6:
+	dm11_pf := ADR(isobus_trampolineDm11_6);
+	dm3_pf := ADR(isobus_trampolineDm3_6);
+7:
+	dm11_pf := ADR(isobus_trampolineDm11_7);
+	dm3_pf := ADR(isobus_trampolineDm3_7);
+8:
+	dm11_pf := ADR(isobus_trampolineDm11_8);
+	dm3_pf := ADR(isobus_trampolineDm3_8);
+9:
+	dm11_pf := ADR(isobus_trampolineDm11_9);
+	dm3_pf := ADR(isobus_trampolineDm3_9);
+10:
+	dm11_pf := ADR(isobus_trampolineDm11_10);
+	dm3_pf := ADR(isobus_trampolineDm3_10);
+ELSE
+	isobus_registerErrClrTrampoline := FALSE;
+	RETURN;
+END_CASE
+IF NOT dm11_l THEN
+	dm11_pf := 0;
+END_IF
+IF NOT dm3_l THEN
+	dm3_pf := 0;
+END_IF
+isobus_registerErrClrTrampoline := bds_isobus_registerErrClrCbk(instanceNum_u8, dm11_pf, dm3_pf);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Registers the optional DM11 and DM3 notifications for one configured ISOBUS instance.
+/// Call during initialisation in a trusted partition. Returns the BDS result unchanged.
+/// Returns FALSE without calling BDS for an instance outside 1 through 10 or if both notifications are disabled.
+{attribute 'analysis' := '-19, -76'}
+FUNCTION isobus_registerErrClrTrampoline : BOOL
+VAR_INPUT
+	instanceNum_u8 : USINT;
+	dm11_l : BOOL := TRUE;
+	dm3_l : BOOL := TRUE;
+END_VAR
+VAR
+	dm11_pf : POINTER TO BOOL;
+	dm3_pf : POINTER TO BOOL;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineCaAddrInfo1" pouType="function">
+        <interface>
+          <inputVars>
+            <variable name="eventType_e">
+              <type>
+                <derived name="bds_isobus_caAddrCbEventType_te" />
+              </type>
+            </variable>
+            <variable name="newClaimAddr_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <variable name="caName_pu8">
+              <type>
+                <pointer>
+                  <baseType>
+                    <USINT />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineCaAddrInfo1
+VAR_INPUT
+	eventType_e : bds_isobus_caAddrCbEventType_te;
+	newClaimAddr_u8 : USINT;
+	caName_pu8 : POINTER TO USINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutCaAddrInfo(1, eventType_e, newClaimAddr_u8, caName_pu8);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineCaAddrInfo1
+VAR_INPUT
+	eventType_e : bds_isobus_caAddrCbEventType_te;
+	newClaimAddr_u8 : USINT;
+	caName_pu8 : POINTER TO USINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineCaAddrInfo10" pouType="function">
+        <interface>
+          <inputVars>
+            <variable name="eventType_e">
+              <type>
+                <derived name="bds_isobus_caAddrCbEventType_te" />
+              </type>
+            </variable>
+            <variable name="newClaimAddr_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <variable name="caName_pu8">
+              <type>
+                <pointer>
+                  <baseType>
+                    <USINT />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineCaAddrInfo10
+VAR_INPUT
+	eventType_e : bds_isobus_caAddrCbEventType_te;
+	newClaimAddr_u8 : USINT;
+	caName_pu8 : POINTER TO USINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutCaAddrInfo(10, eventType_e, newClaimAddr_u8, caName_pu8);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineCaAddrInfo10
+VAR_INPUT
+	eventType_e : bds_isobus_caAddrCbEventType_te;
+	newClaimAddr_u8 : USINT;
+	caName_pu8 : POINTER TO USINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineCaAddrInfo2" pouType="function">
+        <interface>
+          <inputVars>
+            <variable name="eventType_e">
+              <type>
+                <derived name="bds_isobus_caAddrCbEventType_te" />
+              </type>
+            </variable>
+            <variable name="newClaimAddr_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <variable name="caName_pu8">
+              <type>
+                <pointer>
+                  <baseType>
+                    <USINT />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineCaAddrInfo2
+VAR_INPUT
+	eventType_e : bds_isobus_caAddrCbEventType_te;
+	newClaimAddr_u8 : USINT;
+	caName_pu8 : POINTER TO USINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutCaAddrInfo(2, eventType_e, newClaimAddr_u8, caName_pu8);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineCaAddrInfo2
+VAR_INPUT
+	eventType_e : bds_isobus_caAddrCbEventType_te;
+	newClaimAddr_u8 : USINT;
+	caName_pu8 : POINTER TO USINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineCaAddrInfo3" pouType="function">
+        <interface>
+          <inputVars>
+            <variable name="eventType_e">
+              <type>
+                <derived name="bds_isobus_caAddrCbEventType_te" />
+              </type>
+            </variable>
+            <variable name="newClaimAddr_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <variable name="caName_pu8">
+              <type>
+                <pointer>
+                  <baseType>
+                    <USINT />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineCaAddrInfo3
+VAR_INPUT
+	eventType_e : bds_isobus_caAddrCbEventType_te;
+	newClaimAddr_u8 : USINT;
+	caName_pu8 : POINTER TO USINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutCaAddrInfo(3, eventType_e, newClaimAddr_u8, caName_pu8);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineCaAddrInfo3
+VAR_INPUT
+	eventType_e : bds_isobus_caAddrCbEventType_te;
+	newClaimAddr_u8 : USINT;
+	caName_pu8 : POINTER TO USINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineCaAddrInfo4" pouType="function">
+        <interface>
+          <inputVars>
+            <variable name="eventType_e">
+              <type>
+                <derived name="bds_isobus_caAddrCbEventType_te" />
+              </type>
+            </variable>
+            <variable name="newClaimAddr_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <variable name="caName_pu8">
+              <type>
+                <pointer>
+                  <baseType>
+                    <USINT />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineCaAddrInfo4
+VAR_INPUT
+	eventType_e : bds_isobus_caAddrCbEventType_te;
+	newClaimAddr_u8 : USINT;
+	caName_pu8 : POINTER TO USINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutCaAddrInfo(4, eventType_e, newClaimAddr_u8, caName_pu8);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineCaAddrInfo4
+VAR_INPUT
+	eventType_e : bds_isobus_caAddrCbEventType_te;
+	newClaimAddr_u8 : USINT;
+	caName_pu8 : POINTER TO USINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineCaAddrInfo5" pouType="function">
+        <interface>
+          <inputVars>
+            <variable name="eventType_e">
+              <type>
+                <derived name="bds_isobus_caAddrCbEventType_te" />
+              </type>
+            </variable>
+            <variable name="newClaimAddr_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <variable name="caName_pu8">
+              <type>
+                <pointer>
+                  <baseType>
+                    <USINT />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineCaAddrInfo5
+VAR_INPUT
+	eventType_e : bds_isobus_caAddrCbEventType_te;
+	newClaimAddr_u8 : USINT;
+	caName_pu8 : POINTER TO USINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutCaAddrInfo(5, eventType_e, newClaimAddr_u8, caName_pu8);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineCaAddrInfo5
+VAR_INPUT
+	eventType_e : bds_isobus_caAddrCbEventType_te;
+	newClaimAddr_u8 : USINT;
+	caName_pu8 : POINTER TO USINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineCaAddrInfo6" pouType="function">
+        <interface>
+          <inputVars>
+            <variable name="eventType_e">
+              <type>
+                <derived name="bds_isobus_caAddrCbEventType_te" />
+              </type>
+            </variable>
+            <variable name="newClaimAddr_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <variable name="caName_pu8">
+              <type>
+                <pointer>
+                  <baseType>
+                    <USINT />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineCaAddrInfo6
+VAR_INPUT
+	eventType_e : bds_isobus_caAddrCbEventType_te;
+	newClaimAddr_u8 : USINT;
+	caName_pu8 : POINTER TO USINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutCaAddrInfo(6, eventType_e, newClaimAddr_u8, caName_pu8);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineCaAddrInfo6
+VAR_INPUT
+	eventType_e : bds_isobus_caAddrCbEventType_te;
+	newClaimAddr_u8 : USINT;
+	caName_pu8 : POINTER TO USINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineCaAddrInfo7" pouType="function">
+        <interface>
+          <inputVars>
+            <variable name="eventType_e">
+              <type>
+                <derived name="bds_isobus_caAddrCbEventType_te" />
+              </type>
+            </variable>
+            <variable name="newClaimAddr_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <variable name="caName_pu8">
+              <type>
+                <pointer>
+                  <baseType>
+                    <USINT />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineCaAddrInfo7
+VAR_INPUT
+	eventType_e : bds_isobus_caAddrCbEventType_te;
+	newClaimAddr_u8 : USINT;
+	caName_pu8 : POINTER TO USINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutCaAddrInfo(7, eventType_e, newClaimAddr_u8, caName_pu8);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineCaAddrInfo7
+VAR_INPUT
+	eventType_e : bds_isobus_caAddrCbEventType_te;
+	newClaimAddr_u8 : USINT;
+	caName_pu8 : POINTER TO USINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineCaAddrInfo8" pouType="function">
+        <interface>
+          <inputVars>
+            <variable name="eventType_e">
+              <type>
+                <derived name="bds_isobus_caAddrCbEventType_te" />
+              </type>
+            </variable>
+            <variable name="newClaimAddr_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <variable name="caName_pu8">
+              <type>
+                <pointer>
+                  <baseType>
+                    <USINT />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineCaAddrInfo8
+VAR_INPUT
+	eventType_e : bds_isobus_caAddrCbEventType_te;
+	newClaimAddr_u8 : USINT;
+	caName_pu8 : POINTER TO USINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutCaAddrInfo(8, eventType_e, newClaimAddr_u8, caName_pu8);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineCaAddrInfo8
+VAR_INPUT
+	eventType_e : bds_isobus_caAddrCbEventType_te;
+	newClaimAddr_u8 : USINT;
+	caName_pu8 : POINTER TO USINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineCaAddrInfo9" pouType="function">
+        <interface>
+          <inputVars>
+            <variable name="eventType_e">
+              <type>
+                <derived name="bds_isobus_caAddrCbEventType_te" />
+              </type>
+            </variable>
+            <variable name="newClaimAddr_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <variable name="caName_pu8">
+              <type>
+                <pointer>
+                  <baseType>
+                    <USINT />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineCaAddrInfo9
+VAR_INPUT
+	eventType_e : bds_isobus_caAddrCbEventType_te;
+	newClaimAddr_u8 : USINT;
+	caName_pu8 : POINTER TO USINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutCaAddrInfo(9, eventType_e, newClaimAddr_u8, caName_pu8);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineCaAddrInfo9
+VAR_INPUT
+	eventType_e : bds_isobus_caAddrCbEventType_te;
+	newClaimAddr_u8 : USINT;
+	caName_pu8 : POINTER TO USINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineDm11_1" pouType="function">
+        <interface />
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutErrClr(1, TRUE);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineDm11_1
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineDm11_10" pouType="function">
+        <interface />
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutErrClr(10, TRUE);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineDm11_10
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineDm11_2" pouType="function">
+        <interface />
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutErrClr(2, TRUE);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineDm11_2
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineDm11_3" pouType="function">
+        <interface />
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutErrClr(3, TRUE);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineDm11_3
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineDm11_4" pouType="function">
+        <interface />
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutErrClr(4, TRUE);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineDm11_4
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineDm11_5" pouType="function">
+        <interface />
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutErrClr(5, TRUE);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineDm11_5
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineDm11_6" pouType="function">
+        <interface />
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutErrClr(6, TRUE);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineDm11_6
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineDm11_7" pouType="function">
+        <interface />
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutErrClr(7, TRUE);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineDm11_7
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineDm11_8" pouType="function">
+        <interface />
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutErrClr(8, TRUE);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineDm11_8
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineDm11_9" pouType="function">
+        <interface />
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutErrClr(9, TRUE);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineDm11_9
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineDm3_1" pouType="function">
+        <interface />
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutErrClr(1, FALSE);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineDm3_1
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineDm3_10" pouType="function">
+        <interface />
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutErrClr(10, FALSE);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineDm3_10
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineDm3_2" pouType="function">
+        <interface />
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutErrClr(2, FALSE);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineDm3_2
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineDm3_3" pouType="function">
+        <interface />
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutErrClr(3, FALSE);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineDm3_3
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineDm3_4" pouType="function">
+        <interface />
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutErrClr(4, FALSE);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineDm3_4
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineDm3_5" pouType="function">
+        <interface />
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutErrClr(5, FALSE);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineDm3_5
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineDm3_6" pouType="function">
+        <interface />
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutErrClr(6, FALSE);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineDm3_6
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineDm3_7" pouType="function">
+        <interface />
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutErrClr(7, FALSE);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineDm3_7
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineDm3_8" pouType="function">
+        <interface />
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutErrClr(8, FALSE);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineDm3_8
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="isobus_trampolineDm3_9" pouType="function">
+        <interface />
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">isobus_fanOutErrClr(9, FALSE);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION isobus_trampolineDm3_9
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
     </pous>
   </types>
   <instances>
@@ -8939,6 +11731,963 @@ END_VAR
         </Inheritance>
         <InterfaceAsPlainText>
           <xhtml xmlns="http://www.w3.org/1999/xhtml">INTERFACE I_UdsRoutineF000 EXTENDS __SYSTEM.IQueryInterface
+</xhtml>
+        </InterfaceAsPlainText>
+        <addData />
+      </Interface>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/interface" handleUnknown="implementation">
+      <Interface name="I_UdsDidReadLen">
+        <Methods>
+          <Method name="UdsDidReadLenCallback">
+            <interface>
+              <returnType>
+                <BOOL />
+              </returnType>
+              <inputVars>
+                <variable name="activeDid_u16">
+                  <type>
+                    <UINT />
+                  </type>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Supplies the length in bytes for a dynamic-length DID read. Check the full active DID.
+/// Set the BDS response status when handling the request.
+/// Return TRUE to stop fan-out, or FALSE without changing the response.
+/// Set the output before returning TRUE.
+METHOD UdsDidReadLenCallback : BOOL
+VAR_INPUT
+	activeDid_u16 : UINT;
+END_VAR
+VAR_OUTPUT
+	dataLen_u16 : UINT;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </inputVars>
+              <outputVars>
+                <variable name="dataLen_u16">
+                  <type>
+                    <UINT />
+                  </type>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Supplies the length in bytes for a dynamic-length DID read. Check the full active DID.
+/// Set the BDS response status when handling the request.
+/// Return TRUE to stop fan-out, or FALSE without changing the response.
+/// Set the output before returning TRUE.
+METHOD UdsDidReadLenCallback : BOOL
+VAR_INPUT
+	activeDid_u16 : UINT;
+END_VAR
+VAR_OUTPUT
+	dataLen_u16 : UINT;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </outputVars>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Supplies the length in bytes for a dynamic-length DID read. Check the full active DID.
+ Set the BDS response status when handling the request.
+ Return TRUE to stop fan-out, or FALSE without changing the response.
+ Set the output before returning TRUE.</xhtml>
+              </documentation>
+            </interface>
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Supplies the length in bytes for a dynamic-length DID read. Check the full active DID.
+/// Set the BDS response status when handling the request.
+/// Return TRUE to stop fan-out, or FALSE without changing the response.
+/// Set the output before returning TRUE.
+METHOD UdsDidReadLenCallback : BOOL
+VAR_INPUT
+	activeDid_u16 : UINT;
+END_VAR
+VAR_OUTPUT
+	dataLen_u16 : UINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+            <addData />
+          </Method>
+        </Methods>
+        <Inheritance>
+          <Extends>__SYSTEM.IQueryInterface</Extends>
+        </Inheritance>
+        <InterfaceAsPlainText>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml">INTERFACE I_UdsDidReadLen EXTENDS __SYSTEM.IQueryInterface
+</xhtml>
+        </InterfaceAsPlainText>
+        <addData />
+      </Interface>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/interface" handleUnknown="implementation">
+      <Interface name="I_UdsDidWriteLen">
+        <Methods>
+          <Method name="UdsDidWriteLenCallback">
+            <interface>
+              <returnType>
+                <BOOL />
+              </returnType>
+              <inputVars>
+                <variable name="activeDid_u16">
+                  <type>
+                    <UINT />
+                  </type>
+                </variable>
+                <variable name="data_pau8">
+                  <type>
+                    <pointer>
+                      <baseType>
+                        <USINT />
+                      </baseType>
+                    </pointer>
+                  </type>
+                </variable>
+                <variable name="dataLen_u16">
+                  <type>
+                    <UINT />
+                  </type>
+                </variable>
+                <variable name="errorCode_pu8">
+                  <type>
+                    <pointer>
+                      <baseType>
+                        <USINT />
+                      </baseType>
+                    </pointer>
+                  </type>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Handles a dynamic-length DID write. Check the full active DID and the byte count.
+/// Set the BDS response status when handling the request.
+/// Return TRUE to stop fan-out, or FALSE without changing the response.
+/// Set the output before returning TRUE.
+METHOD UdsDidWriteLenCallback : BOOL
+VAR_INPUT
+	activeDid_u16 : UINT;
+	data_pau8 : POINTER TO USINT;
+	dataLen_u16 : UINT;
+	errorCode_pu8 : POINTER TO USINT;
+END_VAR
+VAR_OUTPUT
+	result_u16 : UINT;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </inputVars>
+              <outputVars>
+                <variable name="result_u16">
+                  <type>
+                    <UINT />
+                  </type>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Handles a dynamic-length DID write. Check the full active DID and the byte count.
+/// Set the BDS response status when handling the request.
+/// Return TRUE to stop fan-out, or FALSE without changing the response.
+/// Set the output before returning TRUE.
+METHOD UdsDidWriteLenCallback : BOOL
+VAR_INPUT
+	activeDid_u16 : UINT;
+	data_pau8 : POINTER TO USINT;
+	dataLen_u16 : UINT;
+	errorCode_pu8 : POINTER TO USINT;
+END_VAR
+VAR_OUTPUT
+	result_u16 : UINT;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </outputVars>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Handles a dynamic-length DID write. Check the full active DID and the byte count.
+ Set the BDS response status when handling the request.
+ Return TRUE to stop fan-out, or FALSE without changing the response.
+ Set the output before returning TRUE.</xhtml>
+              </documentation>
+            </interface>
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Handles a dynamic-length DID write. Check the full active DID and the byte count.
+/// Set the BDS response status when handling the request.
+/// Return TRUE to stop fan-out, or FALSE without changing the response.
+/// Set the output before returning TRUE.
+METHOD UdsDidWriteLenCallback : BOOL
+VAR_INPUT
+	activeDid_u16 : UINT;
+	data_pau8 : POINTER TO USINT;
+	dataLen_u16 : UINT;
+	errorCode_pu8 : POINTER TO USINT;
+END_VAR
+VAR_OUTPUT
+	result_u16 : UINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+            <addData />
+          </Method>
+        </Methods>
+        <Inheritance>
+          <Extends>__SYSTEM.IQueryInterface</Extends>
+        </Inheritance>
+        <InterfaceAsPlainText>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml">INTERFACE I_UdsDidWriteLen EXTENDS __SYSTEM.IQueryInterface
+</xhtml>
+        </InterfaceAsPlainText>
+        <addData />
+      </Interface>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/interface" handleUnknown="implementation">
+      <Interface name="I_UdsRoutineF001">
+        <Methods>
+          <Method name="UdsRoutineF001Callback">
+            <interface>
+              <returnType>
+                <BOOL />
+              </returnType>
+              <inputVars>
+                <variable name="dataIn1_u8">
+                  <type>
+                    <BYTE />
+                  </type>
+                </variable>
+                <variable name="status_u8">
+                  <type>
+                    <BYTE />
+                  </type>
+                </variable>
+                <variable name="dataOut1_pu8">
+                  <type>
+                    <pointer>
+                      <baseType>
+                        <BYTE />
+                      </baseType>
+                    </pointer>
+                  </type>
+                </variable>
+                <variable name="errorCode_pu8">
+                  <type>
+                    <pointer>
+                      <baseType>
+                        <BYTE />
+                      </baseType>
+                    </pointer>
+                  </type>
+                </variable>
+                <variable name="subService_u8">
+                  <type>
+                    <BYTE />
+                  </type>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Handles a RoutineControl F001 invocation. subService_u8 identifies start, stop or request results.
+/// Set the BDS response status when handling the request.
+/// Return TRUE to stop fan-out, or FALSE without changing the response.
+/// Set the output before returning TRUE.
+METHOD UdsRoutineF001Callback : BOOL
+VAR_INPUT
+	dataIn1_u8 : BYTE;
+	status_u8 : BYTE;
+	dataOut1_pu8 : POINTER TO BYTE;
+	errorCode_pu8 : POINTER TO BYTE;
+	subService_u8 : BYTE;
+END_VAR
+VAR_OUTPUT
+	result_u8 : BYTE;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </inputVars>
+              <outputVars>
+                <variable name="result_u8">
+                  <type>
+                    <BYTE />
+                  </type>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Handles a RoutineControl F001 invocation. subService_u8 identifies start, stop or request results.
+/// Set the BDS response status when handling the request.
+/// Return TRUE to stop fan-out, or FALSE without changing the response.
+/// Set the output before returning TRUE.
+METHOD UdsRoutineF001Callback : BOOL
+VAR_INPUT
+	dataIn1_u8 : BYTE;
+	status_u8 : BYTE;
+	dataOut1_pu8 : POINTER TO BYTE;
+	errorCode_pu8 : POINTER TO BYTE;
+	subService_u8 : BYTE;
+END_VAR
+VAR_OUTPUT
+	result_u8 : BYTE;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </outputVars>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Handles a RoutineControl F001 invocation. subService_u8 identifies start, stop or request results.
+ Set the BDS response status when handling the request.
+ Return TRUE to stop fan-out, or FALSE without changing the response.
+ Set the output before returning TRUE.</xhtml>
+              </documentation>
+            </interface>
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Handles a RoutineControl F001 invocation. subService_u8 identifies start, stop or request results.
+/// Set the BDS response status when handling the request.
+/// Return TRUE to stop fan-out, or FALSE without changing the response.
+/// Set the output before returning TRUE.
+METHOD UdsRoutineF001Callback : BOOL
+VAR_INPUT
+	dataIn1_u8 : BYTE;
+	status_u8 : BYTE;
+	dataOut1_pu8 : POINTER TO BYTE;
+	errorCode_pu8 : POINTER TO BYTE;
+	subService_u8 : BYTE;
+END_VAR
+VAR_OUTPUT
+	result_u8 : BYTE;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+            <addData />
+          </Method>
+        </Methods>
+        <Inheritance>
+          <Extends>__SYSTEM.IQueryInterface</Extends>
+        </Inheritance>
+        <InterfaceAsPlainText>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml">INTERFACE I_UdsRoutineF001 EXTENDS __SYSTEM.IQueryInterface
+</xhtml>
+        </InterfaceAsPlainText>
+        <addData />
+      </Interface>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/interface" handleUnknown="implementation">
+      <Interface name="I_UdsSecurityAccess">
+        <Methods>
+          <Method name="UdsGetSeedCallback">
+            <interface>
+              <returnType>
+                <BOOL />
+              </returnType>
+              <inputVars>
+                <variable name="diagInst_pu8">
+                  <type>
+                    <pointer>
+                      <baseType>
+                        <BYTE />
+                      </baseType>
+                    </pointer>
+                  </type>
+                </variable>
+                <variable name="secLevel_u8">
+                  <type>
+                    <USINT />
+                  </type>
+                </variable>
+                <variable name="seed_pau8">
+                  <type>
+                    <pointer>
+                      <baseType>
+                        <USINT />
+                      </baseType>
+                    </pointer>
+                  </type>
+                </variable>
+                <variable name="seedLen_u8">
+                  <type>
+                    <USINT />
+                  </type>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Delegates seed generation to the application's configured SecurityAccess provider.
+/// Set the BDS response status when handling the request.
+/// Return TRUE to stop fan-out, or FALSE without changing the response.
+METHOD UdsGetSeedCallback : BOOL
+VAR_INPUT
+	diagInst_pu8 : POINTER TO BYTE;
+	secLevel_u8 : USINT;
+	seed_pau8 : POINTER TO USINT;
+	seedLen_u8 : USINT;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </inputVars>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Delegates seed generation to the application's configured SecurityAccess provider.
+ Set the BDS response status when handling the request.
+ Return TRUE to stop fan-out, or FALSE without changing the response.</xhtml>
+              </documentation>
+            </interface>
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Delegates seed generation to the application's configured SecurityAccess provider.
+/// Set the BDS response status when handling the request.
+/// Return TRUE to stop fan-out, or FALSE without changing the response.
+METHOD UdsGetSeedCallback : BOOL
+VAR_INPUT
+	diagInst_pu8 : POINTER TO BYTE;
+	secLevel_u8 : USINT;
+	seed_pau8 : POINTER TO USINT;
+	seedLen_u8 : USINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+            <addData />
+          </Method>
+          <Method name="UdsEvalKeyCallback">
+            <interface>
+              <returnType>
+                <BOOL />
+              </returnType>
+              <inputVars>
+                <variable name="diagInst_pu8">
+                  <type>
+                    <pointer>
+                      <baseType>
+                        <BYTE />
+                      </baseType>
+                    </pointer>
+                  </type>
+                </variable>
+                <variable name="secLevel_u8">
+                  <type>
+                    <USINT />
+                  </type>
+                </variable>
+                <variable name="key_pau8">
+                  <type>
+                    <pointer>
+                      <baseType>
+                        <USINT />
+                      </baseType>
+                    </pointer>
+                  </type>
+                </variable>
+                <variable name="keyLen_u8">
+                  <type>
+                    <USINT />
+                  </type>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Delegates key validation to the application's configured SecurityAccess provider.
+/// Set the BDS response status when handling the request.
+/// Return TRUE to stop fan-out, or FALSE without changing the response.
+METHOD UdsEvalKeyCallback : BOOL
+VAR_INPUT
+	diagInst_pu8 : POINTER TO BYTE;
+	secLevel_u8 : USINT;
+	key_pau8 : POINTER TO USINT;
+	keyLen_u8 : USINT;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </inputVars>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Delegates key validation to the application's configured SecurityAccess provider.
+ Set the BDS response status when handling the request.
+ Return TRUE to stop fan-out, or FALSE without changing the response.</xhtml>
+              </documentation>
+            </interface>
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Delegates key validation to the application's configured SecurityAccess provider.
+/// Set the BDS response status when handling the request.
+/// Return TRUE to stop fan-out, or FALSE without changing the response.
+METHOD UdsEvalKeyCallback : BOOL
+VAR_INPUT
+	diagInst_pu8 : POINTER TO BYTE;
+	secLevel_u8 : USINT;
+	key_pau8 : POINTER TO USINT;
+	keyLen_u8 : USINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+            <addData />
+          </Method>
+        </Methods>
+        <Inheritance>
+          <Extends>__SYSTEM.IQueryInterface</Extends>
+        </Inheritance>
+        <InterfaceAsPlainText>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml">INTERFACE I_UdsSecurityAccess EXTENDS __SYSTEM.IQueryInterface
+</xhtml>
+        </InterfaceAsPlainText>
+        <addData />
+      </Interface>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/interface" handleUnknown="implementation">
+      <Interface name="I_UdsVin">
+        <Methods>
+          <Method name="UdsVinReadCallback">
+            <interface>
+              <returnType>
+                <BOOL />
+              </returnType>
+              <inputVars>
+                <variable name="data_pau8">
+                  <type>
+                    <pointer>
+                      <baseType>
+                        <USINT />
+                      </baseType>
+                    </pointer>
+                  </type>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Fills the BDS response buffer for VIN DID 16#F190.
+/// Set the BDS response status when handling the request.
+/// Return TRUE to stop fan-out, or FALSE without changing the response.
+/// Set the output before returning TRUE.
+METHOD UdsVinReadCallback : BOOL
+VAR_INPUT
+	data_pau8 : POINTER TO USINT;
+END_VAR
+VAR_OUTPUT
+	result_u8 : USINT;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </inputVars>
+              <outputVars>
+                <variable name="result_u8">
+                  <type>
+                    <USINT />
+                  </type>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Fills the BDS response buffer for VIN DID 16#F190.
+/// Set the BDS response status when handling the request.
+/// Return TRUE to stop fan-out, or FALSE without changing the response.
+/// Set the output before returning TRUE.
+METHOD UdsVinReadCallback : BOOL
+VAR_INPUT
+	data_pau8 : POINTER TO USINT;
+END_VAR
+VAR_OUTPUT
+	result_u8 : USINT;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </outputVars>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Fills the BDS response buffer for VIN DID 16#F190.
+ Set the BDS response status when handling the request.
+ Return TRUE to stop fan-out, or FALSE without changing the response.
+ Set the output before returning TRUE.</xhtml>
+              </documentation>
+            </interface>
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Fills the BDS response buffer for VIN DID 16#F190.
+/// Set the BDS response status when handling the request.
+/// Return TRUE to stop fan-out, or FALSE without changing the response.
+/// Set the output before returning TRUE.
+METHOD UdsVinReadCallback : BOOL
+VAR_INPUT
+	data_pau8 : POINTER TO USINT;
+END_VAR
+VAR_OUTPUT
+	result_u8 : USINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+            <addData />
+          </Method>
+          <Method name="UdsVinWriteCallback">
+            <interface>
+              <returnType>
+                <BOOL />
+              </returnType>
+              <inputVars>
+                <variable name="data_pau8">
+                  <type>
+                    <pointer>
+                      <baseType>
+                        <USINT />
+                      </baseType>
+                    </pointer>
+                  </type>
+                </variable>
+                <variable name="errorCode_pu8">
+                  <type>
+                    <pointer>
+                      <baseType>
+                        <USINT />
+                      </baseType>
+                    </pointer>
+                  </type>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Consumes the BDS request buffer for VIN DID 16#F190.
+/// Set the BDS response status when handling the request.
+/// Return TRUE to stop fan-out, or FALSE without changing the response.
+/// Set the output before returning TRUE.
+METHOD UdsVinWriteCallback : BOOL
+VAR_INPUT
+	data_pau8 : POINTER TO USINT;
+	errorCode_pu8 : POINTER TO USINT;
+END_VAR
+VAR_OUTPUT
+	result_u8 : USINT;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </inputVars>
+              <outputVars>
+                <variable name="result_u8">
+                  <type>
+                    <USINT />
+                  </type>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Consumes the BDS request buffer for VIN DID 16#F190.
+/// Set the BDS response status when handling the request.
+/// Return TRUE to stop fan-out, or FALSE without changing the response.
+/// Set the output before returning TRUE.
+METHOD UdsVinWriteCallback : BOOL
+VAR_INPUT
+	data_pau8 : POINTER TO USINT;
+	errorCode_pu8 : POINTER TO USINT;
+END_VAR
+VAR_OUTPUT
+	result_u8 : USINT;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </outputVars>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Consumes the BDS request buffer for VIN DID 16#F190.
+ Set the BDS response status when handling the request.
+ Return TRUE to stop fan-out, or FALSE without changing the response.
+ Set the output before returning TRUE.</xhtml>
+              </documentation>
+            </interface>
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Consumes the BDS request buffer for VIN DID 16#F190.
+/// Set the BDS response status when handling the request.
+/// Return TRUE to stop fan-out, or FALSE without changing the response.
+/// Set the output before returning TRUE.
+METHOD UdsVinWriteCallback : BOOL
+VAR_INPUT
+	data_pau8 : POINTER TO USINT;
+	errorCode_pu8 : POINTER TO USINT;
+END_VAR
+VAR_OUTPUT
+	result_u8 : USINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+            <addData />
+          </Method>
+        </Methods>
+        <Inheritance>
+          <Extends>__SYSTEM.IQueryInterface</Extends>
+        </Inheritance>
+        <InterfaceAsPlainText>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml">INTERFACE I_UdsVin EXTENDS __SYSTEM.IQueryInterface
+</xhtml>
+        </InterfaceAsPlainText>
+        <addData />
+      </Interface>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/interface" handleUnknown="implementation">
+      <Interface name="I_UdsVinLen">
+        <Methods>
+          <Method name="UdsVinLenCallback">
+            <interface>
+              <returnType>
+                <BOOL />
+              </returnType>
+              <inputVars>
+                <variable name="dataLen_pu16">
+                  <type>
+                    <pointer>
+                      <baseType>
+                        <UINT />
+                      </baseType>
+                    </pointer>
+                  </type>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Supplies the VIN length before BDS reads DID 16#F190.
+/// Set the BDS response status when handling the request.
+/// Return TRUE to stop fan-out, or FALSE without changing the response.
+/// Set the output before returning TRUE.
+METHOD UdsVinLenCallback : BOOL
+VAR_INPUT
+	dataLen_pu16 : POINTER TO UINT;
+END_VAR
+VAR_OUTPUT
+	result_u16 : UINT;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </inputVars>
+              <outputVars>
+                <variable name="result_u16">
+                  <type>
+                    <UINT />
+                  </type>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Supplies the VIN length before BDS reads DID 16#F190.
+/// Set the BDS response status when handling the request.
+/// Return TRUE to stop fan-out, or FALSE without changing the response.
+/// Set the output before returning TRUE.
+METHOD UdsVinLenCallback : BOOL
+VAR_INPUT
+	dataLen_pu16 : POINTER TO UINT;
+END_VAR
+VAR_OUTPUT
+	result_u16 : UINT;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </outputVars>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Supplies the VIN length before BDS reads DID 16#F190.
+ Set the BDS response status when handling the request.
+ Return TRUE to stop fan-out, or FALSE without changing the response.
+ Set the output before returning TRUE.</xhtml>
+              </documentation>
+            </interface>
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Supplies the VIN length before BDS reads DID 16#F190.
+/// Set the BDS response status when handling the request.
+/// Return TRUE to stop fan-out, or FALSE without changing the response.
+/// Set the output before returning TRUE.
+METHOD UdsVinLenCallback : BOOL
+VAR_INPUT
+	dataLen_pu16 : POINTER TO UINT;
+END_VAR
+VAR_OUTPUT
+	result_u16 : UINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+            <addData />
+          </Method>
+        </Methods>
+        <Inheritance>
+          <Extends>__SYSTEM.IQueryInterface</Extends>
+        </Inheritance>
+        <InterfaceAsPlainText>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml">INTERFACE I_UdsVinLen EXTENDS __SYSTEM.IQueryInterface
+</xhtml>
+        </InterfaceAsPlainText>
+        <addData />
+      </Interface>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/interface" handleUnknown="implementation">
+      <Interface name="I_IsobusCaAddrInfo">
+        <Methods>
+          <Method name="IsobusCaAddrInfoCbk">
+            <interface>
+              <inputVars>
+                <variable name="instanceNum_u8">
+                  <type>
+                    <USINT />
+                  </type>
+                </variable>
+                <variable name="eventType_e">
+                  <type>
+                    <derived name="bds_isobus_caAddrCbEventType_te" />
+                  </type>
+                </variable>
+                <variable name="newClaimAddr_u8">
+                  <type>
+                    <USINT />
+                  </type>
+                </variable>
+                <variable name="caName_pu8">
+                  <type>
+                    <pointer>
+                      <baseType>
+                        <USINT />
+                      </baseType>
+                    </pointer>
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Eight-byte controller application NAME. Read only during this callback.</xhtml>
+                  </documentation>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Reports an address claim or address-table update for this ISOBUS instance.
+METHOD IsobusCaAddrInfoCbk
+VAR_INPUT
+	instanceNum_u8 : USINT;
+	eventType_e : bds_isobus_caAddrCbEventType_te;
+	newClaimAddr_u8 : USINT;
+	/// Eight-byte controller application NAME. Read only during this callback.
+	caName_pu8 : POINTER TO USINT;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </inputVars>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reports an address claim or address-table update for this ISOBUS instance.</xhtml>
+              </documentation>
+            </interface>
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Reports an address claim or address-table update for this ISOBUS instance.
+METHOD IsobusCaAddrInfoCbk
+VAR_INPUT
+	instanceNum_u8 : USINT;
+	eventType_e : bds_isobus_caAddrCbEventType_te;
+	newClaimAddr_u8 : USINT;
+	/// Eight-byte controller application NAME. Read only during this callback.
+	caName_pu8 : POINTER TO USINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+            <addData />
+          </Method>
+        </Methods>
+        <Inheritance>
+          <Extends>__SYSTEM.IQueryInterface</Extends>
+        </Inheritance>
+        <InterfaceAsPlainText>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml">INTERFACE I_IsobusCaAddrInfo EXTENDS __SYSTEM.IQueryInterface
+</xhtml>
+        </InterfaceAsPlainText>
+        <addData />
+      </Interface>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/interface" handleUnknown="implementation">
+      <Interface name="I_IsobusErrClr">
+        <Methods>
+          <Method name="IsobusDm3Cbk">
+            <interface>
+              <inputVars>
+                <variable name="instanceNum_u8">
+                  <type>
+                    <USINT />
+                  </type>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Reports receipt of DM3 for this instance. BDS handles error clearing.
+METHOD IsobusDm3Cbk
+VAR_INPUT
+	instanceNum_u8 : USINT;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </inputVars>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reports receipt of DM3 for this instance. BDS handles error clearing.</xhtml>
+              </documentation>
+            </interface>
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Reports receipt of DM3 for this instance. BDS handles error clearing.
+METHOD IsobusDm3Cbk
+VAR_INPUT
+	instanceNum_u8 : USINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+            <addData />
+          </Method>
+          <Method name="IsobusDm11Cbk">
+            <interface>
+              <inputVars>
+                <variable name="instanceNum_u8">
+                  <type>
+                    <USINT />
+                  </type>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Reports receipt of DM11 for this instance. BDS handles error clearing.
+METHOD IsobusDm11Cbk
+VAR_INPUT
+	instanceNum_u8 : USINT;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </inputVars>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reports receipt of DM11 for this instance. BDS handles error clearing.</xhtml>
+              </documentation>
+            </interface>
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Reports receipt of DM11 for this instance. BDS handles error clearing.
+METHOD IsobusDm11Cbk
+VAR_INPUT
+	instanceNum_u8 : USINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+            <addData />
+          </Method>
+        </Methods>
+        <Inheritance>
+          <Extends>__SYSTEM.IQueryInterface</Extends>
+        </Inheritance>
+        <InterfaceAsPlainText>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml">INTERFACE I_IsobusErrClr EXTENDS __SYSTEM.IQueryInterface
 </xhtml>
         </InterfaceAsPlainText>
         <addData />
