@@ -83,7 +83,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)uds_trampolineDidWriteLen := 1;\n\nIF bds_uds_GetActiveDid(ADR(activeDid_u16)) <> 0 THEN\n\tbds_uds_setCallbackStatus(1);\n\tRETURN;\nEND_IF\n\ndidFlags_u8 := TO_BYTE(SHR(activeDid_u16, 8)) XOR TO_BYTE(activeDid_u16);\n\nWHILE callbackFanoutHasNext(opaque, itf => itfHas, flags => flagsHas) DO\n\tIF __QUERYINTERFACE(itfHas, itf) AND (flagsHas = 0 OR (flagsHas AND didFlags_u8) <> 0) THEN\n\t\tIF itf.UdsDidWriteLenCallback(activeDid_u16, data_pau8, dataLen_u16, errorCode_pu8, result_u16 => result_u16) THEN\n\t\t\tuds_trampolineDidWriteLen := result_u16;\n\t\t\tRETURN;\n\t\tEND_IF\n\tEND_IF\nEND_WHILE\n\nbds_uds_setCallbackStatus(1);\n",
+                  "TextBlobForSerialisation": "(string)uds_trampolineDidWriteLen := 1;\n\nIF bds_uds_GetActiveDid(ADR(activeDid_u16)) <> 0 THEN\n\tRETURN;\nEND_IF\n\ndidFlags_u8 := TO_BYTE(SHR(activeDid_u16, 8)) XOR TO_BYTE(activeDid_u16);\n\nWHILE callbackFanoutHasNext(opaque, itf => itfHas, flags => flagsHas) DO\n\tIF __QUERYINTERFACE(itfHas, itf) AND (flagsHas = 0 OR (flagsHas AND didFlags_u8) <> 0) THEN\n\t\tIF itf.UdsDidWriteLenCallback(activeDid_u16, data_pau8, dataLen_u16, errorCode_pu8, result_u16 => result_u16) THEN\n\t\t\tuds_trampolineDidWriteLen := result_u16;\n\t\t\tRETURN;\n\t\tEND_IF\n\tEND_IF\nEND_WHILE\n",
                   "LineInfoPersistence": "(string)b7c6f0f9-dd14-4eab-9158-7a4f7c7b491a_Impl_LineIds"
                 }
               }

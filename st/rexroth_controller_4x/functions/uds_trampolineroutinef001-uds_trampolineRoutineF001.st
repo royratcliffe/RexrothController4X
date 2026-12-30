@@ -32,5 +32,3 @@ WHILE callbackFanoutHasNext(opaque, itf => itfHas, flags => flagsHas) DO
 		END_IF
 	END_IF
 END_WHILE
-
-bds_uds_setCallbackStatus(1);

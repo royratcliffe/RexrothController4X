@@ -83,7 +83,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)WHILE callbackFanoutHasNext(opaque, itf => itfHas) DO\n\tIF __QUERYINTERFACE(itfHas, itf) THEN\n\t\tIF itf.UdsEvalKeyCallback(diagInst_pu8, secLevel_u8, key_pau8, keyLen_u8) THEN\n\t\t\tRETURN;\n\t\tEND_IF\n\tEND_IF\nEND_WHILE\n\nbds_uds_setCallbackStatus(1);\n",
+                  "TextBlobForSerialisation": "(string)WHILE callbackFanoutHasNext(opaque, itf => itfHas, flags => flagsHas) DO\n\tIF __QUERYINTERFACE(itfHas, itf) THEN\n\t\tIF itf.UdsEvalKeyCallback(diagInst_pu8, secLevel_u8, key_pau8, keyLen_u8) THEN\n\t\t\tRETURN;\n\t\tEND_IF\n\tEND_IF\nEND_WHILE\n",
                   "LineInfoPersistence": "(string)2cc9815d-a54b-450b-9f7f-06779b75636f_Impl_LineIds"
                 }
               }
@@ -95,13 +95,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Dispatches the BDS callback and rejects the request if no provider handles it.\nFUNCTION uds_trampolineEvalKey\nVAR_INPUT\n\tdiagInst_pu8 : POINTER TO BYTE;\n\tsecLevel_u8  : USINT;\n\tkey_pau8     : POINTER TO USINT;\n\tkeyLen_u8    : USINT;\nEND_VAR\nVAR\n\topaque : USINT := 0;\n\titfHas : __SYSTEM.IQueryInterface;\n\titf    : I_UdsSecurityAccess;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Dispatches the BDS callback and rejects the request if no provider handles it.\nFUNCTION uds_trampolineEvalKey\nVAR_INPUT\n\tdiagInst_pu8 : POINTER TO BYTE;\n\tsecLevel_u8  : USINT;\n\tkey_pau8     : POINTER TO USINT;\n\tkeyLen_u8    : USINT;\nEND_VAR\nVAR\n\topaque   : USINT := 0;\n\titfHas   : __SYSTEM.IQueryInterface;\n\tflagsHas : BYTE;\n\titf      : I_UdsSecurityAccess;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)2cc9815d-a54b-450b-9f7f-06779b75636f_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)45",
+          "UniqueIdGenerator": "(string)60",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"

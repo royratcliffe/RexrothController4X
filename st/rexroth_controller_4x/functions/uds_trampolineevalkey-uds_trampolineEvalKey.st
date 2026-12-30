@@ -8,18 +8,17 @@ VAR_INPUT
 	keyLen_u8    : USINT;
 END_VAR
 VAR
-	opaque : USINT := 0;
-	itfHas : __SYSTEM.IQueryInterface;
-	itf    : I_UdsSecurityAccess;
+	opaque   : USINT := 0;
+	itfHas   : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf      : I_UdsSecurityAccess;
 END_VAR
 
 (* --- Implementation --- *)
-WHILE callbackFanoutHasNext(opaque, itf => itfHas) DO
+WHILE callbackFanoutHasNext(opaque, itf => itfHas, flags => flagsHas) DO
 	IF __QUERYINTERFACE(itfHas, itf) THEN
 		IF itf.UdsEvalKeyCallback(diagInst_pu8, secLevel_u8, key_pau8, keyLen_u8) THEN
 			RETURN;
 		END_IF
 	END_IF
 END_WHILE
-
-bds_uds_setCallbackStatus(1);

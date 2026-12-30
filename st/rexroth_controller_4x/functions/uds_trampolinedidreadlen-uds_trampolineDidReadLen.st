@@ -18,14 +18,12 @@ END_VAR
 uds_trampolineDidReadLen := 0;
 
 IF bds_uds_GetActiveDid(ADR(activeDid_u16)) <> 0 THEN
-	bds_uds_setCallbackStatus(1);
 	RETURN;
 END_IF
 
 didFlags_u8 := TO_BYTE(SHR(activeDid_u16, 8)) XOR TO_BYTE(activeDid_u16);
 
 IF dataLen_pu16 = 0 THEN
-	bds_uds_setCallbackStatus(1);
 	RETURN;
 END_IF
 
@@ -38,5 +36,3 @@ WHILE callbackFanoutHasNext(opaque, itf => itfHas, flags => flagsHas) DO
 		END_IF
 	END_IF
 END_WHILE
-
-bds_uds_setCallbackStatus(1);
