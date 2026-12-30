@@ -62,7 +62,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)WHILE callbackFanoutHasNext(opaque, itf => itfHas) DO\n\tIF __QUERYINTERFACE(itfHas, itf) THEN\n\t\tIF dm11_l THEN\n\t\t\titf.IsobusDm11Cbk(instanceNum_u8);\n\t\tELSE\n\t\t\titf.IsobusDm3Cbk(instanceNum_u8);\n\t\tEND_IF\n\tEND_IF\nEND_WHILE\n",
+                  "TextBlobForSerialisation": "(string)WHILE callbackFanoutHasNext(opaque, itf => itfHas, flags => flagsHas) DO\n\tIF __QUERYINTERFACE(itfHas, itf) THEN\n\t\tIF dm11_l THEN\n\t\t\titf.IsobusDm11Cbk(instanceNum_u8);\n\t\tELSE\n\t\t\titf.IsobusDm3Cbk(instanceNum_u8);\n\t\tEND_IF\n\tEND_IF\nEND_WHILE\n",
                   "LineInfoPersistence": "(string)09508bd5-c575-4517-aac7-6b579abf2bae_Impl_LineIds"
                 }
               }
@@ -74,13 +74,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)FUNCTION isobus_fanOutErrClr\nVAR_INPUT\n\tinstanceNum_u8 : USINT;\n\tdm11_l         : BOOL;\nEND_VAR\nVAR\n\topaque : USINT := 0;\n\titfHas : __SYSTEM.IQueryInterface;\n\titf    : I_IsobusErrClr;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)FUNCTION isobus_fanOutErrClr\nVAR_INPUT\n\tinstanceNum_u8 : USINT;\n\tdm11_l         : BOOL;\nEND_VAR\nVAR\n\topaque   : USINT := 0;\n\titfHas   : __SYSTEM.IQueryInterface;\n\tflagsHas : BYTE;\n\titf      : I_IsobusErrClr;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)09508bd5-c575-4517-aac7-6b579abf2bae_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)46",
+          "UniqueIdGenerator": "(string)58",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"

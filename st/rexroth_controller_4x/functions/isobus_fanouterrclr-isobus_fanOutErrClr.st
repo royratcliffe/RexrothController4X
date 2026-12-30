@@ -5,13 +5,14 @@ VAR_INPUT
 	dm11_l         : BOOL;
 END_VAR
 VAR
-	opaque : USINT := 0;
-	itfHas : __SYSTEM.IQueryInterface;
-	itf    : I_IsobusErrClr;
+	opaque   : USINT := 0;
+	itfHas   : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf      : I_IsobusErrClr;
 END_VAR
 
 (* --- Implementation --- *)
-WHILE callbackFanoutHasNext(opaque, itf => itfHas) DO
+WHILE callbackFanoutHasNext(opaque, itf => itfHas, flags => flagsHas) DO
 	IF __QUERYINTERFACE(itfHas, itf) THEN
 		IF dm11_l THEN
 			itf.IsobusDm11Cbk(instanceNum_u8);

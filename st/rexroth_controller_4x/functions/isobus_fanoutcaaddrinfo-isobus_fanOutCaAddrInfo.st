@@ -7,13 +7,14 @@ VAR_INPUT
 	caName_pu8      : POINTER TO USINT;
 END_VAR
 VAR
-	opaque : USINT := 0;
-	itfHas : __SYSTEM.IQueryInterface;
-	itf    : I_IsobusCaAddrInfo;
+	opaque   : USINT := 0;
+	itfHas   : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf      : I_IsobusCaAddrInfo;
 END_VAR
 
 (* --- Implementation --- *)
-WHILE callbackFanoutHasNext(opaque, itf => itfHas) DO
+WHILE callbackFanoutHasNext(opaque, itf => itfHas, flags => flagsHas) DO
 	IF __QUERYINTERFACE(itfHas, itf) THEN
 		itf.IsobusCaAddrInfoCbk(instanceNum_u8, eventType_e, newClaimAddr_u8, caName_pu8);
 	END_IF

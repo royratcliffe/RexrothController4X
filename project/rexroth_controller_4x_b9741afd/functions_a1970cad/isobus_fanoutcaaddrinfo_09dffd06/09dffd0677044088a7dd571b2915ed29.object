@@ -62,7 +62,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)WHILE callbackFanoutHasNext(opaque, itf => itfHas) DO\n\tIF __QUERYINTERFACE(itfHas, itf) THEN\n\t\titf.IsobusCaAddrInfoCbk(instanceNum_u8, eventType_e, newClaimAddr_u8, caName_pu8);\n\tEND_IF\nEND_WHILE\n",
+                  "TextBlobForSerialisation": "(string)WHILE callbackFanoutHasNext(opaque, itf => itfHas, flags => flagsHas) DO\n\tIF __QUERYINTERFACE(itfHas, itf) THEN\n\t\titf.IsobusCaAddrInfoCbk(instanceNum_u8, eventType_e, newClaimAddr_u8, caName_pu8);\n\tEND_IF\nEND_WHILE\n",
                   "LineInfoPersistence": "(string)09dffd06-7704-4088-a7dd-571b2915ed29_Impl_LineIds"
                 }
               }
@@ -74,13 +74,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)FUNCTION isobus_fanOutCaAddrInfo\nVAR_INPUT\n\tinstanceNum_u8  : USINT;\n\teventType_e     : bds_isobus_caAddrCbEventType_te;\n\tnewClaimAddr_u8 : USINT;\n\tcaName_pu8      : POINTER TO USINT;\nEND_VAR\nVAR\n\topaque : USINT := 0;\n\titfHas : __SYSTEM.IQueryInterface;\n\titf    : I_IsobusCaAddrInfo;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)FUNCTION isobus_fanOutCaAddrInfo\nVAR_INPUT\n\tinstanceNum_u8  : USINT;\n\teventType_e     : bds_isobus_caAddrCbEventType_te;\n\tnewClaimAddr_u8 : USINT;\n\tcaName_pu8      : POINTER TO USINT;\nEND_VAR\nVAR\n\topaque   : USINT := 0;\n\titfHas   : __SYSTEM.IQueryInterface;\n\tflagsHas : BYTE;\n\titf      : I_IsobusCaAddrInfo;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)09dffd06-7704-4088-a7dd-571b2915ed29_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)42",
+          "UniqueIdGenerator": "(string)61",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"
