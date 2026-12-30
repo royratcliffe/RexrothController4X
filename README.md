@@ -52,10 +52,9 @@ standard library.
 | `st/rexroth_controller_4x/interfaces/i_canrx` | CAN receive callback interface |
 | `st/rexroth_controller_4x/interfaces/i_canbusoff` | CAN bus-off callback interface |
 | `st/rexroth_controller_4x/interfaces/i_overwriteophrs` | UDS environment-data timestamp callback interface |
-| `st/rexroth_controller_4x/interfaces/i_udsdidread` and `i_udsdidwrite` | UDS DID callback interfaces |
-| `st/rexroth_controller_4x/interfaces/i_udsroutinef000` | UDS RoutineControl F000 callback interface |
+| `st/rexroth_controller_4x/interfaces/i_uds*` | UDS DID, RoutineControl, VIN and SecurityAccess callback interfaces under `Interfaces` in the CODESYS project |
 | `st/rexroth_controller_4x/interfaces/i_isobuscaaddrinfo` and `i_isobuserrclr` | ISOBUS notification interfaces |
-| `st/rexroth_controller_4x/functions` | CAN, UDS, ISOBUS and system trampolines and callback registration |
+| `st/rexroth_controller_4x/functions` | CAN, UDS, ISOBUS and system trampolines and callback registration under `Rexroth Controller 4X > Functions` in the CODESYS project |
 | `st/rexroth_controller_4x/function_blocks/canrxlogger` | Example CAN receive callback implementation |
 | `project/` | CODESYS `.object` project data |
 | `.vscode/` | CODESYS helper scripts and VS Code tasks |
