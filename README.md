@@ -560,9 +560,15 @@ export is changed.
 The simulation runs `SysAge` and `SysTime` against BDS substitutes, covering
 unit boundaries, maximum counter values and a return to zero. It also checks
 DID read-length dispatch using the exported registry, including filtering,
-fall-through, unregistration and output length. Re-export the controller XML
-before testing source changes. The suite does not exercise every imported
-object or test on controller hardware.
+fall-through, unregistration and output length. The ISOBUS regression checks
+DM3 and DM11 notifications, delivery to all observers regardless of their
+registration masks, and unregistration. Re-export the controller XML before
+testing source changes. The suite does not exercise every imported object or
+test on controller hardware.
+
+The workflow also runs Python tests for preservation of exported source
+objects and for fixture and test-program discovery. Run these without
+CODESYS using `python -m unittest discover -s tests\codesys -p test_runner.py`.
 
 The runner discovers and schedules each `test_*.st` program in
 [`tests/codesys`](tests/codesys/), using its declared `PROGRAM` name. Each
