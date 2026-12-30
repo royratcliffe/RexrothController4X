@@ -328,4 +328,5 @@ def main():
         result.write(u"; ".join(failures) if failures else u"OK")
 
 
-main()
+if __name__ == "__main__":
+    main()
