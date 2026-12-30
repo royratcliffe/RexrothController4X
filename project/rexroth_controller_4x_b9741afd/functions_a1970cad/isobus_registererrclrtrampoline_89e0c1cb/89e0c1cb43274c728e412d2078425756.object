@@ -62,7 +62,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)IF NOT (dm11_l OR dm3_l) THEN\n\tisobus_registerErrClrTrampoline := FALSE;\n\tRETURN;\nEND_IF\nCASE instanceNum_u8 OF\n1:\n\tdm11_pf := ADR(isobus_trampolineDm11_1);\n\tdm3_pf := ADR(isobus_trampolineDm3_1);\n2:\n\tdm11_pf := ADR(isobus_trampolineDm11_2);\n\tdm3_pf := ADR(isobus_trampolineDm3_2);\n3:\n\tdm11_pf := ADR(isobus_trampolineDm11_3);\n\tdm3_pf := ADR(isobus_trampolineDm3_3);\n4:\n\tdm11_pf := ADR(isobus_trampolineDm11_4);\n\tdm3_pf := ADR(isobus_trampolineDm3_4);\n5:\n\tdm11_pf := ADR(isobus_trampolineDm11_5);\n\tdm3_pf := ADR(isobus_trampolineDm3_5);\n6:\n\tdm11_pf := ADR(isobus_trampolineDm11_6);\n\tdm3_pf := ADR(isobus_trampolineDm3_6);\n7:\n\tdm11_pf := ADR(isobus_trampolineDm11_7);\n\tdm3_pf := ADR(isobus_trampolineDm3_7);\n8:\n\tdm11_pf := ADR(isobus_trampolineDm11_8);\n\tdm3_pf := ADR(isobus_trampolineDm3_8);\n9:\n\tdm11_pf := ADR(isobus_trampolineDm11_9);\n\tdm3_pf := ADR(isobus_trampolineDm3_9);\n10:\n\tdm11_pf := ADR(isobus_trampolineDm11_10);\n\tdm3_pf := ADR(isobus_trampolineDm3_10);\nELSE\n\tisobus_registerErrClrTrampoline := FALSE;\n\tRETURN;\nEND_CASE\nIF NOT dm11_l THEN\n\tdm11_pf := 0;\nEND_IF\nIF NOT dm3_l THEN\n\tdm3_pf := 0;\nEND_IF\nisobus_registerErrClrTrampoline := bds_isobus_registerErrClrCbk(instanceNum_u8, dm11_pf, dm3_pf);\n",
+                  "TextBlobForSerialisation": "(string)IF NOT (dm11_l OR dm3_l) THEN\n\tisobus_registerErrClrTrampoline := FALSE;\n\tRETURN;\nEND_IF\n\nCASE instanceNum_u8 OF\n1:\n\tdm11_pf := ADR(isobus_trampolineDm11_1);\n\tdm3_pf  := ADR(isobus_trampolineDm3_1);\n2:\n\tdm11_pf := ADR(isobus_trampolineDm11_2);\n\tdm3_pf  := ADR(isobus_trampolineDm3_2);\n3:\n\tdm11_pf := ADR(isobus_trampolineDm11_3);\n\tdm3_pf  := ADR(isobus_trampolineDm3_3);\n4:\n\tdm11_pf := ADR(isobus_trampolineDm11_4);\n\tdm3_pf  := ADR(isobus_trampolineDm3_4);\n5:\n\tdm11_pf := ADR(isobus_trampolineDm11_5);\n\tdm3_pf  := ADR(isobus_trampolineDm3_5);\n6:\n\tdm11_pf := ADR(isobus_trampolineDm11_6);\n\tdm3_pf  := ADR(isobus_trampolineDm3_6);\n7:\n\tdm11_pf := ADR(isobus_trampolineDm11_7);\n\tdm3_pf  := ADR(isobus_trampolineDm3_7);\n8:\n\tdm11_pf := ADR(isobus_trampolineDm11_8);\n\tdm3_pf  := ADR(isobus_trampolineDm3_8);\n9:\n\tdm11_pf := ADR(isobus_trampolineDm11_9);\n\tdm3_pf  := ADR(isobus_trampolineDm3_9);\n10:\n\tdm11_pf := ADR(isobus_trampolineDm11_10);\n\tdm3_pf  := ADR(isobus_trampolineDm3_10);\nELSE\n\tisobus_registerErrClrTrampoline := FALSE;\n\tRETURN;\nEND_CASE\n\nIF NOT dm11_l THEN\n\tdm11_pf := 0;\nEND_IF\n\nIF NOT dm3_l THEN\n\tdm3_pf := 0;\nEND_IF\n\nisobus_registerErrClrTrampoline := bds_isobus_registerErrClrCbk(instanceNum_u8, dm11_pf, dm3_pf);\n",
                   "LineInfoPersistence": "(string)89e0c1cb-4327-4c72-8e41-2d2078425756_Impl_LineIds"
                 }
               }
@@ -74,13 +74,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Registers the optional DM11 and DM3 notifications for one configured ISOBUS instance.\n/// Call during initialisation in a trusted partition. Returns the BDS result unchanged.\n/// Returns FALSE without calling BDS for an instance outside 1 through 10 or if both notifications are disabled.\n{attribute 'analysis' := '-19, -76'}\nFUNCTION isobus_registerErrClrTrampoline : BOOL\nVAR_INPUT\n\tinstanceNum_u8 : USINT;\n\tdm11_l : BOOL := TRUE;\n\tdm3_l : BOOL := TRUE;\nEND_VAR\nVAR\n\tdm11_pf : POINTER TO BOOL;\n\tdm3_pf : POINTER TO BOOL;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Registers the optional DM11 and DM3 notifications for one configured ISOBUS instance.\n/// Call during initialisation in a trusted partition. Returns the BDS result unchanged.\n/// Returns FALSE without calling BDS for an instance outside 1 through 10 or if both notifications are disabled.\n{attribute 'analysis' := '-19, -76'}\nFUNCTION isobus_registerErrClrTrampoline : BOOL\nVAR_INPUT\n\tinstanceNum_u8 : USINT;\n\tdm11_l         : BOOL := TRUE;\n\tdm3_l          : BOOL := TRUE;\nEND_VAR\nVAR\n\tdm11_pf : POINTER TO BOOL;\n\tdm3_pf  : POINTER TO BOOL;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)89e0c1cb-4327-4c72-8e41-2d2078425756_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)68",
+          "UniqueIdGenerator": "(string)132",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"

@@ -5,7 +5,7 @@
 METHOD UdsEvalKeyCallback : BOOL
 VAR_INPUT
 	diagInst_pu8 : POINTER TO BYTE;
-	secLevel_u8 : USINT;
-	key_pau8 : POINTER TO USINT;
-	keyLen_u8 : USINT;
+	secLevel_u8  : USINT;
+	key_pau8     : POINTER TO USINT;
+	keyLen_u8    : USINT;
 END_VAR

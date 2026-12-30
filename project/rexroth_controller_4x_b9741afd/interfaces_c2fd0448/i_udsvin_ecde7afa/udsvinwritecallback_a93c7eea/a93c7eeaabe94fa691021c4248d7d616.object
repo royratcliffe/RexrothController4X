@@ -59,7 +59,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Consumes the BDS request buffer for VIN DID 16#F190.\n/// Set the BDS response status when handling the request.\n/// Return TRUE to stop fan-out, or FALSE without changing the response.\n/// Set the output before returning TRUE.\nMETHOD UdsVinWriteCallback : BOOL\nVAR_INPUT\n\tdata_pau8 : POINTER TO USINT;\n\terrorCode_pu8 : POINTER TO USINT;\nEND_VAR\nVAR_OUTPUT\n\tresult_u8 : USINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Consumes the BDS request buffer for VIN DID 16#F190.\n/// Set the BDS response status when handling the request.\n/// Return TRUE to stop fan-out, or FALSE without changing the response.\n/// Set the output before returning TRUE.\nMETHOD UdsVinWriteCallback : BOOL\nVAR_INPUT\n\tdata_pau8     : POINTER TO USINT;\n\terrorCode_pu8 : POINTER TO USINT;\nEND_VAR\nVAR_OUTPUT\n\tresult_u8 : USINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)a93c7eea-abe9-4fa6-9102-1c4248d7d616_Decl_LineIds"
                 }
               }

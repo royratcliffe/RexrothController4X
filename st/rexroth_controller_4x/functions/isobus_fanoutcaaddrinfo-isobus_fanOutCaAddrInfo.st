@@ -1,15 +1,15 @@
 (* --- Interface --- *)
 FUNCTION isobus_fanOutCaAddrInfo
 VAR_INPUT
-	instanceNum_u8 : USINT;
-	eventType_e : bds_isobus_caAddrCbEventType_te;
+	instanceNum_u8  : USINT;
+	eventType_e     : bds_isobus_caAddrCbEventType_te;
 	newClaimAddr_u8 : USINT;
-	caName_pu8 : POINTER TO USINT;
+	caName_pu8      : POINTER TO USINT;
 END_VAR
 VAR
 	opaque : USINT := 0;
 	itfHas : __SYSTEM.IQueryInterface;
-	itf : I_IsobusCaAddrInfo;
+	itf    : I_IsobusCaAddrInfo;
 END_VAR
 
 (* --- Implementation --- *)

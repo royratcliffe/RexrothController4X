@@ -6,8 +6,8 @@
 METHOD UdsDidWriteLenCallback : BOOL
 VAR_INPUT
 	activeDid_u16 : UINT;
-	data_pau8 : POINTER TO USINT;
-	dataLen_u16 : UINT;
+	data_pau8     : POINTER TO USINT;
+	dataLen_u16   : UINT;
 	errorCode_pu8 : POINTER TO USINT;
 END_VAR
 VAR_OUTPUT

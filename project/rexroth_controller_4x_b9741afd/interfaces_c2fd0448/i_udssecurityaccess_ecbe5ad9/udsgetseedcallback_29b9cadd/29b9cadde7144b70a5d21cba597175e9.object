@@ -59,7 +59,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Delegates seed generation to the application's configured SecurityAccess provider.\n/// Set the BDS response status when handling the request.\n/// Return TRUE to stop fan-out, or FALSE without changing the response.\nMETHOD UdsGetSeedCallback : BOOL\nVAR_INPUT\n\tdiagInst_pu8 : POINTER TO BYTE;\n\tsecLevel_u8 : USINT;\n\tseed_pau8 : POINTER TO USINT;\n\tseedLen_u8 : USINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Delegates seed generation to the application's configured SecurityAccess provider.\n/// Set the BDS response status when handling the request.\n/// Return TRUE to stop fan-out, or FALSE without changing the response.\nMETHOD UdsGetSeedCallback : BOOL\nVAR_INPUT\n\tdiagInst_pu8 : POINTER TO BYTE;\n\tsecLevel_u8  : USINT;\n\tseed_pau8    : POINTER TO USINT;\n\tseedLen_u8   : USINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)29b9cadd-e714-4b70-a5d2-1cba597175e9_Decl_LineIds"
                 }
               }

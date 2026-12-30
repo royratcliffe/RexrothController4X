@@ -5,14 +5,15 @@ VAR_INPUT
 	data_pau8 : POINTER TO USINT;
 END_VAR
 VAR
-	opaque : USINT := 0;
-	itfHas : __SYSTEM.IQueryInterface;
-	itf : I_UdsVin;
+	opaque    : USINT := 0;
+	itfHas    : __SYSTEM.IQueryInterface;
+	itf       : I_UdsVin;
 	result_u8 : USINT;
 END_VAR
 
 (* --- Implementation --- *)
 uds_trampolineVinRead := 1;
+
 WHILE callbackFanoutHasNext(opaque, itf => itfHas) DO
 	IF __QUERYINTERFACE(itfHas, itf) THEN
 		IF itf.UdsVinReadCallback(data_pau8, result_u8 => result_u8) THEN
@@ -21,4 +22,5 @@ WHILE callbackFanoutHasNext(opaque, itf => itfHas) DO
 		END_IF
 	END_IF
 END_WHILE
+
 bds_uds_setCallbackStatus(1);

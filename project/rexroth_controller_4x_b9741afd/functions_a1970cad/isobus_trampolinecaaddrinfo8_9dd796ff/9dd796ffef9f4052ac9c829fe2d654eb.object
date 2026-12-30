@@ -74,13 +74,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)FUNCTION isobus_trampolineCaAddrInfo8\nVAR_INPUT\n\teventType_e : bds_isobus_caAddrCbEventType_te;\n\tnewClaimAddr_u8 : USINT;\n\tcaName_pu8 : POINTER TO USINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)FUNCTION isobus_trampolineCaAddrInfo8\nVAR_INPUT\n\teventType_e     : bds_isobus_caAddrCbEventType_te;\n\tnewClaimAddr_u8 : USINT;\n\tcaName_pu8      : POINTER TO USINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)9dd796ff-ef9f-4052-ac9c-829fe2d654eb_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)15",
+          "UniqueIdGenerator": "(string)22",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"

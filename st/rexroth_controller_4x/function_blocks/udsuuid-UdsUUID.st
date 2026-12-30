@@ -34,7 +34,7 @@ VAR_OUTPUT
 END_VAR
 VAR
 	/// Prevents UdsUUID from calling bds_uds_setUUID more than once.
-	set_l    : BOOL                  := FALSE;
+	set_l : BOOL := FALSE;
 	/// 18-byte UUID for UDS data identifier 16#F19E.
 	data_au8 : ARRAY[0..17] OF USINT := [16#01,
 		                                 16#23,

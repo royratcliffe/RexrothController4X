@@ -5,7 +5,7 @@
 /// Set the output before returning TRUE.
 METHOD UdsVinWriteCallback : BOOL
 VAR_INPUT
-	data_pau8 : POINTER TO USINT;
+	data_pau8     : POINTER TO USINT;
 	errorCode_pu8 : POINTER TO USINT;
 END_VAR
 VAR_OUTPUT

@@ -5,7 +5,7 @@
 METHOD UdsGetSeedCallback : BOOL
 VAR_INPUT
 	diagInst_pu8 : POINTER TO BYTE;
-	secLevel_u8 : USINT;
-	seed_pau8 : POINTER TO USINT;
-	seedLen_u8 : USINT;
+	secLevel_u8  : USINT;
+	seed_pau8    : POINTER TO USINT;
+	seedLen_u8   : USINT;
 END_VAR

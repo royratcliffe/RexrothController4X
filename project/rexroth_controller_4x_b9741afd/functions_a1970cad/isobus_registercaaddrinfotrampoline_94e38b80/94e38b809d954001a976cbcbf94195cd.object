@@ -62,7 +62,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)CASE instanceNum_u8 OF\n1: callback_pf := ADR(isobus_trampolineCaAddrInfo1);\n2: callback_pf := ADR(isobus_trampolineCaAddrInfo2);\n3: callback_pf := ADR(isobus_trampolineCaAddrInfo3);\n4: callback_pf := ADR(isobus_trampolineCaAddrInfo4);\n5: callback_pf := ADR(isobus_trampolineCaAddrInfo5);\n6: callback_pf := ADR(isobus_trampolineCaAddrInfo6);\n7: callback_pf := ADR(isobus_trampolineCaAddrInfo7);\n8: callback_pf := ADR(isobus_trampolineCaAddrInfo8);\n9: callback_pf := ADR(isobus_trampolineCaAddrInfo9);\n10: callback_pf := ADR(isobus_trampolineCaAddrInfo10);\nELSE\n\tisobus_registerCaAddrInfoTrampoline := BDS_ISOBUS_RC_INV_INST_NUM_DU16;\n\tRETURN;\nEND_CASE\nisobus_registerCaAddrInfoTrampoline := bds_isobus_registerCaAddrInfoCbk(instanceNum_u8, callback_pf);\n",
+                  "TextBlobForSerialisation": "(string)CASE instanceNum_u8 OF\n1:\n\tcallback_pf := ADR(isobus_trampolineCaAddrInfo1);\n2:\n\tcallback_pf := ADR(isobus_trampolineCaAddrInfo2);\n3:\n\tcallback_pf := ADR(isobus_trampolineCaAddrInfo3);\n4:\n\tcallback_pf := ADR(isobus_trampolineCaAddrInfo4);\n5:\n\tcallback_pf := ADR(isobus_trampolineCaAddrInfo5);\n6:\n\tcallback_pf := ADR(isobus_trampolineCaAddrInfo6);\n7:\n\tcallback_pf := ADR(isobus_trampolineCaAddrInfo7);\n8:\n\tcallback_pf := ADR(isobus_trampolineCaAddrInfo8);\n9:\n\tcallback_pf := ADR(isobus_trampolineCaAddrInfo9);\n10:\n\tcallback_pf := ADR(isobus_trampolineCaAddrInfo10);\nELSE\n\tisobus_registerCaAddrInfoTrampoline := BDS_ISOBUS_RC_INV_INST_NUM_DU16;\n\tRETURN;\nEND_CASE\n\nisobus_registerCaAddrInfoTrampoline := bds_isobus_registerCaAddrInfoCbk(instanceNum_u8, callback_pf);\n",
                   "LineInfoPersistence": "(string)94e38b80-9d95-4001-a976-cbcbf94195cd_Impl_LineIds"
                 }
               }
@@ -80,7 +80,7 @@
               }
             }
           },
-          "UniqueIdGenerator": "(string)35",
+          "UniqueIdGenerator": "(string)73",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"

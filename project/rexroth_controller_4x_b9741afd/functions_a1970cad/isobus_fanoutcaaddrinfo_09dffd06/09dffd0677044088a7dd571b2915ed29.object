@@ -74,13 +74,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)FUNCTION isobus_fanOutCaAddrInfo\nVAR_INPUT\n\tinstanceNum_u8 : USINT;\n\teventType_e : bds_isobus_caAddrCbEventType_te;\n\tnewClaimAddr_u8 : USINT;\n\tcaName_pu8 : POINTER TO USINT;\nEND_VAR\nVAR\n\topaque : USINT := 0;\n\titfHas : __SYSTEM.IQueryInterface;\n\titf : I_IsobusCaAddrInfo;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)FUNCTION isobus_fanOutCaAddrInfo\nVAR_INPUT\n\tinstanceNum_u8  : USINT;\n\teventType_e     : bds_isobus_caAddrCbEventType_te;\n\tnewClaimAddr_u8 : USINT;\n\tcaName_pu8      : POINTER TO USINT;\nEND_VAR\nVAR\n\topaque : USINT := 0;\n\titfHas : __SYSTEM.IQueryInterface;\n\titf    : I_IsobusCaAddrInfo;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)09dffd06-7704-4088-a7dd-571b2915ed29_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)25",
+          "UniqueIdGenerator": "(string)42",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"

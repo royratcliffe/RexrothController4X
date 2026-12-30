@@ -2,12 +2,12 @@
 FUNCTION isobus_fanOutErrClr
 VAR_INPUT
 	instanceNum_u8 : USINT;
-	dm11_l : BOOL;
+	dm11_l         : BOOL;
 END_VAR
 VAR
 	opaque : USINT := 0;
 	itfHas : __SYSTEM.IQueryInterface;
-	itf : I_IsobusErrClr;
+	itf    : I_IsobusErrClr;
 END_VAR
 
 (* --- Implementation --- *)

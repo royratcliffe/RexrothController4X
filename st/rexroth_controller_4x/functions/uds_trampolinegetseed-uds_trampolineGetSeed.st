@@ -3,14 +3,14 @@
 FUNCTION uds_trampolineGetSeed
 VAR_INPUT
 	diagInst_pu8 : POINTER TO BYTE;
-	secLevel_u8 : USINT;
-	seed_pau8 : POINTER TO USINT;
-	seedLen_u8 : USINT;
+	secLevel_u8  : USINT;
+	seed_pau8    : POINTER TO USINT;
+	seedLen_u8   : USINT;
 END_VAR
 VAR
 	opaque : USINT := 0;
 	itfHas : __SYSTEM.IQueryInterface;
-	itf : I_UdsSecurityAccess;
+	itf    : I_UdsSecurityAccess;
 END_VAR
 
 (* --- Implementation --- *)
@@ -21,4 +21,5 @@ WHILE callbackFanoutHasNext(opaque, itf => itfHas) DO
 		END_IF
 	END_IF
 END_WHILE
+
 bds_uds_setCallbackStatus(1);

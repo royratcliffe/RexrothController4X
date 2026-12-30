@@ -59,7 +59,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Handles a dynamic-length DID write. Check the full active DID and the byte count.\n/// Set the BDS response status when handling the request.\n/// Return TRUE to stop fan-out, or FALSE without changing the response.\n/// Set the output before returning TRUE.\nMETHOD UdsDidWriteLenCallback : BOOL\nVAR_INPUT\n\tactiveDid_u16 : UINT;\n\tdata_pau8 : POINTER TO USINT;\n\tdataLen_u16 : UINT;\n\terrorCode_pu8 : POINTER TO USINT;\nEND_VAR\nVAR_OUTPUT\n\tresult_u16 : UINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Handles a dynamic-length DID write. Check the full active DID and the byte count.\n/// Set the BDS response status when handling the request.\n/// Return TRUE to stop fan-out, or FALSE without changing the response.\n/// Set the output before returning TRUE.\nMETHOD UdsDidWriteLenCallback : BOOL\nVAR_INPUT\n\tactiveDid_u16 : UINT;\n\tdata_pau8     : POINTER TO USINT;\n\tdataLen_u16   : UINT;\n\terrorCode_pu8 : POINTER TO USINT;\nEND_VAR\nVAR_OUTPUT\n\tresult_u16 : UINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)6b703881-0e18-4194-9b76-d2218bfda51e_Decl_LineIds"
                 }
               }

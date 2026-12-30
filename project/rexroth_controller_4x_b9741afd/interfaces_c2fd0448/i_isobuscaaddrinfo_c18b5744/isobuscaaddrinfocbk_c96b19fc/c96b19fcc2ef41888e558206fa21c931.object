@@ -37,7 +37,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Reports an address claim or address-table update for this ISOBUS instance.\nMETHOD IsobusCaAddrInfoCbk\nVAR_INPUT\n\tinstanceNum_u8 : USINT;\n\teventType_e : bds_isobus_caAddrCbEventType_te;\n\tnewClaimAddr_u8 : USINT;\n\t/// Eight-byte controller application NAME. Read only during this callback.\n\tcaName_pu8 : POINTER TO USINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Reports an address claim or address-table update for this ISOBUS instance.\nMETHOD IsobusCaAddrInfoCbk\nVAR_INPUT\n\tinstanceNum_u8  : USINT;\n\teventType_e     : bds_isobus_caAddrCbEventType_te;\n\tnewClaimAddr_u8 : USINT;\n\t/// Eight-byte controller application NAME. Read only during this callback.\n\tcaName_pu8 : POINTER TO USINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)c96b19fc-c2ef-4188-8e55-8206fa21c931_Decl_LineIds"
                 }
               }

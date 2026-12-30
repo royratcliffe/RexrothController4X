@@ -5,9 +5,9 @@
 /// Set the output before returning TRUE.
 METHOD UdsRoutineF001Callback : BOOL
 VAR_INPUT
-	dataIn1_u8 : BYTE;
-	status_u8 : BYTE;
-	dataOut1_pu8 : POINTER TO BYTE;
+	dataIn1_u8    : BYTE;
+	status_u8     : BYTE;
+	dataOut1_pu8  : POINTER TO BYTE;
 	errorCode_pu8 : POINTER TO BYTE;
 	subService_u8 : BYTE;
 END_VAR

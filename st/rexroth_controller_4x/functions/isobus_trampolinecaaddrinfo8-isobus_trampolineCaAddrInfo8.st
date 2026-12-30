@@ -1,9 +1,9 @@
 (* --- Interface --- *)
 FUNCTION isobus_trampolineCaAddrInfo8
 VAR_INPUT
-	eventType_e : bds_isobus_caAddrCbEventType_te;
+	eventType_e     : bds_isobus_caAddrCbEventType_te;
 	newClaimAddr_u8 : USINT;
-	caName_pu8 : POINTER TO USINT;
+	caName_pu8      : POINTER TO USINT;
 END_VAR
 
 (* --- Implementation --- *)

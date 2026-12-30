@@ -59,7 +59,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Delegates key validation to the application's configured SecurityAccess provider.\n/// Set the BDS response status when handling the request.\n/// Return TRUE to stop fan-out, or FALSE without changing the response.\nMETHOD UdsEvalKeyCallback : BOOL\nVAR_INPUT\n\tdiagInst_pu8 : POINTER TO BYTE;\n\tsecLevel_u8 : USINT;\n\tkey_pau8 : POINTER TO USINT;\n\tkeyLen_u8 : USINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Delegates key validation to the application's configured SecurityAccess provider.\n/// Set the BDS response status when handling the request.\n/// Return TRUE to stop fan-out, or FALSE without changing the response.\nMETHOD UdsEvalKeyCallback : BOOL\nVAR_INPUT\n\tdiagInst_pu8 : POINTER TO BYTE;\n\tsecLevel_u8  : USINT;\n\tkey_pau8     : POINTER TO USINT;\n\tkeyLen_u8    : USINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)4e8cc60e-e1c3-42c4-b505-3b68fe7a5d8b_Decl_LineIds"
                 }
               }

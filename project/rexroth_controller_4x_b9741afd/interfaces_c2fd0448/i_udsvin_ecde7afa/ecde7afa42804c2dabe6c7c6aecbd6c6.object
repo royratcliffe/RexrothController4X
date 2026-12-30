@@ -11,23 +11,6 @@
             "@Type": "2c41fa04:IDictionary",
             "@Value": [
               {
-                "@Key": "(Guid)829a18f2-c514-4f6e-9634-1df173429203",
-                "@Value": {
-                  "@Type": "829a18f2",
-                  "@Value": {
-                    "ParentObjects": {
-                      "@Type": "fa2ee218:IDictionary",
-                      "@Value": [
-                        {
-                          "@Key": "(Guid)21af5390-2942-461a-bf89-951aaf6999f1",
-                          "@Value": "(Guid)c2fd0448-2df6-4d08-a877-3e57ebde9842"
-                        }
-                      ]
-                    }
-                  }
-                }
-              },
-              {
                 "@Key": "(Guid)24568a24-c491-472c-a21f-ee5d33859fab",
                 "@Value": {
                   "@Type": "24568a24",
@@ -41,6 +24,23 @@
                     "Undefines": {
                       "@Type": "[string]",
                       "@Value": []
+                    }
+                  }
+                }
+              },
+              {
+                "@Key": "(Guid)829a18f2-c514-4f6e-9634-1df173429203",
+                "@Value": {
+                  "@Type": "829a18f2",
+                  "@Value": {
+                    "ParentObjects": {
+                      "@Type": "fa2ee218:IDictionary",
+                      "@Value": [
+                        {
+                          "@Key": "(Guid)21af5390-2942-461a-bf89-951aaf6999f1",
+                          "@Value": "(Guid)c2fd0448-2df6-4d08-a877-3e57ebde9842"
+                        }
+                      ]
                     }
                   }
                 }
@@ -61,8 +61,8 @@
         "2c41fa04": "{2c41fa04-1834-41c1-816e-303c7aa2c05b}",
         "81297157": "{81297157-7ec9-45ce-845e-84cab2b88ade}",
         "829a18f2": "{829a18f2-c514-4f6e-9634-1df173429203}",
-        "fa2ee218": "{fa2ee218-a39b-4b6d-b249-49dbddbd168a}",
         "bool": "System.Boolean",
+        "fa2ee218": "{fa2ee218-a39b-4b6d-b249-49dbddbd168a}",
         "Guid": "System.Guid",
         "int": "System.Int32",
         "string": "System.String"
@@ -84,7 +84,7 @@
               }
             }
           },
-          "UniqueIdGenerator": "(string)2"
+          "UniqueIdGenerator": "(string)3"
         }
       },
       "TypeInfos": {
