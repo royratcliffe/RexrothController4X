@@ -545,12 +545,37 @@ you need it later.
 ## Structured Text tests
 
 The [CODESYS headless workflow](.github/workflows/test-codesys.yml) runs on
-Windows for pushes and pull requests that touch Structured Text or the test
-suite, and can also be started manually. It compiles the checked-in `SysAge`
-and `SysTime` blocks and runs them in simulation with test substitutes for
-the BDS counter APIs. The tests cover unit boundaries, maximum counter values
-and a return to zero. They do not build the full Bosch Rexroth library or
-test on controller hardware.
+Windows for pushes and pull requests that touch either PLCopen XML export or
+the test suite, and can also be started manually. The runner imports the
+complete `CannyIEC.xml` export. If the export already contains the library
+version functions, the runner disables their regeneration in a temporary
+copy to avoid duplicate definitions.
+
+The runner imports all controller source objects from `RexrothController4X.xml`,
+not from the extracted `st/` tree. In the temporary import it omits project
+metadata and installed-library references, and binds the exported callback
+registry to the CANNY sources imported into the project. Neither original
+export is changed.
+
+The simulation runs `SysAge` and `SysTime` against BDS substitutes, covering
+unit boundaries, maximum counter values and a return to zero. It also checks
+DID read-length dispatch using the exported registry, including filtering,
+fall-through, unregistration and output length. Re-export the controller XML
+before testing source changes. The suite does not exercise every imported
+object or test on controller hardware.
+
+The runner discovers and schedules each `test_*.st` program in
+[`tests/codesys`](tests/codesys/), using its declared `PROGRAM` name. Each
+program exposes `finished : BOOL` and `failure : STRING`. Leave `failure`
+empty on success or set a diagnostic before setting `finished` to `TRUE`.
+New test programs do not need to be registered in Python.
+
+The runner also recursively loads every `.st` file in the
+[fixtures](tests/codesys/fixtures/) folder. Fixtures can be global
+variable lists, functions, function blocks, interfaces, programs or methods.
+Name global variable lists by their file name and put methods in a subfolder
+named after their owning function block or interface. Separate declarations
+from executable code with `(* --- Implementation --- *)`.
 
 To run the same suite locally, install CODESYS V3.5 SP22 Patch 6 with CODESYS
 Scripting support, then run from the repository root in PowerShell:

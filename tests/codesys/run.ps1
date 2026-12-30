@@ -41,14 +41,17 @@ try {
     }
 
     $result = if (Test-Path -LiteralPath $env:RC4X_TEST_RESULT -PathType Leaf) {
-        Get-Content -LiteralPath $env:RC4X_TEST_RESULT -Raw
+        Get-Content -LiteralPath $env:RC4X_TEST_RESULT -Raw -Encoding UTF8
     } else {
         'CODESYS did not report a test result.'
     }
-    if ($process.ExitCode -ne 0 -or $result -cne 'OK') {
+    if ($process.ExitCode -ne 0) {
         throw "CODESYS exited with code $($process.ExitCode). $result"
     }
-    Write-Host 'SysAge and SysTime simulation tests passed.'
+    if ($result -cne 'OK') {
+        throw "Structured Text simulation failed: $result"
+    }
+    Write-Host 'Structured Text simulation tests passed.'
 } finally {
     $env:RC4X_TEST_RESULT = $previousResult
     Remove-Item -LiteralPath $workDir.FullName -Recurse

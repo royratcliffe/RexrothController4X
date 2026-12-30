@@ -4,12 +4,14 @@ on:
   push:
     paths:
       - .github/workflows/test-codesys.yml
-      - st/**
+      - CannyIEC.xml
+      - RexrothController4X.xml
       - tests/codesys/**
   pull_request:
     paths:
       - .github/workflows/test-codesys.yml
-      - st/**
+      - CannyIEC.xml
+      - RexrothController4X.xml
       - tests/codesys/**
   workflow_dispatch:
 
